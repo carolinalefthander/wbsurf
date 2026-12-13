@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-13T18:53:32+00:00",
+ "issued_utc": "2026-12-13T18:56:04+00:00",
  "source": "spec",
  "degraded": false,
  "wave_ob_utc": "2026-12-13T18:30:00+00:00",
- "wind_ob_utc": "2026-12-13T17:30:00+00:00",
+ "wind_ob_utc": "2026-12-13T18:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -36,7 +36,7 @@
   "state": "falling",
   "near": "mid",
   "hours_from_high": 4.0,
-  "hours_from_low": 2.2,
+  "hours_from_low": 2.1,
   "last": {
    "type": "H",
    "t": "2026-12-13T14:55:00+00:00",
@@ -50,9 +50,9 @@
   "note": null
  },
  "wind": {
-  "dir_deg": 140,
-  "point": "SE",
-  "speed_kt": 8.9,
+  "dir_deg": 160,
+  "point": "SSE",
+  "speed_kt": 7.0,
   "sector": "onshore",
   "strength": "light",
   "condition": "fair to choppy",
@@ -275,9 +275,9 @@
   {
    "t": "2026-12-13T17:00:00+00:00",
    "ft": 3.0,
-   "kt": 9,
-   "dir_deg": 140,
-   "pt": "SE",
+   "kt": 7,
+   "dir_deg": 150,
+   "pt": "SSE",
    "cond": "fair to choppy",
    "colour": "yr"
   }
