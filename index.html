@@ -155,34 +155,35 @@
      one row each, no scrolling, no interaction, readable at a thumbnail.
      Three colours only -- green, yellow, red -- so it reads instantly. */
   .gl{margin:0 0 4px}
-  .glrow{display:grid;grid-template-columns:54px 42px 1fr 1fr;gap:6px;
+  .glrow{display:grid;grid-template-columns:46px 32px 32px 1fr 1fr;gap:5px;
          align-items:stretch;margin-bottom:5px}
-  .gld{font:400 12px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;
+  .gld{font:400 11px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;
        color:var(--paper2);align-self:center}
   .gld b{display:block;font-weight:400;font-size:14px;color:var(--paper)}
-  .glsst{font:400 14px/1 var(--disp);color:var(--paper2);align-self:center;
-         text-align:right;font-feature-settings:"tnum"}
-  .glb{border-radius:3px;padding:7px 8px;display:flex;align-items:baseline;
-       justify-content:space-between;gap:6px;min-width:0}
-  .glb i{font-style:normal;font:400 10px/1 var(--disp);letter-spacing:.1em;
-         opacity:.75}
+  .glair,.glsst{font:400 13px/1 var(--disp);align-self:center;text-align:right;
+                font-feature-settings:"tnum"}
+  .glair{color:#C4A882}
+  .glsst{color:#6FB6C6}
+  .glb{border-radius:3px;padding:5px 7px 6px;display:flex;
+       flex-direction:column;gap:2px;min-width:0;justify-content:center}
+  .glb u{text-decoration:none;display:flex;justify-content:space-between;
+         gap:4px;font:400 9.5px/1 var(--disp);letter-spacing:.08em;opacity:.8}
   .glb b{font-weight:600;font-size:14.5px;white-space:nowrap;
          font-feature-settings:"tnum"}
   .gl-g{background:#2F7D32;color:#EAF7EA}
   .gl-y{background:#C98A10;color:#2B1C00}
   .gl-r{background:#C0392B;color:#FDECEA}
   .gl-n{background:#263039;color:var(--paper3)}
-  .glhead{display:grid;grid-template-columns:54px 42px 1fr 1fr;gap:6px;
-          font:400 9.5px/1 var(--disp);letter-spacing:.16em;
+  .glhead{display:grid;grid-template-columns:46px 32px 32px 1fr 1fr;gap:5px;
+          font:400 9px/1 var(--disp);letter-spacing:.14em;
           text-transform:uppercase;color:var(--paper3);margin-bottom:7px}
-  .glhead span:nth-child(2){text-align:right}
-  /* Small phones: tighten rather than clip. */
+  .glhead span:nth-child(2),.glhead span:nth-child(3){text-align:right}
   @media (max-width:359px){
-    .glrow,.glhead{grid-template-columns:44px 34px 1fr 1fr;gap:4px}
-    .glb{padding:7px 6px}
+    .glrow,.glhead{grid-template-columns:40px 28px 28px 1fr 1fr;gap:4px}
+    .glb{padding:5px 5px 6px}
     .glb b{font-size:13px}
     .gld b{font-size:13px}
-    .glsst{font-size:13px}
+    .glair,.glsst{font-size:12px}
   }
   footer{padding-top:20px;color:var(--paper3);font-size:12px;line-height:1.65}
   footer a{color:var(--paper2)}
@@ -398,24 +399,32 @@ function glance(f){
   f.forEach(function(r){
     var t=new Date(r.t);
     var k=t.getFullYear()+"-"+t.getMonth()+"-"+t.getDate();
-    if(!days[k]){ days[k]={d:t, rows:[], sst:null}; order.push(k); }
+    if(!days[k]){ days[k]={d:t, rows:[], sst:null, air:null}; order.push(k); }
     days[k].rows.push(r);
     if(r.sst_f!==null&&r.sst_f!==undefined&&days[k].sst===null)
       days[k].sst=r.sst_f;
+    if(r.air_max_f!==null&&r.air_max_f!==undefined&&days[k].air===null)
+      days[k].air=r.air_max_f;
   });
-  var out='<div class="glhead"><span>Day</span><span>Water</span>'
+  var deg=function(v){return v===null||v===undefined?"&mdash;":Math.round(v)+"\u00B0";};
+  var out='<div class="glhead"><span>Day</span><span>Air</span><span>Sea</span>'
     +'<span>8 am</span><span>3 pm</span></div>';
   order.slice(0,7).forEach(function(k){
     var D=days[k];
     out+='<div class="glrow"><span class="gld">'
       +D.d.toLocaleDateString([],{weekday:"short"})+'<b>'+D.d.getDate()+'</b></span>'
-      +'<span class="glsst">'+(D.sst!==null?Math.round(D.sst)+"\u00B0":"&mdash;")
-      +'</span>';
+      +'<span class="glair">'+deg(D.air)+'</span>'
+      +'<span class="glsst">'+deg(D.sst)+'</span>';
     [["AM",8],["PM",15]].forEach(function(pair){
       var r=pickHour(D.rows, pair[1]);
-      if(!r){ out+='<span class="glb gl-n"><i>'+pair[0]+'</i><b>&mdash;</b></span>'; return; }
-      out+='<span class="glb '+glColour(r.colour)+'"><i>'+pair[0]+'</i><b>'
-        +ftRange(r)+'</b></span>';
+      if(!r){ out+='<span class="glb gl-n"><u>'+pair[0]+'</u><b>&mdash;</b></span>';
+              return; }
+      /* Wind in mph here, not knots: this row is for someone who is not a
+         surfer reading a buoy page. */
+      var w=(r.wind_point&&r.wind_mph!==null&&r.wind_mph!==undefined)
+            ? r.wind_point+" "+r.wind_mph : "";
+      out+='<span class="glb '+glColour(r.colour)+'"><u><span>'+pair[0]
+        +'</span><span>'+w+'</span></u><b>'+ftRange(r)+'</b></span>';
     });
     out+='</div>';
   });
