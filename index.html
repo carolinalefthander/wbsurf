@@ -155,9 +155,9 @@
      one row each, no scrolling, no interaction, readable at a thumbnail.
      Three colours only -- green, yellow, red -- so it reads instantly. */
   .gl{margin:0 0 4px}
-  .glrow{display:grid;grid-template-columns:46px 32px 32px 1fr 1fr;gap:5px;
+  .glrow{display:grid;grid-template-columns:30px 26px 26px 1fr 1fr;gap:5px;
          align-items:stretch;margin-bottom:5px}
-  .gld{font:400 11px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;
+  .gld{font:400 10.5px/1 var(--disp);letter-spacing:.01em;text-transform:uppercase;
        color:var(--paper2);align-self:center}
   .gld b{display:block;font-weight:400;font-size:14px;color:var(--paper)}
   .glair,.glsst{font:400 13px/1 var(--disp);align-self:center;text-align:right;
@@ -167,19 +167,26 @@
   .glb{border-radius:3px;padding:5px 7px 6px;display:flex;
        flex-direction:column;gap:2px;min-width:0;justify-content:center}
   .glb u{text-decoration:none;display:flex;justify-content:space-between;
-         gap:4px;font:400 9.5px/1 var(--disp);letter-spacing:.08em;opacity:.8}
+         align-items:center;gap:4px;font:400 9.5px/1 var(--disp);
+         letter-spacing:.08em;opacity:.85}
+  .glb u em{font-style:normal;display:inline-flex;align-items:center;gap:3px;
+            white-space:nowrap}
+  /* The page-wide svg rule stretches charts to full width; the little wind
+     dart must opt out of all of it. */
+  .glb svg{display:block;width:11px;height:11px;background:none;
+           border-radius:0;flex:0 0 11px}
   .glb b{font-weight:600;font-size:14.5px;white-space:nowrap;
          font-feature-settings:"tnum"}
   .gl-g{background:#2F7D32;color:#EAF7EA}
   .gl-y{background:#C98A10;color:#2B1C00}
   .gl-r{background:#C0392B;color:#FDECEA}
   .gl-n{background:#263039;color:var(--paper3)}
-  .glhead{display:grid;grid-template-columns:46px 32px 32px 1fr 1fr;gap:5px;
+  .glhead{display:grid;grid-template-columns:30px 26px 26px 1fr 1fr;gap:5px;
           font:400 9px/1 var(--disp);letter-spacing:.14em;
           text-transform:uppercase;color:var(--paper3);margin-bottom:7px}
   .glhead span:nth-child(2),.glhead span:nth-child(3){text-align:right}
   @media (max-width:359px){
-    .glrow,.glhead{grid-template-columns:40px 28px 28px 1fr 1fr;gap:4px}
+    .glrow,.glhead{grid-template-columns:28px 23px 23px 1fr 1fr;gap:4px}
     .glb{padding:5px 5px 6px}
     .glb b{font-size:13px}
     .gld b{font-size:13px}
@@ -370,6 +377,16 @@ var DEFAULT_RO="";
 /* Collapse Mark's five condition steps to three for the glance strip.
    Green, yellow, red only -- the whole point is that it reads at a
    glance from a screenshot on someone else's phone. */
+/* Wind arrow in the buoy-map convention: the dart points the way the air is
+   travelling, so a wind FROM the southeast points to the northwest. Rotating
+   by the "from" bearing alone would send every arrow backwards. */
+function windArrow(fromDeg){
+  if(fromDeg===null||fromDeg===undefined) return "";
+  return '<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true">'
+    +'<polygon points="5,0.3 8.7,9.7 5,7.3 1.3,9.7" fill="currentColor" '
+    +'transform="rotate('+((fromDeg+180)%360).toFixed(0)+' 5 5)"/></svg>';
+}
+
 function glColour(c){
   if(c==="g"||c==="gy") return "gl-g";
   if(c==="y"||c==="yr") return "gl-y";
@@ -421,10 +438,11 @@ function glance(f){
               return; }
       /* Wind in mph here, not knots: this row is for someone who is not a
          surfer reading a buoy page. */
-      var w=(r.wind_point&&r.wind_mph!==null&&r.wind_mph!==undefined)
-            ? r.wind_point+" "+r.wind_mph : "";
+      var w=(r.wind_mph!==null&&r.wind_mph!==undefined)
+            ? '<em>'+windArrow(r.wind_deg)+(r.wind_point||"")+" "+r.wind_mph+'</em>'
+            : "<em></em>";
       out+='<span class="glb '+glColour(r.colour)+'"><u><span>'+pair[0]
-        +'</span><span>'+w+'</span></u><b>'+ftRange(r)+'</b></span>';
+        +'</span>'+w+'</u><b>'+ftRange(r)+'</b></span>';
     });
     out+='</div>';
   });
