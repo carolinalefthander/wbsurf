@@ -171,7 +171,11 @@ function spark(pts){
     'stroke-linejoin="round"/>'+
     '<circle cx="'+x(pts.length-1).toFixed(1)+'" cy="'+y(last.ft).toFixed(1)+
     '" r="4" fill="#5DCAA5"/>'+
-    '<text x="'+(x(pts.length-1)-8).toFixed(0)+'" y="'+(y(last.ft)-9).toFixed(0)+
+    /* Put the figure on whichever side the line is NOT coming from. Fixed
+       above-left, it sits straight on top of the trace on a dropping day,
+       which is exactly when someone is squinting at the number. */
+    '<text x="'+(x(pts.length-1)-8).toFixed(0)+'" y="'+
+    (last.ft >= pts[pts.length-2].ft ? y(last.ft)-10 : y(last.ft)+19).toFixed(0)+
     '" fill="#5DCAA5" font-size="13" font-family="Anton,sans-serif" '+
     'text-anchor="end">'+last.ft.toFixed(1)+'</text>'+ticks+'</svg>';
 }
