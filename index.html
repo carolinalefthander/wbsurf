@@ -375,43 +375,47 @@ function glColour(c){
   if(c==="r") return "gl-r";
   return "gl-n";
 }
-function halfDay(hours){
-  if(!hours.length) return null;
-  var lo=Math.min.apply(null,hours.map(function(r){return r.low_ft}));
-  var hi=Math.max.apply(null,hours.map(function(r){return r.peak_ft}));
-  /* Worst conditions in the window, not the average: a clean dawn that
-     blows out by nine is not a clean morning. */
-  var rank={"g":0,"gy":1,"y":2,"yr":3,"r":4}, worst=null;
-  hours.forEach(function(r){
-    if(r.colour&&(worst===null||rank[r.colour]>rank[worst])) worst=r.colour;
+function pickHour(rows, want){
+  /* One reading, not a sweep of the whole morning: the 8am row for AM and
+     the 3pm row for PM. A min-to-max across seven hours gave spreads like
+     2.9-6.4 ft, which is true and useless. */
+  var best=null, gap=null;
+  rows.forEach(function(r){
+    var h=new Date(r.t).getHours(), d=Math.abs(h-want);
+    if(d<=2&&(gap===null||d<gap)){ best=r; gap=d; }
   });
-  return {lo:lo, hi:hi, colour:worst};
+  return best;
+}
+function ftRange(r){
+  /* Whole feet. Round both ends of the set range; when they land on the
+     same number say the one number. */
+  var hi=Math.round(r.peak_ft), lo=Math.round(r.low_ft);
+  if(lo>=hi) return hi+" ft";
+  return lo+"\u2013"+hi+" ft";
 }
 function glance(f){
   var days={}, order=[];
   f.forEach(function(r){
     var t=new Date(r.t);
     var k=t.getFullYear()+"-"+t.getMonth()+"-"+t.getDate();
-    if(!days[k]){ days[k]={d:t, am:[], pm:[], sst:null}; order.push(k); }
-    var h=t.getHours();
-    if(h>=5&&h<12) days[k].am.push(r);
-    else if(h>=12&&h<19) days[k].pm.push(r);
+    if(!days[k]){ days[k]={d:t, rows:[], sst:null}; order.push(k); }
+    days[k].rows.push(r);
     if(r.sst_f!==null&&r.sst_f!==undefined&&days[k].sst===null)
       days[k].sst=r.sst_f;
   });
   var out='<div class="glhead"><span>Day</span><span>Water</span>'
-    +'<span>Morning</span><span>Afternoon</span></div>';
+    +'<span>8 am</span><span>3 pm</span></div>';
   order.slice(0,7).forEach(function(k){
     var D=days[k];
     out+='<div class="glrow"><span class="gld">'
       +D.d.toLocaleDateString([],{weekday:"short"})+'<b>'+D.d.getDate()+'</b></span>'
       +'<span class="glsst">'+(D.sst!==null?Math.round(D.sst)+"\u00B0":"&mdash;")
       +'</span>';
-    [["AM",D.am],["PM",D.pm]].forEach(function(pair){
-      var h=halfDay(pair[1]);
-      if(!h){ out+='<span class="glb gl-n"><i>'+pair[0]+'</i><b>&mdash;</b></span>'; return; }
-      out+='<span class="glb '+glColour(h.colour)+'"><i>'+pair[0]+'</i><b>'
-        +h.lo.toFixed(1)+'\u2013'+h.hi.toFixed(1)+' ft</b></span>';
+    [["AM",8],["PM",15]].forEach(function(pair){
+      var r=pickHour(D.rows, pair[1]);
+      if(!r){ out+='<span class="glb gl-n"><i>'+pair[0]+'</i><b>&mdash;</b></span>'; return; }
+      out+='<span class="glb '+glColour(r.colour)+'"><i>'+pair[0]+'</i><b>'
+        +ftRange(r)+'</b></span>';
     });
     out+='</div>';
   });
