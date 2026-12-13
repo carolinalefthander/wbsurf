@@ -590,12 +590,16 @@ function renderForecast(d){
     +'<div class="gl">'+glance(f)+'</div>'
     +fcChart(f)+rows
     +'<p class="fcnote">The line is the best single guess at the peak of the '
-    +'sets. The shaded band is where it has actually landed before, measured '
-    +'against the buoy &mdash; it widens further out. Heights come from '
-    +'GFS&#8209;Wave, wind from the NWS gridpoint forecast; '
-    +'conditions and ratings are for the biggest hour of each day. '
-    +'<b>Short</b> and <b>long</b> are the fun factor out of five for each '
-    +'board &mdash; five is as good as it gets here, three is worth going.</p>';
+    +'sets. The shaded band is the range it could land in, and it widens '
+    +'further out. Conditions and ratings are for the biggest hour of the '
+    +'day.</p>'
+    +'<p class="fcnote"><b>Short</b> and <b>long</b> are how much fun it is '
+    +'likely to be, out of five, scored separately for each board. Five is '
+    +'as good as it gets here and three is worth the drive. The same day can '
+    +'be a four on a longboard and a one on a shortboard, which is the point '
+    +'of having both. Size sets the number and wind holds it down: a clean '
+    +'knee high morning will never be a five, and a head high day stops '
+    +'being one as soon as it blows out.</p>';
 }
 
 function render(d){
