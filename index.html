@@ -133,8 +133,12 @@
   .fc-band2{fill:#1E5A63;opacity:.75}
   .fc-line{fill:none;stroke:#5DCAA5;stroke-width:2.2;stroke-linejoin:round}
   .fc-div{stroke:#273239;stroke-width:1}
-  .fcrow{display:flex;align-items:baseline;gap:10px;padding:9px 0;
-         border-top:1px solid var(--rule)}
+  .fcrow{display:flex;align-items:baseline;gap:10px;padding:9px 0 9px 11px;
+         border-top:1px solid var(--rule);border-left:3px solid transparent;
+         flex-wrap:wrap}
+  .fcsub{flex-basis:100%;font-size:12px;color:var(--paper3);
+         padding-left:72px;margin-top:2px}
+  @media (max-width:420px){ .fcsub{padding-left:0} }
   .fcrow:first-of-type{border-top:0}
   .fcd{font:400 12px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;
        color:var(--paper2);width:62px;flex:none}
@@ -392,20 +396,31 @@ function renderForecast(d){
   var rows="";
   order.forEach(function(k){
     var r=daily[k].row, d2=daily[k].d;
-    rows+='<div class="fcrow"><span class="fcd">'
+    /* The left edge carries the wind grading at the day's biggest hour --
+       the same colour key as the 24 hour band, so the two read together.
+       Colourless when the wind feed is missing rather than guessed green. */
+    var edge=r.colour?(COL[r.colour]||"#F0B429"):"transparent";
+    var sub=[];
+    if(r.phrase) sub.push(r.phrase+" &mdash; "+r.wind_point+" "+r.wind_kt+" kt");
+    if(r.shortboard!==null&&r.shortboard!==undefined)
+      sub.push("shortboard "+r.shortboard+", longboard "+r.longboard);
+    sub.push("could be "+r.p10.toFixed(1)+"&ndash;"+r.p90.toFixed(1));
+    rows+='<div class="fcrow" style="border-left-color:'+edge+'">'
+      +'<span class="fcd">'
       +d2.toLocaleDateString([],{weekday:"short"})+" "+d2.getDate()+'</span>'
       +'<span class="fcv">'+r.low_ft.toFixed(1)+'&ndash;'+r.peak_ft.toFixed(1)
       +' ft</span>'
       +(r.rung?'<span class="fcr">'+r.rung.toLowerCase()+'</span>':'')
-      +'<span class="fcc">'+r.period_s.toFixed(0)+'s '+r.point
-      +' &middot; could be '+r.p10.toFixed(1)+'&ndash;'+r.p90.toFixed(1)+'</span>'
+      +'<span class="fcc">'+r.period_s.toFixed(0)+'s '+r.point+'</span>'
+      +'<span class="fcsub">'+sub.join(" &middot; ")+'</span>'
       +'</div>';
   });
   el.innerHTML='<h2>Next 7 days</h2>'+fcChart(f)+rows
     +'<p class="fcnote">The line is the best single guess at the peak of the '
     +'sets. The shaded band is where it has actually landed before, measured '
-    +'against the buoy &mdash; it widens further out. Height only for now; '
-    +'wind is not in this feed yet.</p>';
+    +'against the buoy &mdash; it widens further out. Heights come from '
+    +'GFS&#8209;Wave, wind from the NWS gridpoint forecast; '
+    +'conditions and ratings are for the biggest hour of each day.</p>';
 }
 
 function render(d){
