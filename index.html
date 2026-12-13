@@ -166,17 +166,21 @@
   .glsst{color:#6FB6C6}
   .glb{border-radius:3px;padding:5px 7px 6px;display:flex;
        flex-direction:column;gap:2px;min-width:0;justify-content:center}
-  .glb u{text-decoration:none;display:flex;justify-content:space-between;
-         align-items:center;gap:4px;font:400 9.5px/1 var(--disp);
-         letter-spacing:.08em;opacity:.85}
-  .glb u em{font-style:normal;display:inline-flex;align-items:center;gap:3px;
-            white-space:nowrap}
+  .glb u{text-decoration:none;display:block;font:400 9.5px/1 var(--disp);
+         letter-spacing:.14em;opacity:.7}
+  /* Height and wind sit on one line, touching. Split across the corners of
+     the cell they read as two separate facts; side by side they read as one. */
+  .glb b{display:flex;align-items:center;gap:6px}
+  .glb em{font-style:normal;display:inline-flex;align-items:center;gap:3px;
+          white-space:nowrap;font:400 10px/1 var(--disp);letter-spacing:.06em;
+          opacity:.85}
   /* The page-wide svg rule stretches charts to full width; the little wind
      dart must opt out of all of it. */
   .glb svg{display:block;width:11px;height:11px;background:none;
            border-radius:0;flex:0 0 11px}
   .glb b{font-weight:600;font-size:14.5px;white-space:nowrap;
          font-feature-settings:"tnum"}
+  .glb b>span{flex:0 0 auto}
   .gl-g{background:#2F7D32;color:#EAF7EA}
   .gl-y{background:#C98A10;color:#2B1C00}
   .gl-r{background:#C0392B;color:#FDECEA}
@@ -185,6 +189,9 @@
           font:400 9px/1 var(--disp);letter-spacing:.14em;
           text-transform:uppercase;color:var(--paper3);margin-bottom:7px}
   .glhead span:nth-child(2),.glhead span:nth-child(3){text-align:right}
+  .glb em i{font-style:normal}
+  /* Small phones: the dart already carries the direction, so the letters go. */
+  @media (max-width:379px){ .glb em i{display:none} }
   @media (max-width:359px){
     .glrow,.glhead{grid-template-columns:28px 23px 23px 1fr 1fr;gap:4px}
     .glb{padding:5px 5px 6px}
@@ -439,10 +446,11 @@ function glance(f){
       /* Wind in mph here, not knots: this row is for someone who is not a
          surfer reading a buoy page. */
       var w=(r.wind_mph!==null&&r.wind_mph!==undefined)
-            ? '<em>'+windArrow(r.wind_deg)+(r.wind_point||"")+" "+r.wind_mph+'</em>'
-            : "<em></em>";
-      out+='<span class="glb '+glColour(r.colour)+'"><u><span>'+pair[0]
-        +'</span>'+w+'</u><b>'+ftRange(r)+'</b></span>';
+            ? '<em>'+windArrow(r.wind_deg)+'<i>'+(r.wind_point||"")+'</i> '
+              +r.wind_mph+'</em>'
+            : "";
+      out+='<span class="glb '+glColour(r.colour)+'"><u>'+pair[0]
+        +'</u><b><span>'+ftRange(r)+'</span>'+w+'</b></span>';
     });
     out+='</div>';
   });
