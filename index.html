@@ -129,10 +129,15 @@
   .tabs .on{color:var(--paper);border-bottom-color:var(--teal)}
   /* Seven days. The cone is the honest part: the line is one number and
      the band is where the buoy has actually landed relative to it. */
-  .fc-band{fill:#17424A;opacity:.55}
-  .fc-band2{fill:#1E5A63;opacity:.75}
-  .fc-line{fill:none;stroke:#5DCAA5;stroke-width:2.2;stroke-linejoin:round}
-  .fc-div{stroke:#273239;stroke-width:1}
+  /* Outer band is the wide case, inner the likely one. Both get a faint
+     edge so the cone reads as a shape rather than a wash. */
+  .fc-band{fill:#12343A;opacity:.85;stroke:#1E5A63;stroke-width:1}
+  .fc-band2{fill:#1E5A63;opacity:.9}
+  .fc-line{fill:none;stroke:#7FE3BE;stroke-width:3;stroke-linejoin:round;
+           stroke-linecap:round}
+  .fc-dot{fill:#0C1317;stroke:#7FE3BE;stroke-width:2.2}
+  .fc-div{stroke:#2E3B43;stroke-width:1}
+  .fc-key{font:400 10px/1 var(--body);fill:#7C776E}
   .fcrow{display:flex;align-items:baseline;gap:10px;padding:9px 0 9px 11px;
          border-top:1px solid var(--rule);border-left:3px solid transparent;
          flex-wrap:wrap}
@@ -146,6 +151,39 @@
   .fcr{font-size:12.5px;color:var(--paper3)}
   .fcc{font-size:11.5px;color:#5F6A6F;margin-left:auto;white-space:nowrap}
   .fcnote{color:var(--paper3);font-size:12.5px;line-height:1.6;margin:14px 0 0}
+  /* The glance strip. Built to be screenshotted and sent: seven days,
+     one row each, no scrolling, no interaction, readable at a thumbnail.
+     Three colours only -- green, yellow, red -- so it reads instantly. */
+  .gl{margin:0 0 4px}
+  .glrow{display:grid;grid-template-columns:54px 42px 1fr 1fr;gap:6px;
+         align-items:stretch;margin-bottom:5px}
+  .gld{font:400 12px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;
+       color:var(--paper2);align-self:center}
+  .gld b{display:block;font-weight:400;font-size:14px;color:var(--paper)}
+  .glsst{font:400 14px/1 var(--disp);color:var(--paper2);align-self:center;
+         text-align:right;font-feature-settings:"tnum"}
+  .glb{border-radius:3px;padding:7px 8px;display:flex;align-items:baseline;
+       justify-content:space-between;gap:6px;min-width:0}
+  .glb i{font-style:normal;font:400 10px/1 var(--disp);letter-spacing:.1em;
+         opacity:.75}
+  .glb b{font-weight:600;font-size:14.5px;white-space:nowrap;
+         font-feature-settings:"tnum"}
+  .gl-g{background:#2F7D32;color:#EAF7EA}
+  .gl-y{background:#C98A10;color:#2B1C00}
+  .gl-r{background:#C0392B;color:#FDECEA}
+  .gl-n{background:#263039;color:var(--paper3)}
+  .glhead{display:grid;grid-template-columns:54px 42px 1fr 1fr;gap:6px;
+          font:400 9.5px/1 var(--disp);letter-spacing:.16em;
+          text-transform:uppercase;color:var(--paper3);margin-bottom:7px}
+  .glhead span:nth-child(2){text-align:right}
+  /* Small phones: tighten rather than clip. */
+  @media (max-width:359px){
+    .glrow,.glhead{grid-template-columns:44px 34px 1fr 1fr;gap:4px}
+    .glb{padding:7px 6px}
+    .glb b{font-size:13px}
+    .gld b{font-size:13px}
+    .glsst{font-size:13px}
+  }
   footer{padding-top:20px;color:var(--paper3);font-size:12px;line-height:1.65}
   footer a{color:var(--paper2)}
   .flag{margin-top:14px;padding:10px 14px;border-left:3px solid var(--y);
@@ -328,23 +366,77 @@ var DEFAULT_RO="";
 /* Seven-day forecast. Height and the cone only for now -- the bulletin
    carries no wind, so conditions and fun factor stay out rather than being
    invented. The day rows are built to take them when they arrive. */
+/* Collapse Mark's five condition steps to three for the glance strip.
+   Green, yellow, red only -- the whole point is that it reads at a
+   glance from a screenshot on someone else's phone. */
+function glColour(c){
+  if(c==="g"||c==="gy") return "gl-g";
+  if(c==="y"||c==="yr") return "gl-y";
+  if(c==="r") return "gl-r";
+  return "gl-n";
+}
+function halfDay(hours){
+  if(!hours.length) return null;
+  var lo=Math.min.apply(null,hours.map(function(r){return r.low_ft}));
+  var hi=Math.max.apply(null,hours.map(function(r){return r.peak_ft}));
+  /* Worst conditions in the window, not the average: a clean dawn that
+     blows out by nine is not a clean morning. */
+  var rank={"g":0,"gy":1,"y":2,"yr":3,"r":4}, worst=null;
+  hours.forEach(function(r){
+    if(r.colour&&(worst===null||rank[r.colour]>rank[worst])) worst=r.colour;
+  });
+  return {lo:lo, hi:hi, colour:worst};
+}
+function glance(f){
+  var days={}, order=[];
+  f.forEach(function(r){
+    var t=new Date(r.t);
+    var k=t.getFullYear()+"-"+t.getMonth()+"-"+t.getDate();
+    if(!days[k]){ days[k]={d:t, am:[], pm:[], sst:null}; order.push(k); }
+    var h=t.getHours();
+    if(h>=5&&h<12) days[k].am.push(r);
+    else if(h>=12&&h<19) days[k].pm.push(r);
+    if(r.sst_f!==null&&r.sst_f!==undefined&&days[k].sst===null)
+      days[k].sst=r.sst_f;
+  });
+  var out='<div class="glhead"><span>Day</span><span>Water</span>'
+    +'<span>Morning</span><span>Afternoon</span></div>';
+  order.slice(0,7).forEach(function(k){
+    var D=days[k];
+    out+='<div class="glrow"><span class="gld">'
+      +D.d.toLocaleDateString([],{weekday:"short"})+'<b>'+D.d.getDate()+'</b></span>'
+      +'<span class="glsst">'+(D.sst!==null?Math.round(D.sst)+"\u00B0":"&mdash;")
+      +'</span>';
+    [["AM",D.am],["PM",D.pm]].forEach(function(pair){
+      var h=halfDay(pair[1]);
+      if(!h){ out+='<span class="glb gl-n"><i>'+pair[0]+'</i><b>&mdash;</b></span>'; return; }
+      out+='<span class="glb '+glColour(h.colour)+'"><i>'+pair[0]+'</i><b>'
+        +h.lo.toFixed(1)+'\u2013'+h.hi.toFixed(1)+' ft</b></span>';
+    });
+    out+='</div>';
+  });
+  return out;
+}
+
 function fcChart(f){
-  var W=500,H=170,L=30,R=10,T=14,B=28,PB=H-B;
+  /* Taller than it was, with room on the right so the last day label and
+     the top of the band are never clipped. */
+  var W=500,H=230,L=34,R=16,T=16,B=34,PB=H-B;
   var lo=Math.min.apply(null,f.map(function(r){return r.p10}));
   var hi=Math.max.apply(null,f.map(function(r){return r.p90}));
-  lo=Math.max(0,lo-0.3); hi=hi+0.3;
+  lo=Math.max(0,lo-0.3); hi=hi+0.4;
   var t0=new Date(f[0].t).getTime(), t1=new Date(f[f.length-1].t).getTime();
   var x=function(ms){return L+(ms-t0)*(W-L-R)/(t1-t0)};
   var y=function(v){return T+(hi-v)*(PB-T)/(hi-lo)};
   function band(aKey,bKey,cls){
     var up="",dn="";
     f.forEach(function(r,i){
-      var px=x(new Date(r.t).getTime());
-      up+=(i?"L":"M")+px.toFixed(1)+","+y(r[bKey]).toFixed(1);
+      up+=(i?"L":"M")+x(new Date(r.t).getTime()).toFixed(1)+","
+        +y(r[bKey]).toFixed(1);
     });
     for(var i=f.length-1;i>=0;i--){
-      var px=x(new Date(f[i].t).getTime());
-      dn+="L"+px.toFixed(1)+","+y(f[i][aKey]).toFixed(1);
+      dn+="L"+x(new Date(f[i].t).getTime()).toFixed(1)+","
+        +y(f[i][aKey]).toFixed(1);
     }
     return '<path class="'+cls+'" d="'+up+dn+'Z"/>';
   }
@@ -353,31 +445,48 @@ function fcChart(f){
     line+=(i?"L":"M")+x(new Date(r.t).getTime()).toFixed(1)+","
       +y(r.peak_ft).toFixed(1);
   });
-  var grid="",ticks="";
+  var grid="";
   niceTicks(lo,hi).forEach(function(v){
-    grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v).toFixed(1)+'" y2="'
-      +y(v).toFixed(1)+'" stroke="#1C262B"/>'
-      +'<text x="'+(L-6)+'" y="'+(y(v)+3.5).toFixed(1)+'" fill="#7C776E" '
-      +'font-size="10" font-family="Bitter,serif" text-anchor="end">'
+    var py=y(v).toFixed(1);
+    grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+py+'" y2="'+py
+      +'" stroke="#1C262B"/>'
+      +'<text x="'+(L-7)+'" y="'+(y(v)+3.5).toFixed(1)+'" fill="#7C776E" '
+      +'font-size="11" font-family="Bitter,serif" text-anchor="end">'
       +v.toFixed(v%1?1:0)+'</text>';
   });
-  var seen={};
+  /* Day boundaries, with the label centred in its day and a dot on the
+     day's biggest hour -- that peak is what people read off the chart. */
+  var bounds=[],peaks={},seen={};
   f.forEach(function(r){
-    var d=new Date(r.t), k=d.toDateString();
-    if(seen[k]||d.getHours()>3) return;
-    seen[k]=1;
-    var px=x(d.getTime());
-    if(px<=L+2||px>=W-R-2) return;
-    ticks+='<line class="fc-div" x1="'+px.toFixed(1)+'" x2="'+px.toFixed(1)
-      +'" y1="'+T+'" y2="'+PB+'"/>'
-      +'<text x="'+(px+4).toFixed(1)+'" y="'+(H-8)+'" fill="#7C776E" '
-      +'font-size="10" font-family="Bitter,serif">'
-      +d.toLocaleDateString([],{weekday:"short"})+'</text>';
+    var d=new Date(r.t);
+    var k=d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
+    if(!seen[k]){ seen[k]=1; bounds.push({k:k,d:d,ms:d.getTime()}); }
+    if(!peaks[k]||r.peak_ft>peaks[k].peak_ft) peaks[k]=r;
+  });
+  var ticks="",dots="";
+  bounds.forEach(function(b,i){
+    var x0=i?x(b.ms):L, x1=(i+1<bounds.length)?x(bounds[i+1].ms):(W-R);
+    if(i) ticks+='<line class="fc-div" x1="'+x0.toFixed(1)+'" x2="'
+      +x0.toFixed(1)+'" y1="'+T+'" y2="'+PB+'"/>';
+    var mid=(x0+x1)/2;
+    if(x1-x0>24) ticks+='<text x="'+mid.toFixed(1)+'" y="'+(H-18)
+      +'" fill="#AFA89C" font-size="11" font-family="Bitter,serif" '
+      +'text-anchor="middle">'
+      +b.d.toLocaleDateString([],{weekday:"short"})+'</text>'
+      +'<text x="'+mid.toFixed(1)+'" y="'+(H-6)
+      +'" fill="#7C776E" font-size="10" font-family="Bitter,serif" '
+      +'text-anchor="middle">'+(b.d.getMonth()+1)+"/"+b.d.getDate()+'</text>';
+    var pk=peaks[b.k];
+    if(pk) dots+='<circle class="fc-dot" cx="'
+      +x(new Date(pk.t).getTime()).toFixed(1)+'" cy="'
+      +y(pk.peak_ft).toFixed(1)+'" r="3.2"/>';
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Seven day '
     +'surf height forecast with uncertainty band">'+grid
     +band("p10","p90","fc-band")+band("p25","p75","fc-band2")
-    +'<path class="fc-line" d="'+line+'"/>'+ticks+'</svg>';
+    +'<path class="fc-line" d="'+line+'"/>'+dots+ticks
+    +'<text class="fc-key" x="'+L+'" y="'+(T-5)+'">feet &middot; shaded = '
+    +'range of outcomes</text></svg>';
 }
 
 function renderForecast(d){
@@ -390,20 +499,26 @@ function renderForecast(d){
   f.forEach(function(r){
     var d2=new Date(r.t);
     var k=d2.getFullYear()+"-"+d2.getMonth()+"-"+d2.getDate();
-    if(!daily[k]){ daily[k]={row:r, d:d2}; order.push(k); }
+    if(!daily[k]){ daily[k]={row:r, wrow:null, d:d2}; order.push(k); }
     else if(r.peak_ft>daily[k].row.peak_ft) daily[k].row=r;
+    /* The wind grid runs out before the waves do, so track the biggest
+       hour that HAS wind separately. Without this a day whose peak falls
+       past the end of the grid rendered with no conditions at all. */
+    if(r.cond&&(!daily[k].wrow||r.peak_ft>daily[k].wrow.peak_ft))
+      daily[k].wrow=r;
   });
   var rows="";
   order.forEach(function(k){
-    var r=daily[k].row, d2=daily[k].d;
+    var r=daily[k].row, d2=daily[k].d, wr=daily[k].wrow||r;
     /* The left edge carries the wind grading at the day's biggest hour --
        the same colour key as the 24 hour band, so the two read together.
        Colourless when the wind feed is missing rather than guessed green. */
-    var edge=r.colour?(COL[r.colour]||"#F0B429"):"transparent";
+    var edge=wr.colour?(COL[wr.colour]||"#F0B429"):"transparent";
     var sub=[];
-    if(r.phrase) sub.push(r.phrase+" &mdash; "+r.wind_point+" "+r.wind_kt+" kt");
-    if(r.shortboard!==null&&r.shortboard!==undefined)
-      sub.push("shortboard "+r.shortboard+", longboard "+r.longboard);
+    if(wr.phrase) sub.push(wr.phrase+" &mdash; "+wr.wind_point+" "
+      +wr.wind_kt+" kt");
+    if(wr.shortboard!==null&&wr.shortboard!==undefined)
+      sub.push("shortboard "+wr.shortboard+", longboard "+wr.longboard);
     sub.push("could be "+r.p10.toFixed(1)+"&ndash;"+r.p90.toFixed(1));
     rows+='<div class="fcrow" style="border-left-color:'+edge+'">'
       +'<span class="fcd">'
@@ -415,7 +530,9 @@ function renderForecast(d){
       +'<span class="fcsub">'+sub.join(" &middot; ")+'</span>'
       +'</div>';
   });
-  el.innerHTML='<h2>Next 7 days</h2>'+fcChart(f)+rows
+  el.innerHTML='<h2>Next 7 days</h2>'
+    +'<div class="gl">'+glance(f)+'</div>'
+    +fcChart(f)+rows
     +'<p class="fcnote">The line is the best single guess at the peak of the '
     +'sets. The shaded band is where it has actually landed before, measured '
     +'against the buoy &mdash; it widens further out. Heights come from '
