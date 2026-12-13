@@ -32,9 +32,22 @@
   h2{font:400 15px/1 var(--disp);letter-spacing:.11em;text-transform:uppercase;
      color:var(--paper2);margin:0 0 14px}
 
-  .big{font:400 62px/.85 var(--disp);font-feature-settings:"tnum"}
-  .big span{font-size:24px;color:var(--paper2);margin-left:5px;vertical-align:.14em}
+  .big{font:400 62px/.85 var(--disp);font-feature-settings:"tnum";
+       display:flex;align-items:flex-end;gap:5px}
+  .big span{font-size:24px;color:var(--paper2);vertical-align:.14em}
+  /* Sits against the number itself. In the footer it was true and unread;
+     the whole figure is misread if this is missed. */
+  .basis{font:400 10px/1.25 var(--disp);letter-spacing:.14em;
+         text-transform:uppercase;color:var(--paper3);font-style:normal;
+         padding-bottom:7px;margin-left:5px}
   .rungs{font-size:15px;color:var(--paper2);margin-top:8px}
+
+  .tide{margin-top:16px;padding-left:14px;border-left:3px solid #39444B}
+  .tide.warn{border-left-color:var(--y)}
+  .tl{font:400 10px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;
+      color:var(--paper3);margin-right:9px}
+  .tv{font-size:14px;color:var(--paper2)}
+  .tn{margin:5px 0 0;font-size:13.5px;color:var(--paper);line-height:1.45}
   .trendword{color:var(--teal)}
   .taken{font-size:12px;color:var(--paper3);font-style:italic;margin:14px 0 0}
 
@@ -298,6 +311,20 @@ function render(d){
   var when=new Date(d.wave_ob_utc).toLocaleString([],
     {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
 
+  /* Tide. The advice text is written in the engine, not here, so the page
+     cannot invent a caveat the model did not make. */
+  var tideHtml="";
+  if(d.tide){
+    var nx=new Date(d.tide.next.t).toLocaleTimeString([],
+      {hour:"numeric",minute:"2-digit"});
+    var word=d.tide.next.type==="H"?"High":"Low";
+    tideHtml='<div class="tide'+(d.tide.note?" warn":"")+'">'+
+      '<span class="tl">Tide</span>'+
+      '<span class="tv">'+d.tide.state+' &middot; '+word.toLowerCase()+
+      ' at '+nx+'</span>'+
+      (d.tide.note?'<p class="tn">'+d.tide.note+'</p>':'')+'</div>';
+  }
+
   /* Only call it when the gap is worth acting on. A 4 against a 3 is two
      good sessions, not a verdict, and saying "not a longboard day" about
      a 3 reads as sneering at the board. */
@@ -309,7 +336,8 @@ function render(d){
 
   document.getElementById("app").innerHTML =
     '<section>'+
-      '<div class="big">'+s.peak_ft.toFixed(1)+'<span>ft</span></div>'+
+      '<div class="big">'+s.peak_ft.toFixed(1)+'<span>ft</span>'+
+        '<em class="basis">high end<br>of the sets</em></div>'+
       '<div class="rungs">'+s.low_rung.toLowerCase()+' to '+
         s.peak_rung.toLowerCase()+' &middot; '+s.low_ft.toFixed(1)+' to '+
         s.peak_ft.toFixed(1)+' ft'+
@@ -325,6 +353,7 @@ function render(d){
           '<span class="n">'+ff.longboard+' of 5</span></div>'+
         split+
       '</div>'+
+      tideHtml+
       '<p class="taken">Buoy 41110 and the pier, '+when+'.</p>'+
       (d.degraded?'<p class="flag">The buoy’s detailed wave data is '+
         'offline, so this is read off the combined sea state. Treat it as '+
