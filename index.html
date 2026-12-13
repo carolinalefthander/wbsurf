@@ -66,6 +66,14 @@
   .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #39444B}
   .dot.on{background:var(--teal);border-color:var(--teal)}
   .brd .n{font-size:12px;color:var(--paper3);margin-left:2px}
+  /* The daily rows carry the same rating as the nowcast, just smaller.
+     Spelling it out as "shortboard 2" made a row of prose out of a score. */
+  .ffs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ff{display:flex;align-items:center;gap:5px}
+  .ff i{font-style:normal;font:400 9.5px/1 var(--disp);letter-spacing:.12em;
+        text-transform:uppercase;color:var(--paper3)}
+  .ff .dots{gap:3px}
+  .ff .dot{width:9px;height:9px;border-width:1.2px}
   .split{font-size:12.5px;color:var(--paper2);margin:9px 0 0;padding-left:94px}
   @media (max-width:420px){ .split{padding-left:0} }
 
@@ -142,6 +150,7 @@
          border-top:1px solid var(--rule);border-left:3px solid transparent;
          flex-wrap:wrap}
   .fcsub{flex-basis:100%;font-size:12px;color:var(--paper3);
+         display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:6px;
          padding-left:72px;margin-top:2px}
   @media (max-width:420px){ .fcsub{padding-left:0} }
   .fcrow:first-of-type{border-top:0}
@@ -555,9 +564,13 @@ function renderForecast(d){
     var sub=[];
     if(wr.phrase) sub.push(wr.phrase+" &mdash; "+wr.wind_point+" "
       +wr.wind_kt+" kt");
-    if(wr.shortboard!==null&&wr.shortboard!==undefined)
-      sub.push("shortboard "+wr.shortboard+", longboard "+wr.longboard);
     sub.push("could be "+r.p10.toFixed(1)+"&ndash;"+r.p90.toFixed(1));
+    /* The rating is a score out of five, so it is drawn as one. */
+    var rate="";
+    if(wr.shortboard!==null&&wr.shortboard!==undefined)
+      rate='<span class="ffs">'
+        +'<span class="ff"><i>Short</i>'+dots(wr.shortboard)+'</span>'
+        +'<span class="ff"><i>Long</i>'+dots(wr.longboard)+'</span></span>';
     rows+='<div class="fcrow" style="border-left-color:'+edge+'">'
       +'<span class="fcd">'
       +d2.toLocaleDateString([],{weekday:"short"})+" "+d2.getDate()+'</span>'
@@ -565,7 +578,7 @@ function renderForecast(d){
       +' ft</span>'
       +(r.rung?'<span class="fcr">'+r.rung.toLowerCase()+'</span>':'')
       +'<span class="fcc">'+r.period_s.toFixed(0)+'s '+r.point+'</span>'
-      +'<span class="fcsub">'+sub.join(" &middot; ")+'</span>'
+      +'<span class="fcsub">'+sub.join(" &middot; ")+rate+'</span>'
       +'</div>';
   });
   el.innerHTML='<h2>Next 7 days</h2>'
