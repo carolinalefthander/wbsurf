@@ -127,6 +127,21 @@
         color:var(--paper3);border-bottom:2px solid transparent;margin-bottom:-1px}
   .tabs a:hover{color:var(--paper2)}
   .tabs .on{color:var(--paper);border-bottom-color:var(--teal)}
+  /* Seven days. The cone is the honest part: the line is one number and
+     the band is where the buoy has actually landed relative to it. */
+  .fc-band{fill:#17424A;opacity:.55}
+  .fc-band2{fill:#1E5A63;opacity:.75}
+  .fc-line{fill:none;stroke:#5DCAA5;stroke-width:2.2;stroke-linejoin:round}
+  .fc-div{stroke:#273239;stroke-width:1}
+  .fcrow{display:flex;align-items:baseline;gap:10px;padding:9px 0;
+         border-top:1px solid var(--rule)}
+  .fcrow:first-of-type{border-top:0}
+  .fcd{font:400 12px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;
+       color:var(--paper2);width:62px;flex:none}
+  .fcv{font-size:15px;font-feature-settings:"tnum"}
+  .fcr{font-size:12.5px;color:var(--paper3)}
+  .fcc{font-size:11.5px;color:#5F6A6F;margin-left:auto;white-space:nowrap}
+  .fcnote{color:var(--paper3);font-size:12.5px;line-height:1.6;margin:14px 0 0}
   footer{padding-top:20px;color:var(--paper3);font-size:12px;line-height:1.65}
   footer a{color:var(--paper2)}
   .flag{margin-top:14px;padding:10px 14px;border-left:3px solid var(--y);
@@ -306,6 +321,93 @@ function wireSpark(pts){
 }
 var DEFAULT_RO="";
 
+/* Seven-day forecast. Height and the cone only for now -- the bulletin
+   carries no wind, so conditions and fun factor stay out rather than being
+   invented. The day rows are built to take them when they arrive. */
+function fcChart(f){
+  var W=500,H=170,L=30,R=10,T=14,B=28,PB=H-B;
+  var lo=Math.min.apply(null,f.map(function(r){return r.p10}));
+  var hi=Math.max.apply(null,f.map(function(r){return r.p90}));
+  lo=Math.max(0,lo-0.3); hi=hi+0.3;
+  var t0=new Date(f[0].t).getTime(), t1=new Date(f[f.length-1].t).getTime();
+  var x=function(ms){return L+(ms-t0)*(W-L-R)/(t1-t0)};
+  var y=function(v){return T+(hi-v)*(PB-T)/(hi-lo)};
+  function band(aKey,bKey,cls){
+    var up="",dn="";
+    f.forEach(function(r,i){
+      var px=x(new Date(r.t).getTime());
+      up+=(i?"L":"M")+px.toFixed(1)+","+y(r[bKey]).toFixed(1);
+    });
+    for(var i=f.length-1;i>=0;i--){
+      var px=x(new Date(f[i].t).getTime());
+      dn+="L"+px.toFixed(1)+","+y(f[i][aKey]).toFixed(1);
+    }
+    return '<path class="'+cls+'" d="'+up+dn+'Z"/>';
+  }
+  var line="";
+  f.forEach(function(r,i){
+    line+=(i?"L":"M")+x(new Date(r.t).getTime()).toFixed(1)+","
+      +y(r.peak_ft).toFixed(1);
+  });
+  var grid="",ticks="";
+  niceTicks(lo,hi).forEach(function(v){
+    grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v).toFixed(1)+'" y2="'
+      +y(v).toFixed(1)+'" stroke="#1C262B"/>'
+      +'<text x="'+(L-6)+'" y="'+(y(v)+3.5).toFixed(1)+'" fill="#7C776E" '
+      +'font-size="10" font-family="Bitter,serif" text-anchor="end">'
+      +v.toFixed(v%1?1:0)+'</text>';
+  });
+  var seen={};
+  f.forEach(function(r){
+    var d=new Date(r.t), k=d.toDateString();
+    if(seen[k]||d.getHours()>3) return;
+    seen[k]=1;
+    var px=x(d.getTime());
+    if(px<=L+2||px>=W-R-2) return;
+    ticks+='<line class="fc-div" x1="'+px.toFixed(1)+'" x2="'+px.toFixed(1)
+      +'" y1="'+T+'" y2="'+PB+'"/>'
+      +'<text x="'+(px+4).toFixed(1)+'" y="'+(H-8)+'" fill="#7C776E" '
+      +'font-size="10" font-family="Bitter,serif">'
+      +d.toLocaleDateString([],{weekday:"short"})+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Seven day '
+    +'surf height forecast with uncertainty band">'+grid
+    +band("p10","p90","fc-band")+band("p25","p75","fc-band2")
+    +'<path class="fc-line" d="'+line+'"/>'+ticks+'</svg>';
+}
+
+function renderForecast(d){
+  var el=document.getElementById("fcast"); if(!el||!d||!d.forecast) return;
+  var f=d.forecast; if(f.length<8) return;
+  /* Group by LOCAL day, not the UTC date in the timestamp. Slicing the
+     ISO string splits a single evening in two -- 7 PM Monday here is
+     already Tuesday in UTC, so Monday was appearing twice. */
+  var daily={}, order=[];
+  f.forEach(function(r){
+    var d2=new Date(r.t);
+    var k=d2.getFullYear()+"-"+d2.getMonth()+"-"+d2.getDate();
+    if(!daily[k]){ daily[k]={row:r, d:d2}; order.push(k); }
+    else if(r.peak_ft>daily[k].row.peak_ft) daily[k].row=r;
+  });
+  var rows="";
+  order.forEach(function(k){
+    var r=daily[k].row, d2=daily[k].d;
+    rows+='<div class="fcrow"><span class="fcd">'
+      +d2.toLocaleDateString([],{weekday:"short"})+" "+d2.getDate()+'</span>'
+      +'<span class="fcv">'+r.low_ft.toFixed(1)+'&ndash;'+r.peak_ft.toFixed(1)
+      +' ft</span>'
+      +(r.rung?'<span class="fcr">'+r.rung.toLowerCase()+'</span>':'')
+      +'<span class="fcc">'+r.period_s.toFixed(0)+'s '+r.point
+      +' &middot; could be '+r.p10.toFixed(1)+'&ndash;'+r.p90.toFixed(1)+'</span>'
+      +'</div>';
+  });
+  el.innerHTML='<h2>Next 7 days</h2>'+fcChart(f)+rows
+    +'<p class="fcnote">The line is the best single guess at the peak of the '
+    +'sets. The shaded band is where it has actually landed before, measured '
+    +'against the buoy &mdash; it widens further out. Height only for now; '
+    +'wind is not in this feed yet.</p>';
+}
+
 function render(d){
   var s=d.surf, w=d.wind, ff=d.fun_factor;
   var mx=Math.max.apply(null,d.partitions.map(function(p){return p.breaking_ft}));
@@ -385,6 +487,7 @@ function render(d){
       '<span class="sw" style="background:'+COL.r+'"></span>choppy'+
       '<em>&mdash; the band under the line is the wind</em></p>'+
       '</section>':'')+
+    '<section id="fcast"></section>'+
     '<section><h2>What’s running</h2><table>'+
       '<thead><tr><th>Wave train</th><th>Offshore</th><th>Breaks at</th></tr>'+
       '</thead><tbody>'+rowsHtml+'</tbody></table></section>';
@@ -404,7 +507,12 @@ function render(d){
 
 fetch("nowcast.json",{cache:"no-cache"})
   .then(function(r){return r.ok?r.json():null})
-  .then(function(j){ if(j) render(j); })
+  /* The fetch must stay on the same line as return: a newline after
+     `return` triggers automatic semicolon insertion and the second
+     request silently never happens. */
+  .then(function(j){ if(j) render(j); return fetch("forecast.json",{cache:"no-cache"}); })
+  .then(function(r){ return r && r.ok ? r.json() : null; })
+  .then(function(j){ if(j) renderForecast(j); })
   .catch(function(){});
 
 // One local sponsor, read from sponsor.json so swapping it is a one-file edit
