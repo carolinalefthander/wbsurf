@@ -168,16 +168,18 @@
        flex-direction:column;gap:2px;min-width:0;justify-content:center}
   .glb u{text-decoration:none;display:block;font:400 9.5px/1 var(--disp);
          letter-spacing:.14em;opacity:.7}
-  /* Height and wind sit on one line, touching. Split across the corners of
-     the cell they read as two separate facts; side by side they read as one. */
-  .glb b{display:flex;align-items:center;gap:6px}
-  .glb em{font-style:normal;display:inline-flex;align-items:center;gap:3px;
-          white-space:nowrap;font:400 10px/1 var(--disp);letter-spacing:.06em;
-          opacity:.85}
+  /* Height and wind on one line, each against its own edge, so nothing is
+     left hanging in the middle of the cell. */
+  .glb b{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .glb em{font-style:normal;display:inline-flex;align-items:center;gap:1px;
+          white-space:nowrap;font:600 13px/1 var(--body);
+          font-feature-settings:"tnum"}
   /* The page-wide svg rule stretches charts to full width; the little wind
      dart must opt out of all of it. */
-  .glb svg{display:block;width:11px;height:11px;background:none;
-           border-radius:0;flex:0 0 11px}
+  /* The page-wide svg rule stretches charts to full width; the wind dart
+     must opt out of all of it. Sized to read at a glance, like a buoy map. */
+  .glb svg{display:block;width:19px;height:19px;background:none;
+           border-radius:0;flex:0 0 19px}
   .glb b{font-weight:600;font-size:14.5px;white-space:nowrap;
          font-feature-settings:"tnum"}
   .glb b>span{flex:0 0 auto}
@@ -189,9 +191,6 @@
           font:400 9px/1 var(--disp);letter-spacing:.14em;
           text-transform:uppercase;color:var(--paper3);margin-bottom:7px}
   .glhead span:nth-child(2),.glhead span:nth-child(3){text-align:right}
-  .glb em i{font-style:normal}
-  /* Small phones: the dart already carries the direction, so the letters go. */
-  @media (max-width:379px){ .glb em i{display:none} }
   @media (max-width:359px){
     .glrow,.glhead{grid-template-columns:28px 23px 23px 1fr 1fr;gap:4px}
     .glb{padding:5px 5px 6px}
@@ -389,8 +388,9 @@ var DEFAULT_RO="";
    by the "from" bearing alone would send every arrow backwards. */
 function windArrow(fromDeg){
   if(fromDeg===null||fromDeg===undefined) return "";
-  return '<svg width="11" height="11" viewBox="0 0 10 10" aria-hidden="true">'
-    +'<polygon points="5,0.3 8.7,9.7 5,7.3 1.3,9.7" fill="currentColor" '
+  return '<svg width="19" height="19" viewBox="0 0 10 10" aria-hidden="true">'
+    +'<polygon points="5,0.4 8.8,9.6 5,7.2 1.2,9.6" fill="currentColor" '
+    +'stroke="rgba(0,0,0,.35)" stroke-width="0.4" stroke-linejoin="round" '
     +'transform="rotate('+((fromDeg+180)%360).toFixed(0)+' 5 5)"/></svg>';
 }
 
@@ -446,8 +446,7 @@ function glance(f){
       /* Wind in mph here, not knots: this row is for someone who is not a
          surfer reading a buoy page. */
       var w=(r.wind_mph!==null&&r.wind_mph!==undefined)
-            ? '<em>'+windArrow(r.wind_deg)+'<i>'+(r.wind_point||"")+'</i> '
-              +r.wind_mph+'</em>'
+            ? '<em>'+windArrow(r.wind_deg)+r.wind_mph+'</em>'
             : "";
       out+='<span class="glb '+glColour(r.colour)+'"><u>'+pair[0]
         +'</u><b><span>'+ftRange(r)+'</span>'+w+'</b></span>';
