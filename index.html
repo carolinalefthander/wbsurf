@@ -60,8 +60,8 @@
   .rungs{font-size:15px;color:var(--paper2);margin-top:8px}
   /* The height is a reading off a buoy at a moment, not a figure for the
      day. Saying so beside the number, not in small print at the bottom. */
-  .asof{font:400 11px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;
-        color:var(--teal);margin-top:10px}
+  .asof{font:400 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;
+        color:var(--teal);margin:0 0 14px}
 
   .tide{margin-top:16px;padding-left:14px;border-left:3px solid #39444B}
   .tide.warn{border-left-color:var(--y)}
@@ -70,8 +70,6 @@
   .tv{font-size:14px;color:var(--paper2)}
   .tn{margin:5px 0 0;font-size:13.5px;color:var(--paper);line-height:1.45}
   .trendword{color:var(--teal)}
-  .taken{font-size:12px;color:var(--paper3);font-style:italic;margin:14px 0 0}
-  .ffkey{font-size:12px;color:var(--paper3);margin:10px 0 0;max-width:34em}
 
   .cond{display:flex;align-items:center;gap:10px;margin-top:16px;padding-left:14px;
         border-left:3px solid var(--g)}
@@ -244,7 +242,6 @@
   <header>
     <p class="place">Wrightsville Beach &middot; North Carolina</p>
     <h1>Surf <em>Now</em></h1>
-    <p class="strap">Read straight off the buoys, refreshed through the day.</p>
   </header>
 
   <nav class="tabs">
@@ -665,12 +662,15 @@ function render(d){
 
   document.getElementById("app").innerHTML =
     '<section>'+
+      /* The first screen answers one question: what is it doing, now. The
+         eyebrow says so in words rather than leaving the reader to work out
+         whether this is a forecast. Everything that is not that has moved
+         below it. */
+      '<div class="asof">Surf right now &middot; '+clock+'</div>'+
       '<div class="big">'+s.peak_ft.toFixed(1)+'<span>ft</span>'+
         '<em class="basis">high end<br>of the sets</em></div>'+
-      '<div class="asof">Conditions at '+clock+'</div>'+
       '<div class="rungs">'+s.low_rung.toLowerCase()+' to '+
-        s.peak_rung.toLowerCase()+' &middot; '+s.low_ft.toFixed(1)+' to '+
-        s.peak_ft.toFixed(1)+' ft'+
+        s.peak_rung.toLowerCase()+
         (d.trend_word?' &middot; <span class="trendword">'+d.trend_word+
           '</span>':'')+'</div>'+
       '<div class="cond" style="border-left-color:'+(COL[w.colour]||"#F0B429")+'">'+
@@ -682,12 +682,8 @@ function render(d){
         '<div class="brd"><span class="nm">Longboard</span>'+dots(ff.longboard)+
           '<span class="n">'+ff.longboard+' of 5</span></div>'+
         split+
-        '<p class="ffkey">Five dots is as good as it gets here. Three is '
-          +'worth going. Rated separately because the same day is not the '
-          +'same wave on both boards.</p>'+
       '</div>'+
       tideHtml+
-      '<p class="taken">Buoy 41110 and the pier, '+when+'.</p>'+
       (d.degraded?'<p class="flag">The buoy’s detailed wave data is '+
         'offline, so this is read off the combined sea state. Treat it as '+
         'rough.</p>':'')+
