@@ -70,6 +70,20 @@
   .bar.w{background:#3E7F93}
   .note{color:var(--paper3);font-size:12.5px;line-height:1.6;margin:12px 0 0}
   svg{display:block;width:100%;height:auto;background:var(--ink2);border-radius:2px}
+  .hit{cursor:crosshair}
+  /* Fixed height so the chart does not jump when the readout changes
+     between a one-line and a two-line reading. */
+  .readout{min-height:2.6em;margin:10px 0 0;font-size:13.5px;
+           color:var(--paper2);line-height:1.3}
+  .readout b{font:400 12px/1 var(--disp);letter-spacing:.1em;
+             text-transform:uppercase;color:var(--paper);margin-right:7px}
+  .key{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 0;
+       font-size:11.5px;color:var(--paper3)}
+  .key .sw{width:15px;height:8px;display:inline-block;margin:0}
+  .key .sw:first-of-type{border-radius:1px 0 0 1px;margin-left:7px}
+  .key .sw:last-of-type{border-radius:0 1px 1px 0;margin-right:7px}
+  .key em{font-style:normal;color:#5F6A6F;margin-left:4px}
+  @media (max-width:420px){ .key em{display:none} }
 
   /* A slim strip above the masthead. Top of the page is the slot worth
      selling, but a boxed ad there would shout; a single line reads as a
@@ -132,26 +146,58 @@ function dots(n){
   return '<span class="dots">'+h+'</span>';
 }
 
-/* Last 24 hours of breaking height. A nowcast that cannot say which way
-   things are heading is half a nowcast. */
+/* Last 24 hours of breaking height, with the wind grading underneath it.
+   A nowcast that cannot say which way things are heading is half a
+   nowcast -- and height without conditions is the other half missing:
+   3 ft at dawn offshore and 3 ft at noon in a 20 kt onshore draw the
+   same line and are not the same morning. */
+function niceTicks(lo,hi){
+  var span=hi-lo, steps=[0.25,0.5,1,2,5], s=steps[steps.length-1];
+  for(var i=0;i<steps.length;i++){ if(span/steps[i]<=4.5){ s=steps[i]; break; } }
+  var out=[], v=Math.ceil(lo/s)*s;
+  for(; v<=hi+1e-9; v+=s) out.push(Math.round(v*100)/100);
+  return out;
+}
+
 function spark(pts){
   if(!pts||pts.length<4) return "";
-  var W=500,H=130,L=10,R=10,T=14,B=26;
+  var W=500,H=176,L=34,R=12,T=14,B=48;       // B leaves room for the strip
+  var PB=H-B;                                 // plot bottom
   var v=pts.map(function(p){return p.ft});
   var lo=Math.min.apply(null,v), hi=Math.max.apply(null,v);
   if(hi-lo<0.8){ var m=(hi+lo)/2; lo=m-0.4; hi=m+0.4; }
-  lo=Math.max(0,lo-0.2); hi=hi+0.2;
+  lo=Math.max(0,lo-0.25); hi=hi+0.25;
   var x=function(i){return L+i*(W-L-R)/(pts.length-1)};
-  var y=function(f){return T+(hi-f)*(H-T-B)/(hi-lo)};
-  var line="",area="";
+  var y=function(f){return T+(hi-f)*(PB-T)/(hi-lo)};
+
+  /* Labelled gridlines. Without them the line has a shape but no size,
+     and "is that a big change or a small one" is unanswerable. */
+  var grid="";
+  niceTicks(lo,hi).forEach(function(t){
+    grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t).toFixed(1)+'" y2="'+
+      y(t).toFixed(1)+'" stroke="#1C262B" stroke-width="1"/>'+
+      '<text x="'+(L-7)+'" y="'+(y(t)+3.5).toFixed(1)+'" fill="#7C776E" '+
+      'font-size="10" font-family="Bitter,serif" text-anchor="end">'+
+      t.toFixed(t%1?1:0)+'</text>';
+  });
+
+  var line="";
   pts.forEach(function(p,i){
     line+=(i?"L":"M")+x(i).toFixed(1)+","+y(p.ft).toFixed(1);
   });
-  area=line+"L"+x(pts.length-1).toFixed(1)+","+(H-B)+"L"+L+","+(H-B)+"Z";
+  var area=line+"L"+x(pts.length-1).toFixed(1)+","+PB+"L"+L+","+PB+"Z";
   var last=pts[pts.length-1];
-  /* The left end of a 24 h window is yesterday. An unqualified "11 AM"
-     there reads as this morning and quietly halves the span. */
-  var today=new Date(pts[pts.length-1].t).getDate(), ticks="";
+
+  /* Conditions as a band under the plot: one cell an hour, Mark's own
+     five-step colour key. */
+  var cw=(W-L-R)/pts.length, strip="";
+  pts.forEach(function(p,i){
+    strip+='<rect x="'+(L+i*cw).toFixed(1)+'" y="'+(PB+7)+'" width="'+
+      (cw+0.6).toFixed(1)+'" height="8" fill="'+(COL[p.colour]||"#F0B429")+
+      '" opacity=".85"/>';
+  });
+
+  var today=new Date(last.t).getDate(), ticks="";
   [0,Math.floor(pts.length/2),pts.length-1].forEach(function(i){
     var t=new Date(pts[i].t), lab;
     if(i===pts.length-1) lab="now";
@@ -160,15 +206,30 @@ function spark(pts){
       if(t.getDate()!==today)
         lab=t.toLocaleDateString([],{weekday:"short"})+" "+lab;
     }
-    ticks+='<text x="'+x(i).toFixed(0)+'" y="'+(H-8)+'" fill="#7C776E" '+
+    ticks+='<text x="'+x(i).toFixed(0)+'" y="'+(H-6)+'" fill="#7C776E" '+
       'font-size="10" font-family="Bitter,serif" text-anchor="'+
       (i===0?"start":i===pts.length-1?"end":"middle")+'">'+lab+'</text>';
   });
+
+  /* One invisible column per hour drives the hover. Full-height columns,
+     not the 2 px line itself, so a thumb on a phone can hit them. */
+  var hits="";
+  pts.forEach(function(p,i){
+    hits+='<rect class="hit" data-i="'+i+'" x="'+(L+i*cw).toFixed(1)+'" y="'+T+
+      '" width="'+cw.toFixed(1)+'" height="'+(PB-T+15)+'" fill="transparent"/>';
+  });
+
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Breaking '+
     'height over the last 24 hours, now '+last.ft+' feet">'+
+    grid+
     '<path d="'+area+'" fill="#17424A"/>'+
     '<path d="'+line+'" fill="none" stroke="#5DCAA5" stroke-width="2.5" '+
     'stroke-linejoin="round"/>'+
+    strip+
+    '<g id="cur" style="display:none">'+
+      '<line id="curl" y1="'+T+'" y2="'+(PB+15)+'" stroke="#F0EADF" '+
+      'stroke-width="1" opacity=".45"/>'+
+      '<circle id="curd" r="4.5" fill="#F0EADF"/></g>'+
     '<circle cx="'+x(pts.length-1).toFixed(1)+'" cy="'+y(last.ft).toFixed(1)+
     '" r="4" fill="#5DCAA5"/>'+
     /* Put the figure on whichever side the line is NOT coming from. Fixed
@@ -177,8 +238,46 @@ function spark(pts){
     '<text x="'+(x(pts.length-1)-8).toFixed(0)+'" y="'+
     (last.ft >= pts[pts.length-2].ft ? y(last.ft)-10 : y(last.ft)+19).toFixed(0)+
     '" fill="#5DCAA5" font-size="13" font-family="Anton,sans-serif" '+
-    'text-anchor="end">'+last.ft.toFixed(1)+'</text>'+ticks+'</svg>';
+    'text-anchor="end">'+last.ft.toFixed(1)+'</text>'+
+    ticks+hits+'</svg>';
 }
+
+/* Wire the hover up after the markup is in the document. Falls back to
+   nothing at all if anything is missing, because a broken readout should
+   not take the chart with it. */
+function wireSpark(pts){
+  var svg=document.querySelector("#trend svg"), ro=document.getElementById("ro");
+  if(!svg||!ro||!pts||pts.length<4) return;
+  var cur=svg.querySelector("#cur"), curl=svg.querySelector("#curl"),
+      curd=svg.querySelector("#curd");
+  var W=500,L=34,R=12,T=14,PB=176-48;
+  var v=pts.map(function(p){return p.ft});
+  var lo=Math.min.apply(null,v), hi=Math.max.apply(null,v);
+  if(hi-lo<0.8){ var m=(hi+lo)/2; lo=m-0.4; hi=m+0.4; }
+  lo=Math.max(0,lo-0.25); hi=hi+0.25;
+  var x=function(i){return L+i*(W-L-R)/(pts.length-1)};
+  var y=function(f){return T+(hi-f)*(PB-T)/(hi-lo)};
+
+  function show(i){
+    var p=pts[i], t=new Date(p.t);
+    var when=i===pts.length-1?"Now":t.toLocaleString([],
+      {weekday:"short",hour:"numeric"});
+    curl.setAttribute("x1",x(i)); curl.setAttribute("x2",x(i));
+    curd.setAttribute("cx",x(i)); curd.setAttribute("cy",y(p.ft));
+    cur.style.display="";
+    ro.innerHTML='<b>'+when+'</b> '+p.ft.toFixed(1)+' ft &middot; '+
+      p.pt+' '+p.kt+' kt &middot; '+p.cond;
+  }
+  function clear(){ cur.style.display="none"; ro.innerHTML=DEFAULT_RO; }
+
+  Array.prototype.forEach.call(svg.querySelectorAll(".hit"),function(r){
+    var i=+r.getAttribute("data-i");
+    r.addEventListener("pointerenter",function(){show(i)});
+    r.addEventListener("pointerdown",function(){show(i)});
+  });
+  svg.addEventListener("pointerleave",clear);
+}
+var DEFAULT_RO="";
 
 function render(d){
   var s=d.surf, w=d.wind, ff=d.fun_factor;
@@ -231,8 +330,18 @@ function render(d){
         'offline, so this is read off the combined sea state. Treat it as '+
         'rough.</p>':'')+
     '</section>'+
-    (d.trend&&d.trend.length>3?'<section><h2>Last 24 hours</h2>'+
-      spark(d.trend)+'</section>':'')+
+    (d.trend&&d.trend.length>3?'<section id="trend"><h2>Last 24 hours</h2>'+
+      spark(d.trend)+
+      '<p class="readout" id="ro"></p>'+
+      /* All five steps, in order. Three swatches left the orange band on
+         the chart unaccounted for, which is worse than no key. */
+      '<p class="key">clean<span class="sw" style="background:'+COL.g+'"></span>'+
+      '<span class="sw" style="background:'+COL.gy+'"></span>'+
+      '<span class="sw" style="background:'+COL.y+'"></span>'+
+      '<span class="sw" style="background:'+COL.yr+'"></span>'+
+      '<span class="sw" style="background:'+COL.r+'"></span>choppy'+
+      '<em>&mdash; the band under the line is the wind</em></p>'+
+      '</section>':'')+
     '<section><h2>What’s running</h2><table>'+
       '<thead><tr><th>Wave train</th><th>Offshore</th><th>Breaks at</th></tr>'+
       '</thead><tbody>'+rowsHtml+'</tbody></table></section>';
@@ -240,6 +349,14 @@ function render(d){
   document.getElementById("foot").textContent =
     "Peak of the range means the sets, not the average. Heights are a model "+
     "estimate from buoy data, not a measurement.";
+
+  if(d.trend&&d.trend.length>3){
+    DEFAULT_RO = window.matchMedia("(hover: none)").matches
+      ? "Tap the chart for any hour." : "Hover the chart for any hour.";
+    var ro=document.getElementById("ro");
+    if(ro) ro.innerHTML=DEFAULT_RO;
+    wireSpark(d.trend);
+  }
 }
 
 fetch("nowcast.json",{cache:"no-cache"})
