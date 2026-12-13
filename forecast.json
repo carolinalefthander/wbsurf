@@ -1,5 +1,5 @@
 {
- "issued_utc": "2026-12-13T19:33:58+00:00",
+ "issued_utc": "2026-12-13T20:00:36+00:00",
  "cycle_utc": "2026-12-13T12:00:00+00:00",
  "source": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/gfs.20261213/12/wave/station/bulls.t12z/gfswave.41110.bull",
  "station": "41110",
@@ -10,31 +10,10 @@
  "horizon_h": 168,
  "basis": "high end of the sets",
  "wind_source": "NWS gridpoint ILM/95,75",
+ "sst_source": "wbwater forecast",
+ "cone_widened_above_ft": 3.6,
  "note": "Heights from GFS-Wave; wind, conditions and ratings from the NWS gridpoint forecast.",
  "forecast": [
-  {
-   "t": "2026-12-13T20:00:00+00:00",
-   "lead_h": 8,
-   "peak_ft": 3.0,
-   "low_ft": 2.0,
-   "raw_ft": 2.6,
-   "rung": "Waist",
-   "period_s": 4.6,
-   "from_deg": 144,
-   "point": "SE",
-   "wind_deg": 140,
-   "wind_point": "SE",
-   "wind_kt": 10,
-   "cond": "fair to choppy",
-   "colour": "yr",
-   "phrase": "Light onshore, fair to choppy",
-   "shortboard": 1,
-   "longboard": 1,
-   "p10": 2.3,
-   "p25": 2.6,
-   "p75": 3.2,
-   "p90": 3.6
-  },
   {
    "t": "2026-12-13T21:00:00+00:00",
    "lead_h": 9,
@@ -45,6 +24,7 @@
    "period_s": 4.7,
    "from_deg": 145,
    "point": "SE",
+   "sst_f": null,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 10,
@@ -68,6 +48,7 @@
    "period_s": 4.8,
    "from_deg": 145,
    "point": "SE",
+   "sst_f": null,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 9,
@@ -91,6 +72,7 @@
    "period_s": 4.9,
    "from_deg": 144,
    "point": "SE",
+   "sst_f": null,
    "wind_deg": 120,
    "wind_point": "ESE",
    "wind_kt": 9,
@@ -114,6 +96,7 @@
    "period_s": 4.9,
    "from_deg": 143,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 120,
    "wind_point": "ESE",
    "wind_kt": 10,
@@ -137,6 +120,7 @@
    "period_s": 4.9,
    "from_deg": 141,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 120,
    "wind_point": "ESE",
    "wind_kt": 12,
@@ -160,6 +144,7 @@
    "period_s": 4.9,
    "from_deg": 136,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 120,
    "wind_point": "ESE",
    "wind_kt": 13,
@@ -183,6 +168,7 @@
    "period_s": 4.9,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 120,
    "wind_point": "ESE",
    "wind_kt": 15,
@@ -206,6 +192,7 @@
    "period_s": 5.2,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 120,
    "wind_point": "ESE",
    "wind_kt": 16,
@@ -229,6 +216,7 @@
    "period_s": 5.5,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 18,
@@ -252,6 +240,7 @@
    "period_s": 5.8,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 19,
@@ -275,6 +264,7 @@
    "period_s": 6.1,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 20,
@@ -283,10 +273,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 3.3,
-   "p25": 3.8,
+   "p10": 3.2,
+   "p25": 3.7,
    "p75": 4.5,
-   "p90": 5.0
+   "p90": 5.1
   },
   {
    "t": "2026-12-14T08:00:00+00:00",
@@ -298,6 +288,7 @@
    "period_s": 6.4,
    "from_deg": 138,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 21,
@@ -306,10 +297,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 3.5,
-   "p25": 4.0,
+   "p10": 3.4,
+   "p25": 3.9,
    "p75": 4.7,
-   "p90": 5.2
+   "p90": 5.3
   },
   {
    "t": "2026-12-14T09:00:00+00:00",
@@ -321,6 +312,7 @@
    "period_s": 6.7,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 22,
@@ -329,10 +321,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 3.8,
-   "p25": 4.2,
-   "p75": 4.9,
-   "p90": 5.5
+   "p10": 3.6,
+   "p25": 4.1,
+   "p75": 5.0,
+   "p90": 5.7
   },
   {
    "t": "2026-12-14T10:00:00+00:00",
@@ -344,6 +336,7 @@
    "period_s": 7.0,
    "from_deg": 138,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 23,
@@ -352,10 +345,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 4.0,
-   "p25": 4.5,
-   "p75": 5.2,
-   "p90": 5.7
+   "p10": 3.7,
+   "p25": 4.4,
+   "p75": 5.3,
+   "p90": 6.0
   },
   {
    "t": "2026-12-14T11:00:00+00:00",
@@ -367,6 +360,7 @@
    "period_s": 7.3,
    "from_deg": 138,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 140,
    "wind_point": "SE",
    "wind_kt": 24,
@@ -375,10 +369,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 4.3,
-   "p25": 4.8,
-   "p75": 5.5,
-   "p90": 6.0
+   "p10": 3.9,
+   "p25": 4.6,
+   "p75": 5.6,
+   "p90": 6.4
   },
   {
    "t": "2026-12-14T12:00:00+00:00",
@@ -390,6 +384,7 @@
    "period_s": 7.8,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 25,
@@ -398,10 +393,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 5.0,
-   "p25": 5.3,
-   "p75": 6.0,
-   "p90": 6.6
+   "p10": 4.6,
+   "p25": 5.0,
+   "p75": 6.1,
+   "p90": 7.2
   },
   {
    "t": "2026-12-14T13:00:00+00:00",
@@ -413,6 +408,7 @@
    "period_s": 8.3,
    "from_deg": 136,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 130,
    "wind_point": "SE",
    "wind_kt": 26,
@@ -421,10 +417,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 6.0,
-   "p25": 6.3,
-   "p75": 6.9,
-   "p90": 7.6
+   "p10": 5.3,
+   "p25": 5.9,
+   "p75": 7.1,
+   "p90": 8.4
   },
   {
    "t": "2026-12-14T14:00:00+00:00",
@@ -436,6 +432,7 @@
    "period_s": 8.7,
    "from_deg": 135,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 140,
    "wind_point": "SE",
    "wind_kt": 27,
@@ -444,10 +441,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 6.2,
-   "p25": 6.5,
-   "p75": 7.1,
-   "p90": 7.8
+   "p10": 5.5,
+   "p25": 6.1,
+   "p75": 7.4,
+   "p90": 8.7
   },
   {
    "t": "2026-12-14T15:00:00+00:00",
@@ -459,6 +456,7 @@
    "period_s": 9.0,
    "from_deg": 132,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 140,
    "wind_point": "SE",
    "wind_kt": 27,
@@ -467,10 +465,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 6.7,
-   "p25": 7.0,
-   "p75": 7.7,
-   "p90": 8.4
+   "p10": 6.0,
+   "p25": 6.6,
+   "p75": 7.9,
+   "p90": 9.3
   },
   {
    "t": "2026-12-14T16:00:00+00:00",
@@ -482,6 +480,7 @@
    "period_s": 9.6,
    "from_deg": 139,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 150,
    "wind_point": "SSE",
    "wind_kt": 29,
@@ -490,10 +489,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 6.9,
-   "p25": 7.2,
-   "p75": 7.9,
-   "p90": 8.5
+   "p10": 6.2,
+   "p25": 6.8,
+   "p75": 8.1,
+   "p90": 9.4
   },
   {
    "t": "2026-12-14T17:00:00+00:00",
@@ -505,6 +504,7 @@
    "period_s": 10.1,
    "from_deg": 142,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 160,
    "wind_point": "SSE",
    "wind_kt": 29,
@@ -513,10 +513,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 6.8,
-   "p25": 7.1,
-   "p75": 7.8,
-   "p90": 8.5
+   "p10": 6.1,
+   "p25": 6.7,
+   "p75": 8.0,
+   "p90": 9.4
   },
   {
    "t": "2026-12-14T18:00:00+00:00",
@@ -528,6 +528,7 @@
    "period_s": 10.3,
    "from_deg": 145,
    "point": "SE",
+   "sst_f": 59.0,
    "wind_deg": 160,
    "wind_point": "SSE",
    "wind_kt": 28,
@@ -536,10 +537,10 @@
    "phrase": "Strong onshore, choppy",
    "shortboard": 1,
    "longboard": 0,
-   "p10": 6.8,
-   "p25": 7.1,
-   "p75": 7.7,
-   "p90": 8.4
+   "p10": 6.0,
+   "p25": 6.6,
+   "p75": 8.0,
+   "p90": 9.3
   },
   {
    "t": "2026-12-14T19:00:00+00:00",
@@ -551,6 +552,7 @@
    "period_s": 10.8,
    "from_deg": 156,
    "point": "SSE",
+   "sst_f": 59.0,
    "wind_deg": 180,
    "wind_point": "S",
    "wind_kt": 27,
@@ -559,10 +561,10 @@
    "phrase": "Strong side-onshore, choppy",
    "shortboard": 1,
    "longboard": 1,
-   "p10": 7.5,
-   "p25": 7.8,
-   "p75": 8.5,
-   "p90": 9.2
+   "p10": 6.8,
+   "p25": 7.4,
+   "p75": 8.7,
+   "p90": 10.1
   },
   {
    "t": "2026-12-14T20:00:00+00:00",
@@ -574,6 +576,7 @@
    "period_s": 10.9,
    "from_deg": 158,
    "point": "SSE",
+   "sst_f": 59.0,
    "wind_deg": 190,
    "wind_point": "S",
    "wind_kt": 26,
@@ -582,10 +585,10 @@
    "phrase": "Strong side-onshore, choppy",
    "shortboard": 1,
    "longboard": 1,
-   "p10": 7.6,
-   "p25": 7.9,
-   "p75": 8.5,
-   "p90": 9.2
+   "p10": 6.8,
+   "p25": 7.4,
+   "p75": 8.8,
+   "p90": 10.1
   },
   {
    "t": "2026-12-14T21:00:00+00:00",
@@ -597,6 +600,7 @@
    "period_s": 11.0,
    "from_deg": 160,
    "point": "SSE",
+   "sst_f": 59.0,
    "wind_deg": 200,
    "wind_point": "SSW",
    "wind_kt": 25,
@@ -605,10 +609,10 @@
    "phrase": "Strong sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 7.6,
-   "p25": 7.9,
-   "p75": 8.5,
-   "p90": 9.2
+   "p10": 6.8,
+   "p25": 7.4,
+   "p75": 8.8,
+   "p90": 10.1
   },
   {
    "t": "2026-12-14T22:00:00+00:00",
@@ -620,6 +624,7 @@
    "period_s": 10.9,
    "from_deg": 159,
    "point": "SSE",
+   "sst_f": 59.0,
    "wind_deg": 200,
    "wind_point": "SSW",
    "wind_kt": 24,
@@ -628,10 +633,10 @@
    "phrase": "Strong sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 7.2,
-   "p25": 7.5,
-   "p75": 8.2,
-   "p90": 8.9
+   "p10": 6.5,
+   "p25": 7.1,
+   "p75": 8.4,
+   "p90": 9.8
   },
   {
    "t": "2026-12-14T23:00:00+00:00",
@@ -643,6 +648,7 @@
    "period_s": 10.8,
    "from_deg": 156,
    "point": "SSE",
+   "sst_f": 59.0,
    "wind_deg": 200,
    "wind_point": "SSW",
    "wind_kt": 23,
@@ -651,10 +657,10 @@
    "phrase": "Strong sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.9,
-   "p25": 7.2,
-   "p75": 7.8,
-   "p90": 8.5
+   "p10": 6.2,
+   "p25": 6.7,
+   "p75": 8.1,
+   "p90": 9.4
   },
   {
    "t": "2026-12-15T00:00:00+00:00",
@@ -666,6 +672,7 @@
    "period_s": 10.8,
    "from_deg": 157,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 21,
@@ -674,10 +681,10 @@
    "phrase": "Strong sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.9,
-   "p25": 7.2,
-   "p75": 7.8,
-   "p90": 8.5
+   "p10": 6.1,
+   "p25": 6.7,
+   "p75": 8.1,
+   "p90": 9.4
   },
   {
    "t": "2026-12-15T01:00:00+00:00",
@@ -689,6 +696,7 @@
    "period_s": 10.6,
    "from_deg": 155,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 200,
    "wind_point": "SSW",
    "wind_kt": 20,
@@ -697,10 +705,10 @@
    "phrase": "Strong sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.6,
-   "p25": 6.9,
-   "p75": 7.6,
-   "p90": 8.3
+   "p10": 5.9,
+   "p25": 6.5,
+   "p75": 7.8,
+   "p90": 9.2
   },
   {
    "t": "2026-12-15T02:00:00+00:00",
@@ -712,6 +720,7 @@
    "period_s": 10.5,
    "from_deg": 153,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 18,
@@ -720,10 +729,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.4,
-   "p25": 6.7,
-   "p75": 7.4,
-   "p90": 8.0
+   "p10": 5.7,
+   "p25": 6.3,
+   "p75": 7.6,
+   "p90": 8.9
   },
   {
    "t": "2026-12-15T03:00:00+00:00",
@@ -735,6 +744,7 @@
    "period_s": 10.5,
    "from_deg": 152,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 17,
@@ -743,10 +753,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.2,
-   "p25": 6.5,
-   "p75": 7.2,
-   "p90": 7.9
+   "p10": 5.5,
+   "p25": 6.1,
+   "p75": 7.4,
+   "p90": 8.7
   },
   {
    "t": "2026-12-15T04:00:00+00:00",
@@ -758,6 +768,7 @@
    "period_s": 10.4,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 16,
@@ -766,10 +777,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.1,
-   "p25": 6.4,
-   "p75": 7.1,
-   "p90": 7.8
+   "p10": 5.5,
+   "p25": 6.0,
+   "p75": 7.3,
+   "p90": 8.6
   },
   {
    "t": "2026-12-15T05:00:00+00:00",
@@ -781,6 +792,7 @@
    "period_s": 10.5,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 16,
@@ -789,10 +801,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 6.3,
-   "p25": 6.6,
-   "p75": 7.3,
-   "p90": 7.9
+   "p10": 5.6,
+   "p25": 6.2,
+   "p75": 7.5,
+   "p90": 8.8
   },
   {
    "t": "2026-12-15T06:00:00+00:00",
@@ -804,6 +816,7 @@
    "period_s": 10.6,
    "from_deg": 152,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 16,
@@ -812,10 +825,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.4,
-   "p25": 6.6,
-   "p75": 7.3,
-   "p90": 8.0
+   "p10": 5.6,
+   "p25": 6.2,
+   "p75": 7.5,
+   "p90": 8.9
   },
   {
    "t": "2026-12-15T07:00:00+00:00",
@@ -827,6 +840,7 @@
    "period_s": 10.6,
    "from_deg": 152,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 16,
@@ -835,10 +849,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.3,
-   "p25": 6.6,
-   "p75": 7.2,
-   "p90": 7.9
+   "p10": 5.6,
+   "p25": 6.2,
+   "p75": 7.5,
+   "p90": 8.8
   },
   {
    "t": "2026-12-15T08:00:00+00:00",
@@ -850,6 +864,7 @@
    "period_s": 10.6,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 15,
@@ -858,10 +873,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 2,
    "longboard": 1,
-   "p10": 6.2,
-   "p25": 6.5,
-   "p75": 7.1,
-   "p90": 7.8
+   "p10": 5.5,
+   "p25": 6.1,
+   "p75": 7.4,
+   "p90": 8.7
   },
   {
    "t": "2026-12-15T09:00:00+00:00",
@@ -873,6 +888,7 @@
    "period_s": 10.6,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 16,
@@ -881,10 +897,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 6.1,
-   "p25": 6.4,
-   "p75": 7.1,
-   "p90": 7.7
+   "p10": 5.4,
+   "p25": 6.0,
+   "p75": 7.3,
+   "p90": 8.6
   },
   {
    "t": "2026-12-15T10:00:00+00:00",
@@ -896,6 +912,7 @@
    "period_s": 10.6,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 15,
@@ -904,10 +921,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 6.0,
-   "p25": 6.3,
-   "p75": 7.0,
-   "p90": 7.7
+   "p10": 5.4,
+   "p25": 5.9,
+   "p75": 7.2,
+   "p90": 8.5
   },
   {
    "t": "2026-12-15T11:00:00+00:00",
@@ -919,6 +936,7 @@
    "period_s": 10.5,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 14,
@@ -927,10 +945,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.9,
-   "p25": 6.2,
-   "p75": 6.9,
-   "p90": 7.6
+   "p10": 5.3,
+   "p25": 5.8,
+   "p75": 7.1,
+   "p90": 8.3
   },
   {
    "t": "2026-12-15T12:00:00+00:00",
@@ -942,6 +960,7 @@
    "period_s": 10.5,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 13,
@@ -950,10 +969,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.7,
-   "p25": 6.1,
-   "p75": 6.9,
-   "p90": 7.8
+   "p10": 5.1,
+   "p25": 5.8,
+   "p75": 7.1,
+   "p90": 8.8
   },
   {
    "t": "2026-12-15T13:00:00+00:00",
@@ -965,6 +984,7 @@
    "period_s": 10.4,
    "from_deg": 150,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 12,
@@ -973,10 +993,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 3,
    "longboard": 1,
-   "p10": 5.6,
-   "p25": 6.0,
-   "p75": 6.7,
-   "p90": 7.7
+   "p10": 5.0,
+   "p25": 5.7,
+   "p75": 7.0,
+   "p90": 8.6
   },
   {
    "t": "2026-12-15T14:00:00+00:00",
@@ -988,6 +1008,7 @@
    "period_s": 10.4,
    "from_deg": 149,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 12,
@@ -996,10 +1017,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 3,
    "longboard": 1,
-   "p10": 5.5,
-   "p25": 5.9,
-   "p75": 6.6,
-   "p90": 7.6
+   "p10": 4.9,
+   "p25": 5.6,
+   "p75": 6.9,
+   "p90": 8.5
   },
   {
    "t": "2026-12-15T15:00:00+00:00",
@@ -1011,6 +1032,7 @@
    "period_s": 10.3,
    "from_deg": 150,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 12,
@@ -1019,10 +1041,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 3,
    "longboard": 1,
-   "p10": 5.4,
-   "p25": 5.8,
-   "p75": 6.5,
-   "p90": 7.5
+   "p10": 4.8,
+   "p25": 5.5,
+   "p75": 6.7,
+   "p90": 8.3
   },
   {
    "t": "2026-12-15T16:00:00+00:00",
@@ -1034,6 +1056,7 @@
    "period_s": 10.3,
    "from_deg": 152,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 210,
    "wind_point": "SSW",
    "wind_kt": 12,
@@ -1042,10 +1065,10 @@
    "phrase": "Moderate sideshore, choppy",
    "shortboard": 3,
    "longboard": 1,
-   "p10": 5.4,
-   "p25": 5.8,
-   "p75": 6.6,
-   "p90": 7.5
+   "p10": 4.8,
+   "p25": 5.5,
+   "p75": 6.8,
+   "p90": 8.4
   },
   {
    "t": "2026-12-15T17:00:00+00:00",
@@ -1057,6 +1080,7 @@
    "period_s": 10.3,
    "from_deg": 152,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 13,
@@ -1065,10 +1089,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.4,
-   "p25": 5.8,
-   "p75": 6.5,
-   "p90": 7.4
+   "p10": 4.8,
+   "p25": 5.5,
+   "p75": 6.7,
+   "p90": 8.3
   },
   {
    "t": "2026-12-15T18:00:00+00:00",
@@ -1080,6 +1104,7 @@
    "period_s": 10.2,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 13,
@@ -1088,10 +1113,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.3,
-   "p25": 5.7,
-   "p75": 6.4,
-   "p90": 7.3
+   "p10": 4.7,
+   "p25": 5.4,
+   "p75": 6.6,
+   "p90": 8.1
   },
   {
    "t": "2026-12-15T19:00:00+00:00",
@@ -1103,6 +1128,7 @@
    "period_s": 10.2,
    "from_deg": 154,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 14,
@@ -1111,10 +1137,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.3,
-   "p25": 5.7,
-   "p75": 6.4,
-   "p90": 7.3
+   "p10": 4.7,
+   "p25": 5.4,
+   "p75": 6.6,
+   "p90": 8.1
   },
   {
    "t": "2026-12-15T20:00:00+00:00",
@@ -1126,6 +1152,7 @@
    "period_s": 10.1,
    "from_deg": 153,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 14,
@@ -1134,10 +1161,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.1,
-   "p25": 5.5,
-   "p75": 6.3,
-   "p90": 7.2
+   "p10": 4.6,
+   "p25": 5.3,
+   "p75": 6.4,
+   "p90": 8.0
   },
   {
    "t": "2026-12-15T21:00:00+00:00",
@@ -1149,6 +1176,7 @@
    "period_s": 10.0,
    "from_deg": 153,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 14,
@@ -1157,10 +1185,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.0,
-   "p25": 5.4,
-   "p75": 6.1,
-   "p90": 7.0
+   "p10": 4.5,
+   "p25": 5.2,
+   "p75": 6.3,
+   "p90": 7.8
   },
   {
    "t": "2026-12-15T22:00:00+00:00",
@@ -1172,6 +1200,7 @@
    "period_s": 9.9,
    "from_deg": 154,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 14,
@@ -1180,10 +1209,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.0,
-   "p25": 5.4,
-   "p75": 6.1,
-   "p90": 7.0
+   "p10": 4.5,
+   "p25": 5.1,
+   "p75": 6.3,
+   "p90": 7.7
   },
   {
    "t": "2026-12-15T23:00:00+00:00",
@@ -1195,6 +1224,7 @@
    "period_s": 9.8,
    "from_deg": 161,
    "point": "SSE",
+   "sst_f": 59.4,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 14,
@@ -1203,10 +1233,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.2,
-   "p25": 5.6,
-   "p75": 6.3,
-   "p90": 7.2
+   "p10": 4.6,
+   "p25": 5.3,
+   "p75": 6.5,
+   "p90": 8.0
   },
   {
    "t": "2026-12-16T00:00:00+00:00",
@@ -1218,6 +1248,7 @@
    "period_s": 9.8,
    "from_deg": 162,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 15,
@@ -1226,10 +1257,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 5,
    "longboard": 2,
-   "p10": 5.2,
-   "p25": 5.7,
-   "p75": 6.4,
-   "p90": 7.3
+   "p10": 4.7,
+   "p25": 5.4,
+   "p75": 6.6,
+   "p90": 8.1
   },
   {
    "t": "2026-12-16T01:00:00+00:00",
@@ -1241,6 +1272,7 @@
    "period_s": 9.7,
    "from_deg": 167,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 230,
    "wind_point": "SW",
    "wind_kt": 16,
@@ -1249,10 +1281,10 @@
    "phrase": "Moderate side-offshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 5.4,
-   "p25": 5.8,
-   "p75": 6.5,
-   "p90": 7.4
+   "p10": 4.8,
+   "p25": 5.5,
+   "p75": 6.7,
+   "p90": 8.3
   },
   {
    "t": "2026-12-16T02:00:00+00:00",
@@ -1264,6 +1296,7 @@
    "period_s": 9.6,
    "from_deg": 170,
    "point": "S",
+   "sst_f": 58.9,
    "wind_deg": 250,
    "wind_point": "WSW",
    "wind_kt": 17,
@@ -1272,10 +1305,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 5.4,
-   "p25": 5.8,
-   "p75": 6.5,
-   "p90": 7.4
+   "p10": 4.8,
+   "p25": 5.5,
+   "p75": 6.7,
+   "p90": 8.3
   },
   {
    "t": "2026-12-16T03:00:00+00:00",
@@ -1287,6 +1320,7 @@
    "period_s": 9.5,
    "from_deg": 167,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 260,
    "wind_point": "W",
    "wind_kt": 17,
@@ -1295,10 +1329,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 5.1,
-   "p25": 5.5,
-   "p75": 6.2,
-   "p90": 7.1
+   "p10": 4.6,
+   "p25": 5.2,
+   "p75": 6.4,
+   "p90": 7.9
   },
   {
    "t": "2026-12-16T04:00:00+00:00",
@@ -1310,6 +1344,7 @@
    "period_s": 9.5,
    "from_deg": 165,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 270,
    "wind_point": "W",
    "wind_kt": 18,
@@ -1318,10 +1353,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.9,
-   "p25": 5.3,
-   "p75": 6.0,
-   "p90": 6.9
+   "p10": 4.4,
+   "p25": 5.1,
+   "p75": 6.2,
+   "p90": 7.7
   },
   {
    "t": "2026-12-16T05:00:00+00:00",
@@ -1333,6 +1368,7 @@
    "period_s": 9.5,
    "from_deg": 168,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 280,
    "wind_point": "W",
    "wind_kt": 18,
@@ -1341,10 +1377,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.8,
-   "p25": 5.2,
-   "p75": 5.9,
-   "p90": 6.8
+   "p10": 4.3,
+   "p25": 4.9,
+   "p75": 6.1,
+   "p90": 7.5
   },
   {
    "t": "2026-12-16T06:00:00+00:00",
@@ -1356,6 +1392,7 @@
    "period_s": 9.4,
    "from_deg": 156,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 280,
    "wind_point": "W",
    "wind_kt": 18,
@@ -1364,10 +1401,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.5,
-   "p25": 4.9,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 4.1,
+   "p25": 4.7,
+   "p75": 5.8,
+   "p90": 7.2
   },
   {
    "t": "2026-12-16T07:00:00+00:00",
@@ -1379,6 +1416,7 @@
    "period_s": 9.4,
    "from_deg": 156,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 280,
    "wind_point": "W",
    "wind_kt": 18,
@@ -1387,10 +1425,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.4,
-   "p25": 4.8,
-   "p75": 5.6,
-   "p90": 6.5
+   "p10": 4.1,
+   "p25": 4.6,
+   "p75": 5.7,
+   "p90": 7.0
   },
   {
    "t": "2026-12-16T08:00:00+00:00",
@@ -1402,6 +1440,7 @@
    "period_s": 9.3,
    "from_deg": 157,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 290,
    "wind_point": "WNW",
    "wind_kt": 17,
@@ -1410,10 +1449,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.3,
-   "p25": 4.7,
-   "p75": 5.4,
-   "p90": 6.3
+   "p10": 4.0,
+   "p25": 4.5,
+   "p75": 5.5,
+   "p90": 6.8
   },
   {
    "t": "2026-12-16T09:00:00+00:00",
@@ -1425,6 +1464,7 @@
    "period_s": 9.3,
    "from_deg": 156,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 290,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1433,10 +1473,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.2,
-   "p25": 4.6,
-   "p75": 5.3,
-   "p90": 6.2
+   "p10": 3.9,
+   "p25": 4.4,
+   "p75": 5.4,
+   "p90": 6.6
   },
   {
    "t": "2026-12-16T10:00:00+00:00",
@@ -1448,6 +1488,7 @@
    "period_s": 9.2,
    "from_deg": 155,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 290,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1456,10 +1497,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.1,
-   "p25": 4.5,
-   "p75": 5.2,
-   "p90": 6.1
+   "p10": 3.8,
+   "p25": 4.3,
+   "p75": 5.3,
+   "p90": 6.5
   },
   {
    "t": "2026-12-16T11:00:00+00:00",
@@ -1471,6 +1512,7 @@
    "period_s": 9.2,
    "from_deg": 154,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1479,10 +1521,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.9,
-   "p25": 4.3,
+   "p10": 3.7,
+   "p25": 4.2,
    "p75": 5.1,
-   "p90": 6.0
+   "p90": 6.3
   },
   {
    "t": "2026-12-16T12:00:00+00:00",
@@ -1494,6 +1536,7 @@
    "period_s": 9.2,
    "from_deg": 152,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1502,10 +1545,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.6,
-   "p25": 4.1,
-   "p75": 4.9,
-   "p90": 5.4
+   "p10": 3.4,
+   "p25": 4.0,
+   "p75": 5.0,
+   "p90": 5.6
   },
   {
    "t": "2026-12-16T13:00:00+00:00",
@@ -1517,6 +1560,7 @@
    "period_s": 9.3,
    "from_deg": 151,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1525,10 +1569,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.5,
-   "p25": 4.1,
+   "p10": 3.3,
+   "p25": 4.0,
    "p75": 4.9,
-   "p90": 5.4
+   "p90": 5.5
   },
   {
    "t": "2026-12-16T14:00:00+00:00",
@@ -1540,6 +1584,7 @@
    "period_s": 9.3,
    "from_deg": 150,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1548,10 +1593,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.4,
-   "p25": 4.0,
+   "p10": 3.3,
+   "p25": 3.9,
    "p75": 4.8,
-   "p90": 5.3
+   "p90": 5.4
   },
   {
    "t": "2026-12-16T15:00:00+00:00",
@@ -1563,6 +1608,7 @@
    "period_s": 9.3,
    "from_deg": 148,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1571,10 +1617,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 3.9,
+   "p10": 3.2,
+   "p25": 3.8,
    "p75": 4.7,
-   "p90": 5.2
+   "p90": 5.3
   },
   {
    "t": "2026-12-16T16:00:00+00:00",
@@ -1586,6 +1632,7 @@
    "period_s": 9.4,
    "from_deg": 147,
    "point": "SSE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1594,10 +1641,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
+   "p10": 3.2,
    "p25": 3.8,
    "p75": 4.6,
-   "p90": 5.1
+   "p90": 5.2
   },
   {
    "t": "2026-12-16T17:00:00+00:00",
@@ -1609,6 +1656,7 @@
    "period_s": 9.4,
    "from_deg": 145,
    "point": "SE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1617,9 +1665,9 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.2,
-   "p25": 3.8,
-   "p75": 4.5,
+   "p10": 3.1,
+   "p25": 3.7,
+   "p75": 4.6,
    "p90": 5.1
   },
   {
@@ -1632,6 +1680,7 @@
    "period_s": 9.5,
    "from_deg": 143,
    "point": "SE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 16,
@@ -1640,10 +1689,10 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.2,
+   "p10": 3.1,
    "p25": 3.7,
    "p75": 4.5,
-   "p90": 5.0
+   "p90": 5.1
   },
   {
    "t": "2026-12-16T19:00:00+00:00",
@@ -1655,6 +1704,7 @@
    "period_s": 9.5,
    "from_deg": 142,
    "point": "SE",
+   "sst_f": 58.9,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 15,
@@ -1664,8 +1714,8 @@
    "shortboard": 4,
    "longboard": 2,
    "p10": 3.1,
-   "p25": 3.7,
-   "p75": 4.4,
+   "p25": 3.6,
+   "p75": 4.5,
    "p90": 5.0
   },
   {
@@ -1678,6 +1728,7 @@
    "period_s": 9.5,
    "from_deg": 141,
    "point": "SE",
+   "sst_f": 58.9,
    "wind_deg": 310,
    "wind_point": "NW",
    "wind_kt": 14,
@@ -1686,7 +1737,7 @@
    "phrase": "Moderate offshore, clean",
    "shortboard": 4,
    "longboard": 2,
-   "p10": 3.1,
+   "p10": 3.0,
    "p25": 3.6,
    "p75": 4.4,
    "p90": 4.9
@@ -1701,6 +1752,7 @@
    "period_s": 9.5,
    "from_deg": 139,
    "point": "SE",
+   "sst_f": 58.9,
    "wind_deg": 310,
    "wind_point": "NW",
    "wind_kt": 13,
@@ -1712,7 +1764,7 @@
    "p10": 3.0,
    "p25": 3.5,
    "p75": 4.3,
-   "p90": 4.8
+   "p90": 4.9
   },
   {
    "t": "2026-12-16T22:00:00+00:00",
@@ -1724,6 +1776,7 @@
    "period_s": 9.5,
    "from_deg": 138,
    "point": "SE",
+   "sst_f": 58.9,
    "wind_deg": 320,
    "wind_point": "NW",
    "wind_kt": 11,
@@ -1747,6 +1800,7 @@
    "period_s": 9.5,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 58.9,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 9,
@@ -1770,6 +1824,7 @@
    "period_s": 9.5,
    "from_deg": 135,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 6,
@@ -1793,6 +1848,7 @@
    "period_s": 9.5,
    "from_deg": 134,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 6,
@@ -1816,6 +1872,7 @@
    "period_s": 9.5,
    "from_deg": 133,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 340,
    "wind_point": "NNW",
    "wind_kt": 5,
@@ -1839,6 +1896,7 @@
    "period_s": 9.5,
    "from_deg": 132,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 340,
    "wind_point": "NNW",
    "wind_kt": 4,
@@ -1862,6 +1920,7 @@
    "period_s": 9.5,
    "from_deg": 131,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 340,
    "wind_point": "NNW",
    "wind_kt": 4,
@@ -1885,6 +1944,7 @@
    "period_s": 9.5,
    "from_deg": 127,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 350,
    "wind_point": "N",
    "wind_kt": 4,
@@ -1908,6 +1968,7 @@
    "period_s": 9.5,
    "from_deg": 129,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 350,
    "wind_point": "N",
    "wind_kt": 4,
@@ -1931,6 +1992,7 @@
    "period_s": 9.5,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 350,
    "wind_point": "N",
    "wind_kt": 4,
@@ -1954,6 +2016,7 @@
    "period_s": 9.5,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 4,
@@ -1977,6 +2040,7 @@
    "period_s": 9.5,
    "from_deg": 126,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 3,
@@ -2000,6 +2064,7 @@
    "period_s": 9.5,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 3,
@@ -2023,6 +2088,7 @@
    "period_s": 9.6,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 3,
@@ -2046,6 +2112,7 @@
    "period_s": 9.6,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 3,
@@ -2069,6 +2136,7 @@
    "period_s": 9.6,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 30,
    "wind_point": "NNE",
    "wind_kt": 3,
@@ -2092,6 +2160,7 @@
    "period_s": 9.6,
    "from_deg": 124,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 50,
    "wind_point": "NE",
    "wind_kt": 4,
@@ -2115,6 +2184,7 @@
    "period_s": 9.6,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 60,
    "wind_point": "ENE",
    "wind_kt": 4,
@@ -2138,6 +2208,7 @@
    "period_s": 9.5,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 90,
    "wind_point": "E",
    "wind_kt": 4,
@@ -2161,6 +2232,7 @@
    "period_s": 9.5,
    "from_deg": 125,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 140,
    "wind_point": "SE",
    "wind_kt": 5,
@@ -2184,6 +2256,7 @@
    "period_s": 9.5,
    "from_deg": 124,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 170,
    "wind_point": "S",
    "wind_kt": 5,
@@ -2207,6 +2280,7 @@
    "period_s": 9.5,
    "from_deg": 124,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 180,
    "wind_point": "S",
    "wind_kt": 6,
@@ -2230,6 +2304,7 @@
    "period_s": 9.5,
    "from_deg": 124,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 200,
    "wind_point": "SSW",
    "wind_kt": 6,
@@ -2253,6 +2328,7 @@
    "period_s": 9.6,
    "from_deg": 124,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 200,
    "wind_point": "SSW",
    "wind_kt": 6,
@@ -2276,6 +2352,7 @@
    "period_s": 9.6,
    "from_deg": 124,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 220,
    "wind_point": "SW",
    "wind_kt": 6,
@@ -2299,6 +2376,7 @@
    "period_s": 9.6,
    "from_deg": 124,
    "point": "SE",
+   "sst_f": 58.2,
    "wind_deg": 240,
    "wind_point": "WSW",
    "wind_kt": 6,
@@ -2322,6 +2400,7 @@
    "period_s": 9.6,
    "from_deg": 123,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 250,
    "wind_point": "WSW",
    "wind_kt": 6,
@@ -2345,6 +2424,7 @@
    "period_s": 9.6,
    "from_deg": 122,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 260,
    "wind_point": "W",
    "wind_kt": 6,
@@ -2368,6 +2448,7 @@
    "period_s": 9.6,
    "from_deg": 122,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 270,
    "wind_point": "W",
    "wind_kt": 7,
@@ -2391,6 +2472,7 @@
    "period_s": 9.6,
    "from_deg": 122,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 270,
    "wind_point": "W",
    "wind_kt": 7,
@@ -2414,6 +2496,7 @@
    "period_s": 9.6,
    "from_deg": 122,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 280,
    "wind_point": "W",
    "wind_kt": 7,
@@ -2437,6 +2520,7 @@
    "period_s": 9.6,
    "from_deg": 122,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 290,
    "wind_point": "WNW",
    "wind_kt": 8,
@@ -2460,6 +2544,7 @@
    "period_s": 9.6,
    "from_deg": 122,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 290,
    "wind_point": "WNW",
    "wind_kt": 8,
@@ -2483,6 +2568,7 @@
    "period_s": 9.6,
    "from_deg": 121,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 300,
    "wind_point": "WNW",
    "wind_kt": 8,
@@ -2506,6 +2592,7 @@
    "period_s": 9.6,
    "from_deg": 121,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 310,
    "wind_point": "NW",
    "wind_kt": 8,
@@ -2529,6 +2616,7 @@
    "period_s": 9.6,
    "from_deg": 121,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 310,
    "wind_point": "NW",
    "wind_kt": 8,
@@ -2552,6 +2640,7 @@
    "period_s": 9.6,
    "from_deg": 121,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 310,
    "wind_point": "NW",
    "wind_kt": 8,
@@ -2575,6 +2664,7 @@
    "period_s": 9.6,
    "from_deg": 120,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 320,
    "wind_point": "NW",
    "wind_kt": 8,
@@ -2598,6 +2688,7 @@
    "period_s": 9.6,
    "from_deg": 120,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 320,
    "wind_point": "NW",
    "wind_kt": 7,
@@ -2621,6 +2712,7 @@
    "period_s": 9.6,
    "from_deg": 120,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 320,
    "wind_point": "NW",
    "wind_kt": 8,
@@ -2644,6 +2736,7 @@
    "period_s": 9.7,
    "from_deg": 120,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 8,
@@ -2667,6 +2760,7 @@
    "period_s": 9.7,
    "from_deg": 119,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 9,
@@ -2690,6 +2784,7 @@
    "period_s": 9.7,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 9,
@@ -2713,6 +2808,7 @@
    "period_s": 9.7,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 9,
@@ -2736,6 +2832,7 @@
    "period_s": 9.7,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 8,
@@ -2759,6 +2856,7 @@
    "period_s": 9.7,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 8,
@@ -2782,6 +2880,7 @@
    "period_s": 9.7,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 8,
@@ -2805,6 +2904,7 @@
    "period_s": 9.6,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 7,
@@ -2828,6 +2928,7 @@
    "period_s": 9.6,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 7,
@@ -2851,6 +2952,7 @@
    "period_s": 9.6,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.6,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 6,
@@ -2874,6 +2976,7 @@
    "period_s": 9.6,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 5,
@@ -2897,6 +3000,7 @@
    "period_s": 9.7,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 330,
    "wind_point": "NNW",
    "wind_kt": 5,
@@ -2920,6 +3024,7 @@
    "period_s": 9.7,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 340,
    "wind_point": "NNW",
    "wind_kt": 5,
@@ -2943,6 +3048,7 @@
    "period_s": 9.8,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 340,
    "wind_point": "NNW",
    "wind_kt": 5,
@@ -2966,6 +3072,7 @@
    "period_s": 9.8,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 350,
    "wind_point": "N",
    "wind_kt": 5,
@@ -2989,6 +3096,7 @@
    "period_s": 9.9,
    "from_deg": 116,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 350,
    "wind_point": "N",
    "wind_kt": 6,
@@ -3000,7 +3108,7 @@
    "p10": 2.4,
    "p25": 3.5,
    "p75": 4.8,
-   "p90": 5.7
+   "p90": 5.8
   },
   {
    "t": "2026-12-19T06:00:00+00:00",
@@ -3012,6 +3120,7 @@
    "period_s": 9.9,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 350,
    "wind_point": "N",
    "wind_kt": 6,
@@ -3020,7 +3129,7 @@
    "phrase": "Very light side-offshore, clean",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 2.5,
+   "p10": 2.4,
    "p25": 3.6,
    "p75": 4.9,
    "p90": 5.8
@@ -3035,6 +3144,7 @@
    "period_s": 9.9,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 350,
    "wind_point": "N",
    "wind_kt": 6,
@@ -3043,10 +3153,10 @@
    "phrase": "Very light side-offshore, clean",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 2.6,
+   "p10": 2.5,
    "p25": 3.7,
    "p75": 5.0,
-   "p90": 5.9
+   "p90": 6.0
   },
   {
    "t": "2026-12-19T08:00:00+00:00",
@@ -3058,6 +3168,7 @@
    "period_s": 9.9,
    "from_deg": 115,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 6,
@@ -3066,10 +3177,10 @@
    "phrase": "Very light side-offshore, clean",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 2.9,
-   "p25": 4.0,
-   "p75": 5.3,
-   "p90": 6.2
+   "p10": 2.6,
+   "p25": 3.9,
+   "p75": 5.5,
+   "p90": 6.5
   },
   {
    "t": "2026-12-19T09:00:00+00:00",
@@ -3081,6 +3192,7 @@
    "period_s": 9.9,
    "from_deg": 115,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 6,
@@ -3089,10 +3201,10 @@
    "phrase": "Very light side-offshore, clean",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 2.8,
+   "p10": 2.6,
    "p25": 3.9,
-   "p75": 5.2,
-   "p90": 6.1
+   "p75": 5.3,
+   "p90": 6.4
   },
   {
    "t": "2026-12-19T10:00:00+00:00",
@@ -3104,6 +3216,7 @@
    "period_s": 9.9,
    "from_deg": 115,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 7,
@@ -3112,10 +3225,10 @@
    "phrase": "Light side-offshore, fair",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 3.0,
-   "p25": 4.1,
-   "p75": 5.4,
-   "p90": 6.3
+   "p10": 2.7,
+   "p25": 4.0,
+   "p75": 5.6,
+   "p90": 6.7
   },
   {
    "t": "2026-12-19T11:00:00+00:00",
@@ -3127,6 +3240,7 @@
    "period_s": 9.9,
    "from_deg": 114,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 7,
@@ -3135,10 +3249,10 @@
    "phrase": "Light side-offshore, fair",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 3.1,
-   "p25": 4.3,
-   "p75": 5.6,
-   "p90": 6.5
+   "p10": 2.7,
+   "p25": 4.1,
+   "p75": 5.8,
+   "p90": 6.9
   },
   {
    "t": "2026-12-19T12:00:00+00:00",
@@ -3150,6 +3264,7 @@
    "period_s": 15.2,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 7,
@@ -3158,10 +3273,10 @@
    "phrase": "Light side-offshore, fair",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 3.2,
-   "p25": 4.4,
-   "p75": 5.6,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.2,
+   "p75": 5.9,
+   "p90": 7.1
   },
   {
    "t": "2026-12-19T13:00:00+00:00",
@@ -3173,6 +3288,7 @@
    "period_s": 15.2,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 0,
    "wind_point": "N",
    "wind_kt": 7,
@@ -3181,10 +3297,10 @@
    "phrase": "Light side-offshore, fair",
    "shortboard": 4,
    "longboard": 3,
-   "p10": 3.3,
-   "p25": 4.4,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T14:00:00+00:00",
@@ -3196,6 +3312,7 @@
    "period_s": 15.1,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 7,
@@ -3204,10 +3321,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.5,
-   "p75": 5.7,
-   "p90": 6.7
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T15:00:00+00:00",
@@ -3219,6 +3336,7 @@
    "period_s": 14.7,
    "from_deg": 116,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 7,
@@ -3227,10 +3345,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.4,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T16:00:00+00:00",
@@ -3242,6 +3360,7 @@
    "period_s": 14.5,
    "from_deg": 118,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 8,
@@ -3250,10 +3369,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.4,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 5.9,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T17:00:00+00:00",
@@ -3265,6 +3384,7 @@
    "period_s": 14.4,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 8,
@@ -3273,10 +3393,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.4,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T18:00:00+00:00",
@@ -3288,6 +3408,7 @@
    "period_s": 14.3,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 7,
@@ -3296,10 +3417,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.5,
-   "p75": 5.7,
-   "p90": 6.7
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T19:00:00+00:00",
@@ -3311,6 +3432,7 @@
    "period_s": 14.2,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 7,
@@ -3319,10 +3441,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.4,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T20:00:00+00:00",
@@ -3334,6 +3456,7 @@
    "period_s": 14.1,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 7,
@@ -3342,10 +3465,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.4,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.2
   },
   {
    "t": "2026-12-19T21:00:00+00:00",
@@ -3357,6 +3480,7 @@
    "period_s": 13.8,
    "from_deg": 117,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 7,
@@ -3365,10 +3489,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.4,
-   "p75": 5.7,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.2,
+   "p75": 5.9,
+   "p90": 7.1
   },
   {
    "t": "2026-12-19T22:00:00+00:00",
@@ -3380,6 +3504,7 @@
    "period_s": 13.6,
    "from_deg": 112,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 7,
@@ -3388,10 +3513,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.4,
-   "p25": 4.5,
-   "p75": 5.8,
-   "p90": 6.7
+   "p10": 2.8,
+   "p25": 4.4,
+   "p75": 6.1,
+   "p90": 7.4
   },
   {
    "t": "2026-12-19T23:00:00+00:00",
@@ -3403,6 +3528,7 @@
    "period_s": 13.5,
    "from_deg": 116,
    "point": "ESE",
+   "sst_f": 57.0,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 6,
@@ -3411,10 +3537,10 @@
    "phrase": "Very light sideshore, fair",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.2,
-   "p25": 4.4,
-   "p75": 5.6,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.2,
+   "p75": 5.9,
+   "p90": 7.1
   },
   {
    "t": "2026-12-20T00:00:00+00:00",
@@ -3426,6 +3552,7 @@
    "period_s": 13.4,
    "from_deg": 116,
    "point": "ESE",
+   "sst_f": 56.5,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 6,
@@ -3434,10 +3561,10 @@
    "phrase": "Very light sideshore, fair",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.6,
-   "p25": 4.7,
-   "p75": 6.0,
-   "p90": 6.9
+   "p10": 2.9,
+   "p25": 4.5,
+   "p75": 6.3,
+   "p90": 7.6
   },
   {
    "t": "2026-12-20T01:00:00+00:00",
@@ -3449,6 +3576,7 @@
    "period_s": 13.3,
    "from_deg": 122,
    "point": "ESE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 6,
@@ -3457,10 +3585,10 @@
    "phrase": "Very light sideshore, fair",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.8,
-   "p25": 4.9,
-   "p75": 6.2,
-   "p90": 7.2
+   "p10": 3.0,
+   "p25": 4.7,
+   "p75": 6.6,
+   "p90": 8.0
   },
   {
    "t": "2026-12-20T02:00:00+00:00",
@@ -3472,6 +3600,7 @@
    "period_s": 13.2,
    "from_deg": 129,
    "point": "SE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 6,
@@ -3480,10 +3609,10 @@
    "phrase": "Very light sideshore, fair",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.2,
-   "p25": 5.3,
-   "p75": 6.6,
-   "p90": 7.5
+   "p10": 3.2,
+   "p25": 5.0,
+   "p75": 7.1,
+   "p90": 8.6
   },
   {
    "t": "2026-12-20T03:00:00+00:00",
@@ -3495,6 +3624,7 @@
    "period_s": 13.1,
    "from_deg": 137,
    "point": "SE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 6,
@@ -3503,10 +3633,10 @@
    "phrase": "Very light sideshore, fair",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.5,
-   "p25": 5.6,
-   "p75": 6.9,
-   "p90": 7.8
+   "p10": 3.4,
+   "p25": 5.3,
+   "p75": 7.5,
+   "p90": 9.0
   },
   {
    "t": "2026-12-20T04:00:00+00:00",
@@ -3518,6 +3648,7 @@
    "period_s": 13.0,
    "from_deg": 143,
    "point": "SE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 6,
@@ -3526,10 +3657,10 @@
    "phrase": "Very light sideshore, fair",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 4.9,
-   "p25": 6.0,
-   "p75": 7.3,
-   "p90": 8.2
+   "p10": 3.6,
+   "p25": 5.6,
+   "p75": 7.9,
+   "p90": 9.6
   },
   {
    "t": "2026-12-20T05:00:00+00:00",
@@ -3541,6 +3672,7 @@
    "period_s": 5.4,
    "from_deg": 165,
    "point": "SSE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 6,
@@ -3549,10 +3681,10 @@
    "phrase": "Very light sideshore, fair",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.6,
-   "p25": 4.7,
-   "p75": 6.0,
-   "p90": 6.9
+   "p10": 2.9,
+   "p25": 4.5,
+   "p75": 6.4,
+   "p90": 7.7
   },
   {
    "t": "2026-12-20T06:00:00+00:00",
@@ -3564,6 +3696,7 @@
    "period_s": 5.5,
    "from_deg": 155,
    "point": "SSE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 7,
@@ -3572,10 +3705,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.6,
-   "p25": 4.7,
-   "p75": 6.0,
-   "p90": 6.9
+   "p10": 2.9,
+   "p25": 4.5,
+   "p75": 6.3,
+   "p90": 7.6
   },
   {
    "t": "2026-12-20T07:00:00+00:00",
@@ -3587,6 +3720,7 @@
    "period_s": 5.5,
    "from_deg": 156,
    "point": "SSE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 7,
@@ -3595,10 +3729,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.6,
-   "p25": 4.7,
-   "p75": 6.0,
-   "p90": 6.9
+   "p10": 2.9,
+   "p25": 4.5,
+   "p75": 6.3,
+   "p90": 7.6
   },
   {
    "t": "2026-12-20T08:00:00+00:00",
@@ -3610,6 +3744,7 @@
    "period_s": 5.5,
    "from_deg": 162,
    "point": "SSE",
+   "sst_f": 56.5,
    "wind_deg": 20,
    "wind_point": "NNE",
    "wind_kt": 8,
@@ -3618,10 +3753,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.5,
-   "p25": 4.6,
-   "p75": 5.9,
-   "p90": 6.8
+   "p10": 2.9,
+   "p25": 4.4,
+   "p75": 6.2,
+   "p90": 7.5
   },
   {
    "t": "2026-12-20T09:00:00+00:00",
@@ -3633,6 +3768,7 @@
    "period_s": 4.0,
    "from_deg": 279,
    "point": "W",
+   "sst_f": 56.5,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 8,
@@ -3641,10 +3777,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.6,
-   "p25": 4.7,
-   "p75": 6.0,
-   "p90": 6.9
+   "p10": 2.9,
+   "p25": 4.5,
+   "p75": 6.3,
+   "p90": 7.6
   },
   {
    "t": "2026-12-20T10:00:00+00:00",
@@ -3656,6 +3792,7 @@
    "period_s": 4.0,
    "from_deg": 283,
    "point": "WNW",
+   "sst_f": 56.5,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 8,
@@ -3664,10 +3801,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.5,
-   "p25": 4.6,
-   "p75": 5.9,
-   "p90": 6.8
+   "p10": 2.9,
+   "p25": 4.4,
+   "p75": 6.2,
+   "p90": 7.5
   },
   {
    "t": "2026-12-20T11:00:00+00:00",
@@ -3679,6 +3816,7 @@
    "period_s": 4.0,
    "from_deg": 290,
    "point": "WNW",
+   "sst_f": 56.5,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 8,
@@ -3687,10 +3825,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.3,
-   "p25": 4.5,
-   "p75": 5.8,
-   "p90": 6.7
+   "p10": 2.8,
+   "p25": 4.3,
+   "p75": 6.0,
+   "p90": 7.3
   },
   {
    "t": "2026-12-20T12:00:00+00:00",
@@ -3702,6 +3840,7 @@
    "period_s": 4.0,
    "from_deg": 291,
    "point": "WNW",
+   "sst_f": 56.5,
    "wind_deg": 10,
    "wind_point": "N",
    "wind_kt": 8,
@@ -3710,10 +3849,10 @@
    "phrase": "Light sideshore, fair to choppy",
    "shortboard": 3,
    "longboard": 2,
-   "p10": 3.2,
-   "p25": 4.4,
-   "p75": 5.6,
-   "p90": 6.6
+   "p10": 2.8,
+   "p25": 4.2,
+   "p75": 5.9,
+   "p90": 7.1
   }
  ]
 }
