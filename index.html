@@ -444,9 +444,14 @@ function pickHour(rows, want){
   return best;
 }
 function ftRange(r){
-  /* Whole feet. Round both ends of the set range; when they land on the
-     same number say the one number. */
-  var hi=Math.round(r.peak_ft), lo=Math.round(r.low_ft);
+  /* Whole feet, and the band is derived from the ROUNDED peak rather than
+     from both ends independently. Rounding each end separately let a
+     smaller forecast display wider than a bigger one -- 3.5 with its 2.4
+     low became "2-4" while 3.7 with its 2.5 low became "3-4", so the surf
+     dropped and the range grew. Same number out for the same number in. */
+  var hi=Math.round(r.peak_ft);
+  if(hi<=0) return "flat";
+  var lo=Math.round(hi*0.68);
   if(lo>=hi) return hi+" ft";
   return lo+"\u2013"+hi+" ft";
 }
