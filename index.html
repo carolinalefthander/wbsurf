@@ -255,6 +255,11 @@
         font-size:12.5px;color:var(--paper2)}
   .wait{padding-left:14px;border-left:3px solid var(--r)}
   .wait b{display:block;font-weight:600}
+  .again{margin-top:12px;padding:9px 18px;background:none;cursor:pointer;
+         border:1px solid var(--teal);border-radius:3px;color:var(--teal);
+         font:400 12px/1 var(--disp);letter-spacing:.14em;
+         text-transform:uppercase}
+  .again:hover{background:var(--teal);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -274,7 +279,11 @@
 
   <div id="app">
     <section>
-      <p class="wait"><b>Reading isn't in yet.</b>Check back shortly.</p>
+      <!-- Shown only while the first fetch is in flight. It used to read
+           "Reading isn't in yet", which was a claim about the buoy that
+           the page had no way of knowing and which, on 14 Dec, stood for
+           hours while the buoy was reporting perfectly. -->
+      <p class="wait"><b>Loading the latest reading…</b></p>
     </section>
   </div>
 
@@ -791,15 +800,62 @@ function render(d){
    showed up as 6 PM. A per-minute bucket gives the edge a key it has not seen
    while still letting it cache within the minute. */
 var BUST = "?t=" + Math.floor(Date.now() / 60000);
-fetch("nowcast.json" + BUST, {cache:"no-cache"})
-  .then(function(r){return r.ok?r.json():null})
-  /* The fetch must stay on the same line as return: a newline after
-     `return` triggers automatic semicolon insertion and the second
-     request silently never happens. */
-  .then(function(j){ if(j) render(j); return fetch("forecast.json" + BUST, {cache:"no-cache"}); })
-  .then(function(r){ return r && r.ok ? r.json() : null; })
-  .then(function(j){ if(j) renderForecast(j); })
-  .catch(function(){});
+
+/* Fetch with retries.
+
+   14 Dec: the page sat on "Reading isn't in yet" for hours on a phone while
+   the data was published fine the whole time and the same files rendered
+   without complaint on a desktop. The cause was not a bad reading and not
+   bad code: it was that ONE failed request killed the page permanently.
+   Everything below used to end in .catch(function(){}), so a dropped
+   connection on mobile data, or a cold edge at Pages answering 5xx to a
+   query string it had not seen, left the placeholder up with no error, no
+   console output and no way back except a manual reload. Worse, the
+   placeholder blamed the buoy for a failure that was ours.
+
+   So: three tries with backoff, then an honest message naming what
+   actually happened, and a button. A surf page that cannot load its own
+   file should say so. */
+function getJSON(name, tries){
+  tries = tries || 3;
+  var url = name + BUST;
+  function attempt(n){
+    return fetch(url, {cache:"no-cache"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).catch(function(err){
+      if(n >= tries) throw err;
+      /* 400ms, then 1200ms. Long enough to outlast a handover between
+         cells, short enough that nobody watches a blank screen. */
+      return new Promise(function(ok){ setTimeout(ok, 400 * Math.pow(3, n-1)); })
+             .then(function(){ return attempt(n + 1); });
+    });
+  }
+  return attempt(1);
+}
+
+function loadFailed(err){
+  var app = document.getElementById("app");
+  if(!app || app.getAttribute("data-loaded") === "1") return;
+  app.innerHTML =
+    '<section><p class="wait"><b>Couldn\'t load the reading.</b>' +
+    'The buoy is probably fine — this page failed to fetch its data ' +
+    '(' + (err && err.message ? err.message : "network error") + ').</p>' +
+    '<p><button type="button" id="again" class="again">Try again</button></p>' +
+    '</section>';
+  var b = document.getElementById("again");
+  if(b) b.addEventListener("click", function(){ location.reload(); });
+}
+
+getJSON("nowcast.json")
+  .then(function(j){
+    render(j);
+    var app = document.getElementById("app");
+    if(app) app.setAttribute("data-loaded", "1");
+    return getJSON("forecast.json");
+  })
+  .then(function(j){ renderForecast(j); })
+  .catch(loadFailed);
 
 // One local sponsor, read from sponsor.json so swapping it is a one-file edit
 // with no code change. An empty name renders the pitch instead of a blank.
