@@ -61,7 +61,11 @@
   /* The height is a reading off a buoy at a moment, not a figure for the
      day. Saying so beside the number, not in small print at the bottom. */
   .asof{font:400 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;
-        color:var(--teal);margin:0 0 14px}
+        color:var(--teal);margin:0 0 5px}
+  /* Where the number comes from belongs at the top, with the number. It is
+     the difference between a guess and a reading, and it is the first thing
+     a stranger wants to know. Not the same as explaining the method. */
+  .src{font-size:13px;color:var(--paper3);margin:0 0 14px}
 
   .tide{margin-top:16px;padding-left:14px;border-left:3px solid #39444B}
   .tide.warn{border-left-color:var(--y)}
@@ -667,6 +671,7 @@ function render(d){
          whether this is a forecast. Everything that is not that has moved
          below it. */
       '<div class="asof">Surf right now &middot; '+clock+'</div>'+
+      '<div class="src">Live simulation from buoy 41110</div>'+
       '<div class="big">'+s.peak_ft.toFixed(1)+'<span>ft</span>'+
         '<em class="basis">high end<br>of the sets</em></div>'+
       '<div class="rungs">'+s.low_rung.toLowerCase()+' to '+
@@ -677,10 +682,10 @@ function render(d){
         '<span>'+w.phrase+' &mdash; <b>'+w.point+' '+
         Math.round(w.speed_kt)+' kt</b></span></div>'+
       '<div class="boards">'+
-        '<div class="brd"><span class="nm">Shortboard</span>'+dots(ff.shortboard)+
-          '<span class="n">'+ff.shortboard+' of 5</span></div>'+
-        '<div class="brd"><span class="nm">Longboard</span>'+dots(ff.longboard)+
-          '<span class="n">'+ff.longboard+' of 5</span></div>'+
+        '<div class="brd"><span class="nm">Shortboard</span>'+
+          dots(ff.shortboard)+'</div>'+
+        '<div class="brd"><span class="nm">Longboard</span>'+
+          dots(ff.longboard)+'</div>'+
         split+
       '</div>'+
       tideHtml+
