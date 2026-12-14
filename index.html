@@ -62,6 +62,13 @@
      day. Saying so beside the number, not in small print at the bottom. */
   .asof{font:400 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;
         color:var(--teal);margin:0 0 5px}
+  /* Stale readings lose the teal: it reads as "live" everywhere else on
+     the page, so an old number must not keep wearing it. */
+  .asof.old{color:var(--y)}
+  .stale{margin:7px 0 2px;padding:8px 11px;border-radius:4px;font-size:13px;
+         line-height:1.4;background:rgba(240,180,41,.13);
+         border-left:3px solid var(--y);color:var(--paper)}
+  .stale.bad{background:rgba(232,84,74,.14);border-left-color:var(--r)}
   /* Where the number comes from belongs at the top, with the number. It is
      the difference between a guess and a reading, and it is the first thing
      a stranger wants to know. Not the same as explaining the method. */
@@ -665,6 +672,34 @@ function render(d){
 
   var clock=new Date(d.wave_ob_utc).toLocaleTimeString([],
     {hour:"numeric",minute:"2-digit"});
+
+  /* Staleness. The engine runs on GitHub's scheduler, which drops runs
+     under load -- overnight gaps of two and a half hours are normal, not
+     exceptional. Printing the reading time was not enough: the page still
+     said "Surf right now" above a number taken three hours ago, which is
+     the one thing a surf page must never do. So the page works out the age
+     itself and stops claiming to be live once the reading is old.
+     41110 reports every 30 minutes, so an hour is already a missed report
+     and three hours means the engine, not the buoy, has stopped. */
+  var ageMin = (Date.now() - new Date(d.wave_ob_utc)) / 60000;
+  var FRESH = 65, OLD = 180;
+  function agoWords(m){
+    if(m < 90) return Math.round(m) + " min ago";
+    var h = m / 60;
+    return (h < 10 ? h.toFixed(1) : Math.round(h)) + " hr ago";
+  }
+  var stale = ageMin > FRESH;
+  var eyebrow = stale
+    ? 'Last reading &middot; ' + clock + ' &middot; ' + agoWords(ageMin)
+    : 'Surf right now &middot; ' + clock;
+  var staleHtml = "";
+  if(ageMin > OLD)
+    staleHtml = '<div class="stale bad">No new buoy reading for '+
+      agoWords(ageMin).replace(" ago","")+'. This is the last one, not '+
+      'the surf now.</div>';
+  else if(stale)
+    staleHtml = '<div class="stale">Buoy reading is '+agoWords(ageMin)+
+      '. Conditions may have moved since.</div>';
   var when=new Date(d.wave_ob_utc).toLocaleString([],
     {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
 
@@ -697,8 +732,9 @@ function render(d){
          eyebrow says so in words rather than leaving the reader to work out
          whether this is a forecast. Everything that is not that has moved
          below it. */
-      '<div class="asof">Surf right now &middot; '+clock+'</div>'+
+      '<div class="asof'+(stale?" old":"")+'">'+eyebrow+'</div>'+
       '<div class="src">Live simulation from buoy 41110</div>'+
+      staleHtml+
       '<div class="big">'+s.peak_ft.toFixed(1)+'<span>ft</span>'+
         '<em class="basis">high end<br>of the sets</em></div>'+
       '<div class="rungs">'+s.low_rung.toLowerCase()+' to '+
