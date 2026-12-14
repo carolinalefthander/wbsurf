@@ -82,9 +82,11 @@
   .tn{margin:5px 0 0;font-size:13.5px;color:var(--paper);line-height:1.45}
   .trendword{color:var(--teal)}
 
-  .cond{display:flex;align-items:center;gap:10px;margin-top:16px;padding-left:14px;
-        border-left:3px solid var(--g)}
+  /* Was a row; now a column, because the wind can carry a note under it. */
+  .cond{display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+        margin-top:16px;padding-left:14px;border-left:3px solid var(--g)}
   .cond b{font-weight:600}
+  .wnote{margin:0;font-size:13.5px;color:var(--teal)}
 
   /* Two ratings, because they genuinely disagree about a third of the time.
      Nobody else splits them, and on a beach this gutless it is the single
@@ -286,6 +288,11 @@
       <p class="wait"><b>Loading the latest reading…</b></p>
     </section>
   </div>
+
+  <!-- Outside #app on purpose. It used to be created inside render(), so a
+       nowcast that failed took the forecast with it -- the element it needed
+       had never been made. Static here, the two are independent. -->
+  <section id="fcast"></section>
 
   <footer>
     <p id="foot">Peak of the range means the sets, not the average. Heights
@@ -663,6 +670,18 @@ function renderForecast(d){
     +'being one as soon as it blows out.</p>';
 }
 
+/* Either rung may be missing once the surf clears the top of the ladder.
+   Above it the feet are the honest description and they are already the
+   biggest thing on the screen, so this says nothing rather than inventing
+   a phrase for a size the ladder has no word for. */
+function rungText(s){
+  var lo = s && s.low_rung, hi = s && s.peak_rung;
+  if(lo && hi) return lo === hi ? hi.toLowerCase()
+                                : lo.toLowerCase() + ' to ' + hi.toLowerCase();
+  if(hi) return hi.toLowerCase();
+  return "";
+}
+
 function render(d){
   var s=d.surf, w=d.wind, ff=d.fun_factor;
   var mx=Math.max.apply(null,d.partitions.map(function(p){return p.breaking_ft}));
@@ -746,13 +765,26 @@ function render(d){
       staleHtml+
       '<div class="big">'+s.peak_ft.toFixed(1)+'<span>ft</span>'+
         '<em class="basis">high end<br>of the sets</em></div>'+
-      '<div class="rungs">'+s.low_rung.toLowerCase()+' to '+
-        s.peak_rung.toLowerCase()+
-        (d.trend_word?' &middot; <span class="trendword">'+d.trend_word+
-          '</span>':'')+'</div>'+
+      /* Rungs can be absent, and that is the engine working as designed,
+         not a fault: the body-height ladder stops at well overhead, and
+         above it rung() returns null on purpose so the number speaks for
+         itself rather than calling 7, 9 and 12 ft the same two words.
+         This page never implemented that half of the contract -- it called
+         .toLowerCase() on null -- and on 14 Dec, the first day the surf
+         cleared the top of the ladder, that threw and took the whole page
+         down with it. */
+      '<div class="rungs">'+rungText(s)+
+        (d.trend_word?(rungText(s)?' &middot; ':'')+
+          '<span class="trendword">'+d.trend_word+'</span>':'')+'</div>'+
+      /* The engine writes the note, not the page, so the page cannot
+         invent advice the model did not give. Only sideshore carries one
+         today: the wind blows along the beach rather than across it, so
+         somewhere is always in a lee, and that is where the rating is
+         actually achievable. */
       '<div class="cond" style="border-left-color:'+(COL[w.colour]||"#F0B429")+'">'+
         '<span>'+w.phrase+' &mdash; <b>'+w.point+' '+
-        Math.round(w.speed_kt)+' kt</b></span></div>'+
+        Math.round(w.speed_kt)+' kt</b></span>'+
+        (w.note?'<p class="wnote">'+w.note+'</p>':'')+'</div>'+
       '<div class="boards">'+
         '<div class="brd"><span class="nm">Shortboard</span>'+
           dots(ff.shortboard)+'</div>'+
@@ -777,7 +809,6 @@ function render(d){
       '<span class="sw" style="background:'+COL.r+'"></span>choppy'+
       '<em>&mdash; the band under the line is the wind</em></p>'+
       '</section>':'')+
-    '<section id="fcast"></section>'+
     '<section><h2>What’s running</h2><table>'+
       '<thead><tr><th>Wave train</th><th>Offshore</th><th>Breaks at</th></tr>'+
       '</thead><tbody>'+rowsHtml+'</tbody></table></section>';
@@ -847,15 +878,41 @@ function loadFailed(err){
   if(b) b.addEventListener("click", function(){ location.reload(); });
 }
 
+/* Last good copy. 14 Dec, Mark: "before it ever says this it should have an
+   older observation". An old reading clearly labelled old beats an error
+   message, and the staleness line added earlier does the labelling for free
+   -- it reads the age off the data, so a cached reading announces itself as
+   "Last reading, 2 hr ago" with no extra work here. */
+function remember(k, j){ try{ localStorage.setItem("wb_"+k, JSON.stringify(j)); }catch(e){} }
+function recall(k){
+  try{ var v = localStorage.getItem("wb_"+k); return v ? JSON.parse(v) : null; }
+  catch(e){ return null; }
+}
+
+/* TWO chains, not one. They used to be chained together, so when the nowcast
+   threw, the forecast was never fetched and vanished from the page as well --
+   one bug taking out two products. They are independent now. */
 getJSON("nowcast.json")
-  .then(function(j){
-    render(j);
+  .then(function(j){ render(j); remember("nowcast", j); })
+  .catch(function(err){
+    var old = recall("nowcast");
+    if(old){
+      try{ render(old); return; }
+      catch(e){ /* the cached copy is no better, fall through */ }
+    }
+    loadFailed(err);
+  })
+  .then(function(){
     var app = document.getElementById("app");
     if(app) app.setAttribute("data-loaded", "1");
-    return getJSON("forecast.json");
-  })
-  .then(function(j){ renderForecast(j); })
-  .catch(loadFailed);
+  });
+
+getJSON("forecast.json")
+  .then(function(j){ renderForecast(j); remember("forecast", j); })
+  .catch(function(){
+    var old = recall("forecast");
+    if(old){ try{ renderForecast(old); }catch(e){} }
+  });
 
 // One local sponsor, read from sponsor.json so swapping it is a one-file edit
 // with no code change. An empty name renders the pitch instead of a blank.
