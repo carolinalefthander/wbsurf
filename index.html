@@ -270,6 +270,7 @@
 var CMP=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 var COL={g:"#4FB233",gy:"#9BBF2B",y:"#F0B429",yr:"#EE7C36",r:"#E8544A"};
 
+var FAR_H = 96, FAR_CAP = 3;
 function dots(n){
   var h="";
   for(var i=1;i<=5;i++) h+='<span class="dot'+(i<=n?" on":"")+'"></span>';
@@ -593,12 +594,22 @@ function renderForecast(d){
     if(wr.phrase) sub.push(wr.phrase+" &mdash; "+wr.wind_point+" "
       +wr.wind_kt+" kt");
     sub.push("could be "+r.p10.toFixed(1)+"&ndash;"+r.p90.toFixed(1));
-    /* The rating is a score out of five, so it is drawn as one. */
+    /* The rating is a score out of five, so it is drawn as one. Past four
+       days out it cannot read above a three, however good the model thinks
+       the day looks. A five dot day a week away is a promise nothing can
+       keep: the swell is a guess and the wind that grades it is a guess on
+       top of that. Capping it costs the page nothing -- a genuinely great
+       day still shows three and then climbs as it gets closer, which is
+       the right way round. */
     var rate="";
-    if(wr.shortboard!==null&&wr.shortboard!==undefined)
+    if(wr.shortboard!==null&&wr.shortboard!==undefined){
+      var cap=function(v){
+        return (wr.lead_h!==null&&wr.lead_h!==undefined&&wr.lead_h>FAR_H)
+               ? Math.min(v, FAR_CAP) : v; };
       rate='<span class="ffs">'
-        +'<span class="ff"><i>Short</i>'+dots(wr.shortboard)+'</span>'
-        +'<span class="ff"><i>Long</i>'+dots(wr.longboard)+'</span></span>';
+        +'<span class="ff"><i>Short</i>'+dots(cap(wr.shortboard))+'</span>'
+        +'<span class="ff"><i>Long</i>'+dots(cap(wr.longboard))+'</span></span>';
+    }
     rows+='<div class="fcrow" style="border-left-color:'+edge+'">'
       +'<span class="fcd">'
       +d2.toLocaleDateString([],{weekday:"short"})+" "+d2.getDate()+'</span>'
