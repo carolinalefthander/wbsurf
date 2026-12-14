@@ -675,7 +675,14 @@ function renderForecast(d){
    biggest thing on the screen, so this says nothing rather than inventing
    a phrase for a size the ladder has no word for. */
 function rungText(s){
-  var lo = s && s.low_rung, hi = s && s.peak_rung;
+  if(!s) return "";
+  /* The engine composes this now. Above the body ladder the names are
+     ranges in themselves -- "well overhead to double overhead" -- so
+     gluing low and peak together here produced "head to well overhead to
+     double overhead". The fallback below is for a cached reading written
+     before rung_text existed. */
+  if(s.rung_text) return s.rung_text.toLowerCase();
+  var lo = s.low_rung, hi = s.peak_rung;
   if(lo && hi) return lo === hi ? hi.toLowerCase()
                                 : lo.toLowerCase() + ' to ' + hi.toLowerCase();
   if(hi) return hi.toLowerCase();
