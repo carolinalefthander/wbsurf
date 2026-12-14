@@ -728,19 +728,24 @@ function render(d){
   }
 }
 
-fetch("nowcast.json",{cache:"no-cache"})
+/* A changing URL, not just no-cache. no-cache revalidates the BROWSER copy
+   but the CDN edge can still answer from its own, which is how a 7:30 reading
+   showed up as 6 PM. A per-minute bucket gives the edge a key it has not seen
+   while still letting it cache within the minute. */
+var BUST = "?t=" + Math.floor(Date.now() / 60000);
+fetch("nowcast.json" + BUST, {cache:"no-cache"})
   .then(function(r){return r.ok?r.json():null})
   /* The fetch must stay on the same line as return: a newline after
      `return` triggers automatic semicolon insertion and the second
      request silently never happens. */
-  .then(function(j){ if(j) render(j); return fetch("forecast.json",{cache:"no-cache"}); })
+  .then(function(j){ if(j) render(j); return fetch("forecast.json" + BUST, {cache:"no-cache"}); })
   .then(function(r){ return r && r.ok ? r.json() : null; })
   .then(function(j){ if(j) renderForecast(j); })
   .catch(function(){});
 
 // One local sponsor, read from sponsor.json so swapping it is a one-file edit
 // with no code change. An empty name renders the pitch instead of a blank.
-fetch("sponsor.json",{cache:"no-cache"})
+fetch("sponsor.json" + BUST, {cache:"no-cache"})
   .then(function(r){return r.ok?r.json():null})
   .then(function(s){
     var el=document.getElementById("sponsor"); if(!el) return;
