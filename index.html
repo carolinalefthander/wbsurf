@@ -134,22 +134,33 @@
      selling, but a boxed ad there would shout; a single line reads as a
      credit and costs the forecast almost no vertical space. */
   .sponsor:empty{display:none}
-  .sponsor{padding:11px 0 10px;border-bottom:1px solid var(--rule);
-           display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .sp-lab{font:400 9.5px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;
-          color:var(--paper3);white-space:nowrap}
-  .sp-name{font:400 15px/1 var(--disp);letter-spacing:.04em;
+  .sponsor{margin:10px 0 12px;padding:11px 14px;background:var(--ink2);
+           border:1px solid var(--rule);border-left:3px solid var(--teal);
+           border-radius:4px}
+  .sp-lab{font:400 9.5px/1 var(--disp);letter-spacing:.22em;
+          text-transform:uppercase;color:var(--paper3);display:block;
+          margin-bottom:5px}
+  .sp-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .sp-name{font:400 24px/1.05 var(--disp);letter-spacing:.03em;
            text-transform:uppercase;color:var(--paper)}
-  .sp-tag{font-size:12.5px;color:var(--paper3)}
-  .sp-logo{max-height:22px;max-width:120px;display:block}
-  a.sp-link{text-decoration:none;display:flex;align-items:center;gap:10px;
-            flex-wrap:wrap}
+  .sp-tag{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;
+          color:var(--paper2)}
+  .sp-logo{max-height:40px;max-width:150px;display:block}
+  a.sp-link{text-decoration:none;display:block}
   a.sp-link:hover .sp-name{color:var(--teal)}
-  .sp-open{font-size:12.5px;color:var(--paper3)}
-  .sp-open b{font:400 10px/1 var(--disp);letter-spacing:.2em;
-             text-transform:uppercase;color:var(--paper2);margin-right:8px}
-  .sp-open a{color:var(--teal)}
-  @media (max-width:520px){ .sp-tag,.sp-why{display:none} }
+  .sp-open .sp-name{font-size:19px}
+  .sp-why{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;
+          color:var(--paper2)}
+  .sp-cta{display:inline-block;margin-top:9px;padding:6px 13px;
+          border:1px solid var(--teal);border-radius:3px;color:var(--teal);
+          text-decoration:none;font:400 11px/1 var(--disp);
+          letter-spacing:.14em;text-transform:uppercase}
+  .sp-cta:hover{background:var(--teal);color:var(--ink)}
+  @media (max-width:520px){
+    .sponsor{padding:13px 14px}
+    .sp-name{font-size:21px}
+    .sp-open .sp-name{font-size:17.5px}
+  }
 
   /* Two products, one beach. The tab a reader is already on stays visible
      but inert, so the pair reads as one site rather than two links. */
@@ -760,18 +771,24 @@ fetch("sponsor.json" + BUST, {cache:"no-cache"})
   .then(function(r){return r.ok?r.json():null})
   .then(function(s){
     var el=document.getElementById("sponsor"); if(!el) return;
+    var mail=(s&&s.contact)||"info@carolinalefthander.com";
     if(s&&s.name){
       var logo=s.logo?'<img class="sp-logo" src="'+s.logo+'" alt="">':"";
       var tag=s.tagline?'<span class="sp-tag">'+s.tagline+'</span>':"";
-      var body='<span class="sp-lab">Presented by</span>'+logo+
-               '<span class="sp-name">'+s.name+'</span>'+tag;
+      var body='<span class="sp-lab">Presented by</span>'
+              +'<span class="sp-row">'+logo
+              +'<span class="sp-name">'+s.name+'</span></span>'+tag;
       el.innerHTML=s.url?'<a class="sp-link" href="'+s.url+'">'+body+'</a>':body;
     }else{
-      el.innerHTML='<span class="sp-open"><b>This space is open</b>'+
-        '<span class="sp-why">One local sponsor, every page. '+
-        'No banners, no tracking. </span>'+
-        '<a href="mailto:'+((s&&s.contact)||"info@carolinalefthander.com")+
-        '">Get in touch</a></span>';
+      /* The empty state is the one that has to sell, so it gets the same
+         weight a real sponsor would get -- a reader sees what the slot
+         looks like, and a business sees what they would be buying. The
+         pitch line stays on at phone width; hiding it there was hiding it
+         from most of the people who read this. */
+      el.innerHTML='<span class="sp-open"><span class="sp-lab">Sponsorship</span>'
+        +'<span class="sp-name">This space is open</span>'
+        +'<span class="sp-why">One local business, every page. No banners, no tracking.</span>'
+        +'<a class="sp-cta" href="mailto:'+mail+'">Get in touch</a></span>';
     }
   }).catch(function(){});
 </script>
