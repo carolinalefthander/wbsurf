@@ -1,43 +1,43 @@
 {
- "issued_utc": "2026-12-15T04:42:36+00:00",
+ "issued_utc": "2026-12-15T06:43:47+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-15T04:00:00+00:00",
- "wind_ob_utc": "2026-12-15T04:00:00+00:00",
+ "wave_ob_utc": "2026-12-15T06:00:00+00:00",
+ "wind_ob_utc": "2026-12-15T06:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 4.27,
+   "hs_ft": 3.94,
    "period_s": 11.1,
    "dir_deg": 135,
-   "breaking_ft": 4.79,
+   "breaking_ft": 4.57,
    "point": "SE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 5.25,
+   "hs_ft": 4.59,
    "period_s": 9.5,
    "dir_deg": 135,
-   "breaking_ft": 4.95,
+   "breaking_ft": 4.58,
    "point": "SE"
   }
  ],
  "surf": {
-  "peak_ft": 6.4,
-  "low_ft": 4.3,
-  "range": "4.3\u20136.4 ft",
+  "peak_ft": 6.0,
+  "low_ft": 4.1,
+  "range": "4.1\u20136.0 ft",
   "peak_rung": "Overhead",
-  "low_rung": "Shoulder",
-  "rung_text": "Shoulder to Overhead",
+  "low_rung": "Chest",
+  "rung_text": "Chest to Overhead",
   "basis": "high end of the sets"
  },
  "tide": {
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "falling",
-  "near": "high",
-  "hours_from_high": 0.8,
-  "hours_from_low": 4.9,
+  "near": "mid",
+  "hours_from_high": 2.8,
+  "hours_from_low": 2.9,
   "last": {
    "type": "H",
    "t": "2026-12-15T03:56:00+00:00",
@@ -48,43 +48,25 @@
    "t": "2026-12-15T09:38:00+00:00",
    "ft": 0.68
   },
-  "note": "Near high tide \u2014 most spots slow and fat."
- },
- "wind": {
-  "dir_deg": 190,
-  "point": "S",
-  "speed_kt": 12.1,
-  "sector": "side-onshore",
-  "strength": "moderate",
-  "condition": "choppy",
-  "colour": "r",
-  "phrase": "Moderate side-onshore, choppy",
   "note": null
  },
+ "wind": {
+  "dir_deg": 210,
+  "point": "SSW",
+  "speed_kt": 6.0,
+  "sector": "sideshore",
+  "strength": "light",
+  "condition": "fair to choppy",
+  "colour": "yr",
+  "phrase": "Light sideshore, fair to choppy",
+  "note": "Look for wind protection."
+ },
  "fun_factor": {
-  "shortboard": 1,
-  "longboard": 1,
-  "agree": true
+  "shortboard": 3,
+  "longboard": 2,
+  "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-14T04:00:00+00:00",
-   "ft": 3.7,
-   "kt": 18,
-   "dir_deg": 140,
-   "pt": "SE",
-   "cond": "choppy",
-   "colour": "r"
-  },
-  {
-   "t": "2026-12-14T05:00:00+00:00",
-   "ft": 4.1,
-   "kt": 10,
-   "dir_deg": 150,
-   "pt": "SSE",
-   "cond": "fair to choppy",
-   "colour": "yr"
-  },
   {
    "t": "2026-12-14T06:00:00+00:00",
    "ft": 4.6,
@@ -285,12 +267,30 @@
   },
   {
    "t": "2026-12-15T04:00:00+00:00",
-   "ft": 6.4,
-   "kt": 12,
-   "dir_deg": 190,
-   "pt": "S",
-   "cond": "choppy",
-   "colour": "r"
+   "ft": 6.5,
+   "kt": 9,
+   "dir_deg": 220,
+   "pt": "SW",
+   "cond": "fair",
+   "colour": "y"
+  },
+  {
+   "t": "2026-12-15T05:00:00+00:00",
+   "ft": 6.2,
+   "kt": 7,
+   "dir_deg": 230,
+   "pt": "SW",
+   "cond": "fair",
+   "colour": "y"
+  },
+  {
+   "t": "2026-12-15T06:00:00+00:00",
+   "ft": 6.0,
+   "kt": 6,
+   "dir_deg": 210,
+   "pt": "SSW",
+   "cond": "fair to choppy",
+   "colour": "yr"
   }
  ],
  "trend_word": "dropping",
