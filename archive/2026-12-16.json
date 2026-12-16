@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-16T18:49:09+00:00",
+ "issued_utc": "2026-12-16T19:43:58+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-16T18:30:00+00:00",
- "wind_ob_utc": "2026-12-16T18:00:00+00:00",
+ "wave_ob_utc": "2026-12-16T19:00:00+00:00",
+ "wind_ob_utc": "2026-12-16T19:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -15,29 +15,29 @@
   },
   {
    "kind": "wind wave",
-   "hs_ft": 2.95,
+   "hs_ft": 2.62,
    "period_s": 9.5,
    "dir_deg": 158,
-   "breaking_ft": 3.55,
+   "breaking_ft": 3.31,
    "point": "SSE"
   }
  ],
  "surf": {
-  "peak_ft": 4.2,
-  "low_ft": 2.9,
-  "range": "2.9\u20134.2 ft",
+  "peak_ft": 4.0,
+  "low_ft": 2.7,
+  "range": "2.7\u20134.0 ft",
   "peak_rung": "Chest",
-  "low_rung": "Waist",
-  "rung_text": "Waist to Chest",
+  "low_rung": "Thigh",
+  "rung_text": "Thigh to Chest",
   "basis": "high end of the sets"
  },
  "tide": {
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "falling",
-  "near": "high",
-  "hours_from_high": 1.8,
-  "hours_from_low": 4.6,
+  "near": "mid",
+  "hours_from_high": 2.7,
+  "hours_from_low": 3.7,
   "last": {
    "type": "H",
    "t": "2026-12-16T16:59:00+00:00",
@@ -48,17 +48,17 @@
    "t": "2026-12-16T23:23:00+00:00",
    "ft": 0.39
   },
-  "note": "Near high tide \u2014 most spots slow and fat."
+  "note": null
  },
  "wind": {
-  "dir_deg": 300,
-  "point": "WNW",
-  "speed_kt": 9.9,
+  "dir_deg": 320,
+  "point": "NW",
+  "speed_kt": 12.1,
   "sector": "offshore",
-  "strength": "light",
+  "strength": "moderate",
   "condition": "clean",
   "colour": "g",
-  "phrase": "Light offshore, clean",
+  "phrase": "Moderate offshore, clean",
   "note": null
  },
  "fun_factor": {
@@ -68,27 +68,18 @@
  },
  "trend": [
   {
-   "t": "2026-12-15T18:00:00+00:00",
-   "ft": 5.4,
-   "kt": 12,
-   "dir_deg": 200,
-   "pt": "SSW",
-   "cond": "choppy",
-   "colour": "r"
-  },
-  {
    "t": "2026-12-15T19:00:00+00:00",
-   "ft": 5.4,
-   "kt": 9,
-   "dir_deg": 220,
-   "pt": "SW",
-   "cond": "fair",
-   "colour": "y"
+   "ft": 5.3,
+   "kt": 8,
+   "dir_deg": 210,
+   "pt": "SSW",
+   "cond": "fair to choppy",
+   "colour": "yr"
   },
   {
    "t": "2026-12-15T20:00:00+00:00",
-   "ft": 4.9,
-   "kt": 13,
+   "ft": 5.2,
+   "kt": 14,
    "dir_deg": 200,
    "pt": "SSW",
    "cond": "choppy",
@@ -96,35 +87,35 @@
   },
   {
    "t": "2026-12-15T21:00:00+00:00",
-   "ft": 4.7,
+   "ft": 5.1,
    "kt": 15,
-   "dir_deg": 200,
+   "dir_deg": 210,
    "pt": "SSW",
    "cond": "choppy",
    "colour": "r"
   },
   {
    "t": "2026-12-15T22:00:00+00:00",
-   "ft": 4.9,
-   "kt": 13,
-   "dir_deg": 200,
-   "pt": "SSW",
+   "ft": 4.7,
+   "kt": 15,
+   "dir_deg": 190,
+   "pt": "S",
    "cond": "choppy",
    "colour": "r"
   },
   {
    "t": "2026-12-15T23:00:00+00:00",
-   "ft": 5.2,
-   "kt": 23,
-   "dir_deg": 220,
+   "ft": 5.0,
+   "kt": 21,
+   "dir_deg": 230,
    "pt": "SW",
    "cond": "choppy",
    "colour": "r"
   },
   {
    "t": "2026-12-16T00:00:00+00:00",
-   "ft": 5.1,
-   "kt": 20,
+   "ft": 5.2,
+   "kt": 22,
    "dir_deg": 220,
    "pt": "SW",
    "cond": "choppy",
@@ -132,8 +123,8 @@
   },
   {
    "t": "2026-12-16T01:00:00+00:00",
-   "ft": 5.9,
-   "kt": 11,
+   "ft": 5.6,
+   "kt": 12,
    "dir_deg": 240,
    "pt": "WSW",
    "cond": "clean",
@@ -141,8 +132,8 @@
   },
   {
    "t": "2026-12-16T02:00:00+00:00",
-   "ft": 5.9,
-   "kt": 12,
+   "ft": 5.7,
+   "kt": 11,
    "dir_deg": 260,
    "pt": "W",
    "cond": "clean",
@@ -150,8 +141,8 @@
   },
   {
    "t": "2026-12-16T03:00:00+00:00",
-   "ft": 6.0,
-   "kt": 12,
+   "ft": 5.9,
+   "kt": 10,
    "dir_deg": 260,
    "pt": "W",
    "cond": "clean",
@@ -159,35 +150,35 @@
   },
   {
    "t": "2026-12-16T04:00:00+00:00",
-   "ft": 5.5,
-   "kt": 18,
-   "dir_deg": 270,
+   "ft": 5.4,
+   "kt": 17,
+   "dir_deg": 280,
    "pt": "W",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-16T05:00:00+00:00",
-   "ft": 5.5,
-   "kt": 17,
-   "dir_deg": 270,
+   "ft": 6.0,
+   "kt": 14,
+   "dir_deg": 280,
    "pt": "W",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-16T06:00:00+00:00",
-   "ft": 5.8,
-   "kt": 11,
-   "dir_deg": 290,
-   "pt": "WNW",
+   "ft": 6.0,
+   "kt": 15,
+   "dir_deg": 280,
+   "pt": "W",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-16T07:00:00+00:00",
-   "ft": 5.5,
-   "kt": 12,
+   "ft": 5.1,
+   "kt": 16,
    "dir_deg": 280,
    "pt": "W",
    "cond": "clean",
@@ -196,7 +187,7 @@
   {
    "t": "2026-12-16T08:00:00+00:00",
    "ft": 5.4,
-   "kt": 13,
+   "kt": 12,
    "dir_deg": 280,
    "pt": "W",
    "cond": "clean",
@@ -204,7 +195,7 @@
   },
   {
    "t": "2026-12-16T09:00:00+00:00",
-   "ft": 5.3,
+   "ft": 5.4,
    "kt": 11,
    "dir_deg": 280,
    "pt": "W",
@@ -214,7 +205,7 @@
   {
    "t": "2026-12-16T10:00:00+00:00",
    "ft": 5.1,
-   "kt": 13,
+   "kt": 11,
    "dir_deg": 280,
    "pt": "W",
    "cond": "clean",
@@ -231,17 +222,17 @@
   },
   {
    "t": "2026-12-16T12:00:00+00:00",
-   "ft": 4.6,
-   "kt": 9,
-   "dir_deg": 280,
+   "ft": 4.8,
+   "kt": 10,
+   "dir_deg": 270,
    "pt": "W",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-16T13:00:00+00:00",
-   "ft": 4.4,
-   "kt": 12,
+   "ft": 4.8,
+   "kt": 15,
    "dir_deg": 280,
    "pt": "W",
    "cond": "clean",
@@ -249,17 +240,17 @@
   },
   {
    "t": "2026-12-16T14:00:00+00:00",
-   "ft": 4.3,
-   "kt": 12,
-   "dir_deg": 290,
+   "ft": 4.5,
+   "kt": 14,
+   "dir_deg": 300,
    "pt": "WNW",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-16T15:00:00+00:00",
-   "ft": 4.4,
-   "kt": 14,
+   "ft": 4.0,
+   "kt": 16,
    "dir_deg": 290,
    "pt": "WNW",
    "cond": "clean",
@@ -277,9 +268,27 @@
   {
    "t": "2026-12-16T17:00:00+00:00",
    "ft": 4.4,
-   "kt": 11,
-   "dir_deg": 280,
-   "pt": "W",
+   "kt": 13,
+   "dir_deg": 310,
+   "pt": "NW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-16T18:00:00+00:00",
+   "ft": 4.2,
+   "kt": 13,
+   "dir_deg": 300,
+   "pt": "WNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-16T19:00:00+00:00",
+   "ft": 4.0,
+   "kt": 12,
+   "dir_deg": 320,
+   "pt": "NW",
    "cond": "clean",
    "colour": "g"
   }
