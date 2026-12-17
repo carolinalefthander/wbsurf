@@ -1,25 +1,25 @@
 {
- "issued_utc": "2026-12-17T08:55:45+00:00",
+ "issued_utc": "2026-12-17T09:51:22+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-17T08:30:00+00:00",
- "wind_ob_utc": "2026-12-17T08:18:00+00:00",
+ "wave_ob_utc": "2026-12-17T09:30:00+00:00",
+ "wind_ob_utc": "2026-12-17T09:18:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
    "period_s": 10.5,
-   "dir_deg": 135,
+   "dir_deg": 112,
    "breaking_ft": 1.98,
-   "point": "SE"
+   "point": "ESE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 1.64,
-   "period_s": 9.1,
-   "dir_deg": 112,
-   "breaking_ft": 2.46,
-   "point": "ESE"
+   "period_s": 9.5,
+   "dir_deg": 135,
+   "breaking_ft": 2.52,
+   "point": "SE"
   }
  ],
  "surf": {
@@ -35,9 +35,9 @@
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "falling",
-  "near": "mid",
-  "hours_from_high": 3.5,
-  "hours_from_low": 3.0,
+  "near": "low",
+  "hours_from_high": 4.4,
+  "hours_from_low": 2.0,
   "last": {
    "type": "H",
    "t": "2026-12-17T05:27:00+00:00",
@@ -48,7 +48,7 @@
    "t": "2026-12-17T11:53:00+00:00",
    "ft": 0.73
   },
-  "note": null
+  "note": "Near low tide \u2014 the better window."
  },
  "wind": {
   "dir_deg": 10,
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-16T08:00:00+00:00",
-   "ft": 5.4,
-   "kt": 12,
-   "dir_deg": 280,
-   "pt": "W",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-16T09:00:00+00:00",
    "ft": 5.3,
@@ -285,6 +276,15 @@
   },
   {
    "t": "2026-12-17T08:00:00+00:00",
+   "ft": 2.7,
+   "kt": 7,
+   "dir_deg": 30,
+   "pt": "NNE",
+   "cond": "fair to choppy",
+   "colour": "yr"
+  },
+  {
+   "t": "2026-12-17T09:00:00+00:00",
    "ft": 2.7,
    "kt": 6,
    "dir_deg": 10,
