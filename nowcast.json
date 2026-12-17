@@ -1,81 +1,72 @@
 {
- "issued_utc": "2026-12-17T04:50:50+00:00",
+ "issued_utc": "2026-12-17T05:47:24+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-17T04:30:00+00:00",
- "wind_ob_utc": "2026-12-17T04:00:00+00:00",
+ "wave_ob_utc": "2026-12-17T05:30:00+00:00",
+ "wind_ob_utc": "2026-12-17T05:18:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 1.31,
+   "hs_ft": 0.98,
    "period_s": 10.0,
    "dir_deg": 135,
-   "breaking_ft": 2.28,
+   "breaking_ft": 1.93,
    "point": "SE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 1.64,
    "period_s": 9.5,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 2.52,
-   "point": "ESE"
+   "point": "SE"
   }
  ],
  "surf": {
-  "peak_ft": 3.4,
-  "low_ft": 2.3,
-  "range": "2.3\u20133.4 ft",
-  "peak_rung": "Stomach",
-  "low_rung": "Thigh",
-  "rung_text": "Thigh to Stomach",
+  "peak_ft": 2.9,
+  "low_ft": 2.0,
+  "range": "2.0\u20132.9 ft",
+  "peak_rung": "Waist",
+  "low_rung": "Knee",
+  "rung_text": "Knee to Waist",
   "basis": "high end of the sets"
  },
  "tide": {
   "station": "8658163",
   "station_name": "Wrightsville Beach",
-  "state": "rising",
+  "state": "falling",
   "near": "high",
-  "hours_from_high": 0.6,
-  "hours_from_low": 5.5,
+  "hours_from_high": 0.3,
+  "hours_from_low": 6.1,
   "last": {
-   "type": "L",
-   "t": "2026-12-16T23:23:00+00:00",
-   "ft": 0.39
-  },
-  "next": {
    "type": "H",
    "t": "2026-12-17T05:27:00+00:00",
    "ft": 3.46
   },
-  "note": "Near high tide \u2014 most spots slow and fat."
+  "next": {
+   "type": "L",
+   "t": "2026-12-17T11:53:00+00:00",
+   "ft": 0.73
+  },
+  "note": "Near high tide \u2014 slow and fat, may look flat."
  },
  "wind": {
-  "dir_deg": 330,
-  "point": "NNW",
-  "speed_kt": 6.0,
-  "sector": "offshore",
+  "dir_deg": 360,
+  "point": "N",
+  "speed_kt": 7.0,
+  "sector": "side-offshore",
   "strength": "light",
-  "condition": "clean",
-  "colour": "g",
-  "phrase": "Light offshore, clean",
+  "condition": "fair",
+  "colour": "y",
+  "phrase": "Light side-offshore, fair",
   "note": null
  },
  "fun_factor": {
-  "shortboard": 3,
+  "shortboard": 1,
   "longboard": 3,
-  "agree": true
+  "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-16T04:00:00+00:00",
-   "ft": 5.5,
-   "kt": 18,
-   "dir_deg": 270,
-   "pt": "W",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-16T05:00:00+00:00",
    "ft": 5.5,
@@ -282,6 +273,24 @@
    "pt": "NNW",
    "cond": "clean",
    "colour": "g"
+  },
+  {
+   "t": "2026-12-17T04:00:00+00:00",
+   "ft": 2.9,
+   "kt": 7,
+   "dir_deg": 360,
+   "pt": "N",
+   "cond": "fair",
+   "colour": "y"
+  },
+  {
+   "t": "2026-12-17T05:00:00+00:00",
+   "ft": 2.9,
+   "kt": 7,
+   "dir_deg": 360,
+   "pt": "N",
+   "cond": "fair",
+   "colour": "y"
   }
  ],
  "trend_word": "dropping",
