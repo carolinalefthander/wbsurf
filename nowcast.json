@@ -1,17 +1,17 @@
 {
- "issued_utc": "2026-12-18T12:56:10+00:00",
+ "issued_utc": "2026-12-18T13:56:59+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-18T12:30:00+00:00",
- "wind_ob_utc": "2026-12-18T12:18:00+00:00",
+ "wave_ob_utc": "2026-12-18T13:30:00+00:00",
+ "wind_ob_utc": "2026-12-18T13:18:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
    "period_s": 10.0,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 1.93,
-   "point": "ESE"
+   "point": "SE"
   },
   {
    "kind": "wind wave",
@@ -34,31 +34,31 @@
  "tide": {
   "station": "8658163",
   "station_name": "Wrightsville Beach",
-  "state": "falling",
+  "state": "rising",
   "near": "low",
-  "hours_from_high": 5.7,
-  "hours_from_low": 0.1,
+  "hours_from_high": 4.7,
+  "hours_from_low": 0.9,
   "last": {
-   "type": "H",
-   "t": "2026-12-18T06:19:00+00:00",
-   "ft": 3.69
-  },
-  "next": {
    "type": "L",
    "t": "2026-12-18T13:02:00+00:00",
    "ft": 0.59
   },
+  "next": {
+   "type": "H",
+   "t": "2026-12-18T18:37:00+00:00",
+   "ft": 3.49
+  },
   "note": "Near low tide \u2014 the better window."
  },
  "wind": {
-  "dir_deg": 310,
+  "dir_deg": 320,
   "point": "NW",
-  "speed_kt": 4.1,
+  "speed_kt": 5.1,
   "sector": "offshore",
-  "strength": "very light",
+  "strength": "light",
   "condition": "clean",
   "colour": "g",
-  "phrase": "Light and clean",
+  "phrase": "Light offshore, clean",
   "note": null
  },
  "fun_factor": {
@@ -67,15 +67,6 @@
   "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-17T12:00:00+00:00",
-   "ft": 3.1,
-   "kt": 8,
-   "dir_deg": 10,
-   "pt": "N",
-   "cond": "fair to choppy",
-   "colour": "yr"
-  },
   {
    "t": "2026-12-17T13:00:00+00:00",
    "ft": 2.8,
@@ -285,9 +276,18 @@
   },
   {
    "t": "2026-12-18T12:00:00+00:00",
-   "ft": 3.3,
+   "ft": 3.4,
    "kt": 4,
    "dir_deg": 310,
+   "pt": "NW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-18T13:00:00+00:00",
+   "ft": 3.3,
+   "kt": 5,
+   "dir_deg": 320,
    "pt": "NW",
    "cond": "clean",
    "colour": "g"
