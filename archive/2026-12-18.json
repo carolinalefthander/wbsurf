@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-18T19:47:45+00:00",
+ "issued_utc": "2026-12-18T20:46:22+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-18T19:30:00+00:00",
- "wind_ob_utc": "2026-12-18T19:00:00+00:00",
+ "wave_ob_utc": "2026-12-18T20:30:00+00:00",
+ "wind_ob_utc": "2026-12-18T19:48:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -17,9 +17,9 @@
    "kind": "wind wave",
    "hs_ft": 1.64,
    "period_s": 9.5,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 2.52,
-   "point": "ESE"
+   "point": "SE"
   }
  ],
  "surf": {
@@ -35,9 +35,9 @@
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "falling",
-  "near": "high",
-  "hours_from_high": 1.2,
-  "hours_from_low": 5.4,
+  "near": "mid",
+  "hours_from_high": 2.2,
+  "hours_from_low": 4.4,
   "last": {
    "type": "H",
    "t": "2026-12-18T18:37:00+00:00",
@@ -48,12 +48,12 @@
    "t": "2026-12-19T01:12:00+00:00",
    "ft": 0.03
   },
-  "note": "Near high tide \u2014 slow and fat, may look flat."
+  "note": null
  },
  "wind": {
-  "dir_deg": 160,
-  "point": "SSE",
-  "speed_kt": 7.0,
+  "dir_deg": 170,
+  "point": "S",
+  "speed_kt": 8.0,
   "sector": "onshore",
   "strength": "light",
   "condition": "fair to choppy",
@@ -67,15 +67,6 @@
   "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-17T19:00:00+00:00",
-   "ft": 3.1,
-   "kt": 5,
-   "dir_deg": 120,
-   "pt": "ESE",
-   "cond": "fair",
-   "colour": "y"
-  },
   {
    "t": "2026-12-17T20:00:00+00:00",
    "ft": 2.9,
@@ -280,6 +271,15 @@
    "kt": 8,
    "dir_deg": 160,
    "pt": "SSE",
+   "cond": "fair to choppy",
+   "colour": "yr"
+  },
+  {
+   "t": "2026-12-18T19:00:00+00:00",
+   "ft": 2.9,
+   "kt": 8,
+   "dir_deg": 170,
+   "pt": "S",
    "cond": "fair to choppy",
    "colour": "yr"
   }
