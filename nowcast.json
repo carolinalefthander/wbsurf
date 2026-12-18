@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-18T15:42:19+00:00",
+ "issued_utc": "2026-12-18T16:42:45+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-18T15:00:00+00:00",
- "wind_ob_utc": "2026-12-18T14:48:00+00:00",
+ "wave_ob_utc": "2026-12-18T16:00:00+00:00",
+ "wind_ob_utc": "2026-12-18T16:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -35,9 +35,9 @@
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "rising",
-  "near": "mid",
-  "hours_from_high": 2.9,
-  "hours_from_low": 2.7,
+  "near": "high",
+  "hours_from_high": 1.9,
+  "hours_from_low": 3.7,
   "last": {
    "type": "L",
    "t": "2026-12-18T13:02:00+00:00",
@@ -48,12 +48,12 @@
    "t": "2026-12-18T18:37:00+00:00",
    "ft": 3.49
   },
-  "note": null
+  "note": "Near high tide \u2014 slow and fat, may look flat."
  },
  "wind": {
-  "dir_deg": 350,
+  "dir_deg": 360,
   "point": "N",
-  "speed_kt": 7.0,
+  "speed_kt": 6.0,
   "sector": "side-offshore",
   "strength": "light",
   "condition": "fair",
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-17T15:00:00+00:00",
-   "ft": 3.3,
-   "kt": 8,
-   "dir_deg": 40,
-   "pt": "NE",
-   "cond": "fair to choppy",
-   "colour": "yr"
-  },
   {
    "t": "2026-12-17T16:00:00+00:00",
    "ft": 3.1,
@@ -282,9 +273,27 @@
    "pt": "NNW",
    "cond": "clean",
    "colour": "g"
+  },
+  {
+   "t": "2026-12-18T15:00:00+00:00",
+   "ft": 2.7,
+   "kt": 6,
+   "dir_deg": 10,
+   "pt": "N",
+   "cond": "fair to choppy",
+   "colour": "yr"
+  },
+  {
+   "t": "2026-12-18T16:00:00+00:00",
+   "ft": 2.9,
+   "kt": 6,
+   "dir_deg": 360,
+   "pt": "N",
+   "cond": "fair",
+   "colour": "y"
   }
  ],
- "trend_word": "holding",
+ "trend_word": "dropping",
  "model_version": "2026-12-13h",
  "verify_note": "Not self-scoring. Water temperature can grade its own homework because the pier reports the truth an hour later; surf height cannot, because the truth is a person looking at it. Runs are archived so they can be scored against spot calls later."
 }
