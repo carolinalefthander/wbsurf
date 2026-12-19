@@ -1,31 +1,31 @@
 {
- "issued_utc": "2026-12-19T20:38:54+00:00",
+ "issued_utc": "2026-12-19T21:34:35+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-19T20:00:00+00:00",
- "wind_ob_utc": "2026-12-19T20:00:00+00:00",
+ "wave_ob_utc": "2026-12-19T21:00:00+00:00",
+ "wind_ob_utc": "2026-12-19T20:54:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 1.97,
-   "period_s": 14.3,
-   "dir_deg": 112,
-   "breaking_ft": 3.53,
-   "point": "ESE"
+   "hs_ft": 1.64,
+   "period_s": 13.3,
+   "dir_deg": 90,
+   "breaking_ft": 3.05,
+   "point": "E"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 1.97,
+   "hs_ft": 2.3,
    "period_s": 9.5,
    "dir_deg": 112,
-   "breaking_ft": 2.8,
+   "breaking_ft": 3.06,
    "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 4.5,
-  "low_ft": 3.1,
-  "range": "3.1\u20134.5 ft",
+  "peak_ft": 4.3,
+  "low_ft": 2.9,
+  "range": "2.9\u20134.3 ft",
   "peak_rung": "Shoulder",
   "low_rung": "Waist",
   "rung_text": "Waist to Shoulder",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "high",
-  "hours_from_high": 1.0,
-  "hours_from_low": 5.4,
+  "hours_from_high": 2.0,
+  "hours_from_low": 4.5,
   "last": {
    "type": "H",
    "t": "2026-12-19T19:36:00+00:00",
@@ -53,12 +53,12 @@
  "wind": {
   "dir_deg": 340,
   "point": "NNW",
-  "speed_kt": 9.9,
+  "speed_kt": 12.1,
   "sector": "offshore",
-  "strength": "light",
+  "strength": "moderate",
   "condition": "clean",
   "colour": "g",
-  "phrase": "Light offshore, clean",
+  "phrase": "Moderate offshore, clean",
   "note": null
  },
  "fun_factor": {
@@ -67,15 +67,6 @@
   "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-18T20:00:00+00:00",
-   "ft": 2.7,
-   "kt": 6,
-   "dir_deg": 170,
-   "pt": "S",
-   "cond": "fair to choppy",
-   "colour": "yr"
-  },
   {
    "t": "2026-12-18T21:00:00+00:00",
    "ft": 2.9,
@@ -285,8 +276,17 @@
   },
   {
    "t": "2026-12-19T20:00:00+00:00",
-   "ft": 4.5,
+   "ft": 4.7,
    "kt": 10,
+   "dir_deg": 320,
+   "pt": "NW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-19T21:00:00+00:00",
+   "ft": 4.3,
+   "kt": 12,
    "dir_deg": 340,
    "pt": "NNW",
    "cond": "clean",
