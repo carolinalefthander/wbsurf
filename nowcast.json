@@ -1,25 +1,25 @@
 {
- "issued_utc": "2026-12-19T05:12:28+00:00",
+ "issued_utc": "2026-12-19T06:09:42+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-19T04:30:00+00:00",
- "wind_ob_utc": "2026-12-19T04:30:00+00:00",
+ "wave_ob_utc": "2026-12-19T05:30:00+00:00",
+ "wind_ob_utc": "2026-12-19T05:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 1.31,
    "period_s": 10.0,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 2.28,
-   "point": "ESE"
+   "point": "SE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 1.97,
    "period_s": 9.5,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 2.8,
-   "point": "ESE"
+   "point": "SE"
   }
  ],
  "surf": {
@@ -35,9 +35,9 @@
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "rising",
-  "near": "mid",
-  "hours_from_high": 2.1,
-  "hours_from_low": 4.0,
+  "near": "high",
+  "hours_from_high": 1.1,
+  "hours_from_low": 5.0,
   "last": {
    "type": "L",
    "t": "2026-12-19T01:12:00+00:00",
@@ -48,7 +48,7 @@
    "t": "2026-12-19T07:18:00+00:00",
    "ft": 3.97
   },
-  "note": null
+  "note": "Near high tide \u2014 most spots slow and fat."
  },
  "wind": {
   "dir_deg": 320,
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-18T05:00:00+00:00",
-   "ft": 3.6,
-   "kt": 6,
-   "dir_deg": 320,
-   "pt": "NW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-18T06:00:00+00:00",
    "ft": 3.6,
@@ -231,12 +222,12 @@
   },
   {
    "t": "2026-12-18T23:00:00+00:00",
-   "ft": 2.9,
-   "kt": 6,
-   "dir_deg": 240,
-   "pt": "WSW",
-   "cond": "clean",
-   "colour": "g"
+   "ft": 2.7,
+   "kt": 7,
+   "dir_deg": 230,
+   "pt": "SW",
+   "cond": "fair",
+   "colour": "y"
   },
   {
    "t": "2026-12-19T00:00:00+00:00",
@@ -285,6 +276,15 @@
   },
   {
    "t": "2026-12-19T05:00:00+00:00",
+   "ft": 3.6,
+   "kt": 5,
+   "dir_deg": 310,
+   "pt": "NW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-19T06:00:00+00:00",
    "ft": 3.6,
    "kt": 5,
    "dir_deg": 320,
