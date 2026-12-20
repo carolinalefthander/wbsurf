@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-20T12:51:25+00:00",
+ "issued_utc": "2026-12-20T12:52:41+00:00",
  "source": "spec",
  "degraded": false,
  "wave_ob_utc": "2026-12-20T12:30:00+00:00",
- "wind_ob_utc": "2026-12-20T12:00:00+00:00",
+ "wind_ob_utc": "2026-12-20T12:18:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -53,7 +53,7 @@
  "wind": {
   "dir_deg": 330,
   "point": "NNW",
-  "speed_kt": 6.0,
+  "speed_kt": 8.0,
   "sector": "offshore",
   "strength": "light",
   "condition": "clean",
@@ -278,6 +278,15 @@
    "t": "2026-12-20T11:00:00+00:00",
    "ft": 3.1,
    "kt": 6,
+   "dir_deg": 330,
+   "pt": "NNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-20T12:00:00+00:00",
+   "ft": 3.3,
+   "kt": 8,
    "dir_deg": 330,
    "pt": "NNW",
    "cond": "clean",
