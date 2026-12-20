@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-20T10:38:24+00:00",
+ "issued_utc": "2026-12-20T11:37:35+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-20T10:00:00+00:00",
- "wind_ob_utc": "2026-12-20T10:00:00+00:00",
+ "wave_ob_utc": "2026-12-20T11:00:00+00:00",
+ "wind_ob_utc": "2026-12-20T11:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -16,9 +16,9 @@
   {
    "kind": "wind wave",
    "hs_ft": 2.62,
-   "period_s": 2.7,
+   "period_s": 2.9,
    "dir_deg": 0,
-   "breaking_ft": 1.63,
+   "breaking_ft": 1.7,
    "point": "N"
   }
  ],
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "mid",
-  "hours_from_high": 2.3,
-  "hours_from_low": 4.3,
+  "hours_from_high": 3.3,
+  "hours_from_low": 3.4,
   "last": {
    "type": "H",
    "t": "2026-12-20T08:20:00+00:00",
@@ -67,15 +67,6 @@
   "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-19T10:00:00+00:00",
-   "ft": 3.6,
-   "kt": 8,
-   "dir_deg": 350,
-   "pt": "N",
-   "cond": "fair",
-   "colour": "y"
-  },
   {
    "t": "2026-12-19T11:00:00+00:00",
    "ft": 3.6,
@@ -285,6 +276,15 @@
   },
   {
    "t": "2026-12-20T10:00:00+00:00",
+   "ft": 3.4,
+   "kt": 9,
+   "dir_deg": 340,
+   "pt": "NNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-20T11:00:00+00:00",
    "ft": 3.1,
    "kt": 9,
    "dir_deg": 340,
