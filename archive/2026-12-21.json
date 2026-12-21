@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-21T01:30:22+00:00",
+ "issued_utc": "2026-12-21T01:31:33+00:00",
  "source": "spec",
  "degraded": false,
  "wave_ob_utc": "2026-12-21T01:00:00+00:00",
- "wind_ob_utc": "2026-12-21T00:48:00+00:00",
+ "wind_ob_utc": "2026-12-21T00:54:00+00:00",
  "partitions": [
   {
    "kind": "swell",
