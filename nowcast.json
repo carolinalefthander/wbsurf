@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-21T10:00:30+00:00",
+ "issued_utc": "2026-12-21T10:02:06+00:00",
  "source": "spec",
  "degraded": false,
  "wave_ob_utc": "2026-12-21T09:30:00+00:00",
- "wind_ob_utc": "2026-12-21T09:18:00+00:00",
+ "wind_ob_utc": "2026-12-21T09:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -51,9 +51,9 @@
   "note": "Near high tide \u2014 most spots slow and fat."
  },
  "wind": {
-  "dir_deg": 260,
-  "point": "W",
-  "speed_kt": 9.9,
+  "dir_deg": 250,
+  "point": "WSW",
+  "speed_kt": 8.9,
   "sector": "offshore",
   "strength": "light",
   "condition": "clean",
@@ -286,9 +286,9 @@
   {
    "t": "2026-12-21T10:00:00+00:00",
    "ft": 3.8,
-   "kt": 10,
-   "dir_deg": 260,
-   "pt": "W",
+   "kt": 9,
+   "dir_deg": 250,
+   "pt": "WSW",
    "cond": "clean",
    "colour": "g"
   }
