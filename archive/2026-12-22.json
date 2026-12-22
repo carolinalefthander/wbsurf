@@ -1,17 +1,17 @@
 {
- "issued_utc": "2026-12-22T21:41:26+00:00",
+ "issued_utc": "2026-12-22T22:43:38+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-22T21:00:00+00:00",
- "wind_ob_utc": "2026-12-22T21:00:00+00:00",
+ "wave_ob_utc": "2026-12-22T22:00:00+00:00",
+ "wind_ob_utc": "2026-12-22T22:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
-   "period_s": 10.5,
-   "dir_deg": 112,
-   "breaking_ft": 1.98,
-   "point": "ESE"
+   "period_s": 11.1,
+   "dir_deg": 135,
+   "breaking_ft": 2.05,
+   "point": "SE"
   },
   {
    "kind": "wind wave",
@@ -24,8 +24,8 @@
  ],
  "surf": {
   "peak_ft": 2.7,
-  "low_ft": 1.8,
-  "range": "1.8\u20132.7 ft",
+  "low_ft": 1.9,
+  "range": "1.9\u20132.7 ft",
   "peak_rung": "Thigh",
   "low_rung": "Knee",
   "rung_text": "Knee to Thigh",
@@ -34,19 +34,19 @@
  "tide": {
   "station": "8658163",
   "station_name": "Wrightsville Beach",
-  "state": "rising",
+  "state": "falling",
   "near": "high",
-  "hours_from_high": 0.9,
-  "hours_from_low": 4.8,
+  "hours_from_high": 0.2,
+  "hours_from_low": 5.8,
   "last": {
-   "type": "L",
-   "t": "2026-12-22T16:53:00+00:00",
-   "ft": -0.26
-  },
-  "next": {
    "type": "H",
    "t": "2026-12-22T22:33:00+00:00",
    "ft": 3.66
+  },
+  "next": {
+   "type": "L",
+   "t": "2026-12-23T04:42:00+00:00",
+   "ft": -0.81
   },
   "note": "Near high tide \u2014 slow and fat, may look flat."
  },
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-21T21:00:00+00:00",
-   "ft": 2.5,
-   "kt": 11,
-   "dir_deg": 220,
-   "pt": "SW",
-   "cond": "fair to choppy",
-   "colour": "yr"
-  },
   {
    "t": "2026-12-21T22:00:00+00:00",
    "ft": 2.7,
@@ -285,6 +276,15 @@
   },
   {
    "t": "2026-12-22T21:00:00+00:00",
+   "ft": 2.0,
+   "kt": 8,
+   "dir_deg": 40,
+   "pt": "NE",
+   "cond": "fair to choppy",
+   "colour": "yr"
+  },
+  {
+   "t": "2026-12-22T22:00:00+00:00",
    "ft": 2.7,
    "kt": 6,
    "dir_deg": 40,
@@ -293,7 +293,7 @@
    "colour": "yr"
   }
  ],
- "trend_word": "holding",
+ "trend_word": "building",
  "model_version": "2026-12-13h",
  "verify_note": "Not self-scoring. Water temperature can grade its own homework because the pier reports the truth an hour later; surf height cannot, because the truth is a person looking at it. Runs are archived so they can be scored against spot calls later."
 }
