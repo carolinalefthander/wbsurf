@@ -1,25 +1,25 @@
 {
- "issued_utc": "2026-12-22T22:43:38+00:00",
+ "issued_utc": "2026-12-22T23:41:43+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-22T22:00:00+00:00",
- "wind_ob_utc": "2026-12-22T22:00:00+00:00",
+ "wave_ob_utc": "2026-12-22T23:00:00+00:00",
+ "wind_ob_utc": "2026-12-22T23:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
    "period_s": 11.1,
-   "dir_deg": 135,
+   "dir_deg": 112,
    "breaking_ft": 2.05,
-   "point": "SE"
+   "point": "ESE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 1.64,
    "period_s": 9.5,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 2.52,
-   "point": "ESE"
+   "point": "SE"
   }
  ],
  "surf": {
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "high",
-  "hours_from_high": 0.2,
-  "hours_from_low": 5.8,
+  "hours_from_high": 1.1,
+  "hours_from_low": 5.0,
   "last": {
    "type": "H",
    "t": "2026-12-22T22:33:00+00:00",
@@ -51,15 +51,15 @@
   "note": "Near high tide \u2014 slow and fat, may look flat."
  },
  "wind": {
-  "dir_deg": 40,
-  "point": "NE",
+  "dir_deg": 30,
+  "point": "NNE",
   "speed_kt": 6.0,
-  "sector": "side-onshore",
+  "sector": "sideshore",
   "strength": "light",
   "condition": "fair to choppy",
   "colour": "yr",
-  "phrase": "Light side-onshore, fair to choppy",
-  "note": null
+  "phrase": "Light sideshore, fair to choppy",
+  "note": "Look for wind protection."
  },
  "fun_factor": {
   "shortboard": 1,
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-21T22:00:00+00:00",
-   "ft": 2.7,
-   "kt": 7,
-   "dir_deg": 240,
-   "pt": "WSW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-21T23:00:00+00:00",
    "ft": 2.7,
@@ -285,10 +276,19 @@
   },
   {
    "t": "2026-12-22T22:00:00+00:00",
-   "ft": 2.7,
-   "kt": 6,
+   "ft": 1.9,
+   "kt": 7,
    "dir_deg": 40,
    "pt": "NE",
+   "cond": "fair to choppy",
+   "colour": "yr"
+  },
+  {
+   "t": "2026-12-22T23:00:00+00:00",
+   "ft": 2.7,
+   "kt": 6,
+   "dir_deg": 30,
+   "pt": "NNE",
    "cond": "fair to choppy",
    "colour": "yr"
   }
