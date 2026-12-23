@@ -1,17 +1,17 @@
 {
- "issued_utc": "2026-12-23T01:05:30+00:00",
+ "issued_utc": "2026-12-23T02:08:13+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-23T00:30:00+00:00",
- "wind_ob_utc": "2026-12-23T00:30:00+00:00",
+ "wave_ob_utc": "2026-12-23T01:30:00+00:00",
+ "wind_ob_utc": "2026-12-23T01:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
    "period_s": 11.1,
-   "dir_deg": 135,
+   "dir_deg": 112,
    "breaking_ft": 2.05,
-   "point": "SE"
+   "point": "ESE"
   },
   {
    "kind": "wind wave",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "mid",
-  "hours_from_high": 2.5,
-  "hours_from_low": 3.6,
+  "hours_from_high": 3.6,
+  "hours_from_low": 2.6,
   "last": {
    "type": "H",
    "t": "2026-12-22T22:33:00+00:00",
@@ -51,15 +51,15 @@
   "note": null
  },
  "wind": {
-  "dir_deg": 40,
-  "point": "NE",
-  "speed_kt": 6.0,
-  "sector": "side-onshore",
+  "dir_deg": 30,
+  "point": "NNE",
+  "speed_kt": 7.0,
+  "sector": "sideshore",
   "strength": "light",
   "condition": "fair to choppy",
   "colour": "yr",
-  "phrase": "Light side-onshore, fair to choppy",
-  "note": null
+  "phrase": "Light sideshore, fair to choppy",
+  "note": "Look for wind protection."
  },
  "fun_factor": {
   "shortboard": 1,
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-22T01:00:00+00:00",
-   "ft": 2.4,
-   "kt": 5,
-   "dir_deg": 270,
-   "pt": "W",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-22T02:00:00+00:00",
    "ft": 2.4,
@@ -160,7 +151,7 @@
   {
    "t": "2026-12-22T11:00:00+00:00",
    "ft": 2.3,
-   "kt": 2,
+   "kt": 1,
    "dir_deg": 30,
    "pt": "NNE",
    "cond": "clean",
@@ -286,14 +277,23 @@
   {
    "t": "2026-12-23T01:00:00+00:00",
    "ft": 2.5,
-   "kt": 6,
+   "kt": 7,
    "dir_deg": 40,
    "pt": "NE",
    "cond": "fair to choppy",
    "colour": "yr"
+  },
+  {
+   "t": "2026-12-23T02:00:00+00:00",
+   "ft": 2.5,
+   "kt": 7,
+   "dir_deg": 30,
+   "pt": "NNE",
+   "cond": "fair to choppy",
+   "colour": "yr"
   }
  ],
- "trend_word": "building",
+ "trend_word": "holding",
  "model_version": "2026-12-13h",
  "verify_note": "Not self-scoring. Water temperature can grade its own homework because the pier reports the truth an hour later; surf height cannot, because the truth is a person looking at it. Runs are archived so they can be scored against spot calls later."
 }
