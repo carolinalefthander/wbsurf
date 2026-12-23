@@ -1,31 +1,31 @@
 {
- "issued_utc": "2026-12-23T05:28:10+00:00",
+ "issued_utc": "2026-12-23T06:27:20+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-23T05:00:00+00:00",
- "wind_ob_utc": "2026-12-23T04:30:00+00:00",
+ "wave_ob_utc": "2026-12-23T06:00:00+00:00",
+ "wind_ob_utc": "2026-12-23T05:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
-   "period_s": 11.1,
-   "dir_deg": 135,
-   "breaking_ft": 2.05,
-   "point": "SE"
+   "period_s": 10.5,
+   "dir_deg": 112,
+   "breaking_ft": 1.98,
+   "point": "ESE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 2.3,
+   "hs_ft": 2.95,
    "period_s": 4.1,
-   "dir_deg": 90,
-   "breaking_ft": 1.91,
-   "point": "E"
+   "dir_deg": 112,
+   "breaking_ft": 2.21,
+   "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 2.3,
-  "low_ft": 1.6,
-  "range": "1.6\u20132.3 ft",
+  "peak_ft": 2.5,
+  "low_ft": 1.7,
+  "range": "1.7\u20132.5 ft",
   "peak_rung": "Thigh",
   "low_rung": "Knee",
   "rung_text": "Knee to Thigh",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "rising",
   "near": "low",
-  "hours_from_high": 5.6,
-  "hours_from_low": 0.8,
+  "hours_from_high": 4.7,
+  "hours_from_low": 1.8,
   "last": {
    "type": "L",
    "t": "2026-12-23T04:42:00+00:00",
@@ -51,14 +51,14 @@
   "note": "Near low tide \u2014 the better window."
  },
  "wind": {
-  "dir_deg": 120,
-  "point": "ESE",
-  "speed_kt": 5.1,
+  "dir_deg": 140,
+  "point": "SE",
+  "speed_kt": 9.9,
   "sector": "onshore",
-  "strength": "very light",
-  "condition": "fair",
-  "colour": "y",
-  "phrase": "Very light onshore, fair",
+  "strength": "light",
+  "condition": "fair to choppy",
+  "colour": "yr",
+  "phrase": "Light onshore, fair to choppy",
   "note": null
  },
  "fun_factor": {
@@ -67,15 +67,6 @@
   "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-22T05:00:00+00:00",
-   "ft": 2.8,
-   "kt": 6,
-   "dir_deg": 300,
-   "pt": "WNW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-22T06:00:00+00:00",
    "ft": 3.1,
@@ -282,6 +273,15 @@
    "pt": "ESE",
    "cond": "fair",
    "colour": "y"
+  },
+  {
+   "t": "2026-12-23T05:00:00+00:00",
+   "ft": 2.3,
+   "kt": 10,
+   "dir_deg": 140,
+   "pt": "SE",
+   "cond": "fair to choppy",
+   "colour": "yr"
   }
  ],
  "trend_word": "dropping",
