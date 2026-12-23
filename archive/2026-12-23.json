@@ -1,59 +1,59 @@
 {
- "issued_utc": "2026-12-23T10:51:48+00:00",
+ "issued_utc": "2026-12-23T11:46:38+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-23T10:30:00+00:00",
- "wind_ob_utc": "2026-12-23T10:18:00+00:00",
+ "wave_ob_utc": "2026-12-23T11:30:00+00:00",
+ "wind_ob_utc": "2026-12-23T11:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
    "period_s": 10.5,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 1.98,
-   "point": "ESE"
+   "point": "SE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 5.25,
-   "period_s": 5.9,
-   "dir_deg": 135,
-   "breaking_ft": 3.78,
-   "point": "SE"
+   "hs_ft": 4.92,
+   "period_s": 6.2,
+   "dir_deg": 112,
+   "breaking_ft": 3.75,
+   "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 3.8,
-  "low_ft": 2.6,
-  "range": "2.6\u20133.8 ft",
-  "peak_rung": "Chest",
+  "peak_ft": 3.7,
+  "low_ft": 2.5,
+  "range": "2.5\u20133.7 ft",
+  "peak_rung": "Stomach",
   "low_rung": "Thigh",
-  "rung_text": "Thigh to Chest",
+  "rung_text": "Thigh to Stomach",
   "basis": "high end of the sets"
  },
  "tide": {
   "station": "8658163",
   "station_name": "Wrightsville Beach",
-  "state": "rising",
+  "state": "falling",
   "near": "high",
-  "hours_from_high": 0.3,
-  "hours_from_low": 6.2,
+  "hours_from_high": 0.7,
+  "hours_from_low": 6.0,
   "last": {
-   "type": "L",
-   "t": "2026-12-23T04:42:00+00:00",
-   "ft": -0.81
-  },
-  "next": {
    "type": "H",
    "t": "2026-12-23T11:07:00+00:00",
    "ft": 5.18
   },
+  "next": {
+   "type": "L",
+   "t": "2026-12-23T17:48:00+00:00",
+   "ft": -0.45
+  },
   "note": "Near high tide \u2014 most spots slow and fat."
  },
  "wind": {
-  "dir_deg": 140,
-  "point": "SE",
-  "speed_kt": 13.0,
+  "dir_deg": 150,
+  "point": "SSE",
+  "speed_kt": 15.0,
   "sector": "onshore",
   "strength": "moderate",
   "condition": "choppy",
@@ -68,15 +68,6 @@
  },
  "trend": [
   {
-   "t": "2026-12-22T10:00:00+00:00",
-   "ft": 2.3,
-   "kt": 2,
-   "dir_deg": 30,
-   "pt": "NNE",
-   "cond": "clean",
-   "colour": "g"
-  },
-  {
    "t": "2026-12-22T11:00:00+00:00",
    "ft": 1.9,
    "kt": 1,
@@ -89,8 +80,8 @@
    "t": "2026-12-22T12:00:00+00:00",
    "ft": 1.9,
    "kt": 3,
-   "dir_deg": 40,
-   "pt": "NE",
+   "dir_deg": 30,
+   "pt": "NNE",
    "cond": "clean",
    "colour": "g"
   },
@@ -106,7 +97,7 @@
   {
    "t": "2026-12-22T14:00:00+00:00",
    "ft": 2.0,
-   "kt": 7,
+   "kt": 6,
    "dir_deg": 50,
    "pt": "NE",
    "cond": "fair to choppy",
@@ -124,7 +115,7 @@
   {
    "t": "2026-12-22T16:00:00+00:00",
    "ft": 2.2,
-   "kt": 9,
+   "kt": 8,
    "dir_deg": 40,
    "pt": "NE",
    "cond": "fair to choppy",
@@ -152,8 +143,8 @@
    "t": "2026-12-22T19:00:00+00:00",
    "ft": 2.7,
    "kt": 6,
-   "dir_deg": 60,
-   "pt": "ENE",
+   "dir_deg": 50,
+   "pt": "NE",
    "cond": "fair to choppy",
    "colour": "yr"
   },
@@ -161,7 +152,7 @@
    "t": "2026-12-22T20:00:00+00:00",
    "ft": 2.7,
    "kt": 6,
-   "dir_deg": 40,
+   "dir_deg": 50,
    "pt": "NE",
    "cond": "fair to choppy",
    "colour": "yr"
@@ -205,8 +196,8 @@
   {
    "t": "2026-12-23T01:00:00+00:00",
    "ft": 2.0,
-   "kt": 6,
-   "dir_deg": 20,
+   "kt": 7,
+   "dir_deg": 30,
    "pt": "NNE",
    "cond": "fair to choppy",
    "colour": "yr"
@@ -215,7 +206,7 @@
    "t": "2026-12-23T02:00:00+00:00",
    "ft": 2.5,
    "kt": 7,
-   "dir_deg": 40,
+   "dir_deg": 50,
    "pt": "NE",
    "cond": "fair to choppy",
    "colour": "yr"
@@ -224,8 +215,8 @@
    "t": "2026-12-23T03:00:00+00:00",
    "ft": 1.9,
    "kt": 3,
-   "dir_deg": 70,
-   "pt": "ENE",
+   "dir_deg": 100,
+   "pt": "E",
    "cond": "clean",
    "colour": "g"
   },
@@ -242,8 +233,8 @@
    "t": "2026-12-23T05:00:00+00:00",
    "ft": 2.5,
    "kt": 9,
-   "dir_deg": 140,
-   "pt": "SE",
+   "dir_deg": 150,
+   "pt": "SSE",
    "cond": "fair to choppy",
    "colour": "yr"
   },
@@ -251,8 +242,8 @@
    "t": "2026-12-23T06:00:00+00:00",
    "ft": 2.9,
    "kt": 12,
-   "dir_deg": 140,
-   "pt": "SE",
+   "dir_deg": 150,
+   "pt": "SSE",
    "cond": "choppy",
    "colour": "r"
   },
@@ -260,8 +251,8 @@
    "t": "2026-12-23T07:00:00+00:00",
    "ft": 3.1,
    "kt": 10,
-   "dir_deg": 150,
-   "pt": "SSE",
+   "dir_deg": 140,
+   "pt": "SE",
    "cond": "fair to choppy",
    "colour": "yr"
   },
@@ -285,10 +276,10 @@
   },
   {
    "t": "2026-12-23T10:00:00+00:00",
-   "ft": 3.8,
-   "kt": 13,
-   "dir_deg": 140,
-   "pt": "SE",
+   "ft": 3.7,
+   "kt": 14,
+   "dir_deg": 150,
+   "pt": "SSE",
    "cond": "choppy",
    "colour": "r"
   }
