@@ -1,24 +1,24 @@
 {
- "issued_utc": "2026-12-24T11:24:49+00:00",
+ "issued_utc": "2026-12-24T12:21:26+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-24T11:00:00+00:00",
- "wind_ob_utc": "2026-12-24T10:48:00+00:00",
+ "wave_ob_utc": "2026-12-24T12:00:00+00:00",
+ "wind_ob_utc": "2026-12-24T11:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 4.59,
-   "period_s": 10.0,
+   "period_s": 10.5,
    "dir_deg": 135,
-   "breaking_ft": 4.72,
+   "breaking_ft": 4.85,
    "point": "SE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 7.87,
+   "hs_ft": 7.55,
    "period_s": 9.5,
    "dir_deg": 135,
-   "breaking_ft": 6.26,
+   "breaking_ft": 6.11,
    "point": "SE"
   }
  ],
@@ -34,48 +34,39 @@
  "tide": {
   "station": "8658163",
   "station_name": "Wrightsville Beach",
-  "state": "rising",
+  "state": "falling",
   "near": "high",
-  "hours_from_high": 0.6,
-  "hours_from_low": 5.8,
+  "hours_from_high": 0.4,
+  "hours_from_low": 6.3,
   "last": {
-   "type": "L",
-   "t": "2026-12-24T05:38:00+00:00",
-   "ft": -0.92
-  },
-  "next": {
    "type": "H",
    "t": "2026-12-24T11:58:00+00:00",
    "ft": 5.25
   },
+  "next": {
+   "type": "L",
+   "t": "2026-12-24T18:40:00+00:00",
+   "ft": -0.59
+  },
   "note": "Near high tide \u2014 most spots slow and fat."
  },
  "wind": {
-  "dir_deg": 220,
-  "point": "SW",
-  "speed_kt": 18.1,
-  "sector": "side-offshore",
+  "dir_deg": 210,
+  "point": "SSW",
+  "speed_kt": 15.0,
+  "sector": "sideshore",
   "strength": "moderate",
-  "condition": "fair to choppy",
-  "colour": "yr",
-  "phrase": "Moderate side-offshore, fair to choppy",
-  "note": null
+  "condition": "choppy",
+  "colour": "r",
+  "phrase": "Moderate sideshore, choppy",
+  "note": "Look for wind protection."
  },
  "fun_factor": {
-  "shortboard": 3,
-  "longboard": 2,
+  "shortboard": 2,
+  "longboard": 1,
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-23T11:00:00+00:00",
-   "ft": 3.7,
-   "kt": 13,
-   "dir_deg": 150,
-   "pt": "SSE",
-   "cond": "choppy",
-   "colour": "r"
-  },
   {
    "t": "2026-12-23T12:00:00+00:00",
    "ft": 3.8,
@@ -285,12 +276,12 @@
   },
   {
    "t": "2026-12-24T11:00:00+00:00",
-   "ft": 7.3,
-   "kt": 18,
-   "dir_deg": 220,
-   "pt": "SW",
-   "cond": "fair to choppy",
-   "colour": "yr"
+   "ft": 6.9,
+   "kt": 21,
+   "dir_deg": 200,
+   "pt": "SSW",
+   "cond": "choppy",
+   "colour": "r"
   }
  ],
  "trend_word": "holding",
