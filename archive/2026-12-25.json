@@ -1,17 +1,17 @@
 {
- "issued_utc": "2026-12-25T11:19:49+00:00",
+ "issued_utc": "2026-12-25T12:15:45+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-25T11:00:00+00:00",
- "wind_ob_utc": "2026-12-25T10:30:00+00:00",
+ "wave_ob_utc": "2026-12-25T11:30:00+00:00",
+ "wind_ob_utc": "2026-12-25T11:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 2.3,
-   "period_s": 10.5,
-   "dir_deg": 112,
-   "breaking_ft": 3.24,
-   "point": "ESE"
+   "hs_ft": 1.97,
+   "period_s": 10.0,
+   "dir_deg": 135,
+   "breaking_ft": 2.88,
+   "point": "SE"
   },
   {
    "kind": "wind wave",
@@ -23,9 +23,9 @@
   }
  ],
  "surf": {
-  "peak_ft": 5.3,
-  "low_ft": 3.6,
-  "range": "3.6\u20135.3 ft",
+  "peak_ft": 5.1,
+  "low_ft": 3.5,
+  "range": "3.5\u20135.1 ft",
   "peak_rung": "Head",
   "low_rung": "Stomach",
   "rung_text": "Stomach to Head",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "rising",
   "near": "high",
-  "hours_from_high": 1.5,
-  "hours_from_low": 4.8,
+  "hours_from_high": 0.6,
+  "hours_from_low": 5.7,
   "last": {
    "type": "L",
    "t": "2026-12-25T06:32:00+00:00",
@@ -51,9 +51,9 @@
   "note": "Near high tide \u2014 most spots slow and fat."
  },
  "wind": {
-  "dir_deg": 280,
-  "point": "W",
-  "speed_kt": 8.0,
+  "dir_deg": 290,
+  "point": "WNW",
+  "speed_kt": 5.1,
   "sector": "offshore",
   "strength": "light",
   "condition": "clean",
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-24T11:00:00+00:00",
-   "ft": 6.9,
-   "kt": 15,
-   "dir_deg": 210,
-   "pt": "SSW",
-   "cond": "choppy",
-   "colour": "r"
-  },
   {
    "t": "2026-12-24T12:00:00+00:00",
    "ft": 7.2,
@@ -278,6 +269,15 @@
    "t": "2026-12-25T10:00:00+00:00",
    "ft": 5.1,
    "kt": 6,
+   "dir_deg": 290,
+   "pt": "WNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-25T11:00:00+00:00",
+   "ft": 5.1,
+   "kt": 11,
    "dir_deg": 290,
    "pt": "WNW",
    "cond": "clean",
