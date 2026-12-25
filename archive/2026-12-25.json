@@ -1,31 +1,31 @@
 {
- "issued_utc": "2026-12-25T16:20:00+00:00",
+ "issued_utc": "2026-12-25T17:18:05+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-25T16:00:00+00:00",
- "wind_ob_utc": "2026-12-25T15:30:00+00:00",
+ "wave_ob_utc": "2026-12-25T17:00:00+00:00",
+ "wind_ob_utc": "2026-12-25T16:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 1.97,
+   "hs_ft": 1.64,
    "period_s": 10.0,
    "dir_deg": 135,
-   "breaking_ft": 2.88,
+   "breaking_ft": 2.6,
    "point": "SE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 3.28,
-   "period_s": 9.5,
-   "dir_deg": 135,
-   "breaking_ft": 3.77,
-   "point": "SE"
+   "hs_ft": 2.95,
+   "period_s": 8.7,
+   "dir_deg": 158,
+   "breaking_ft": 3.37,
+   "point": "SSE"
   }
  ],
  "surf": {
-  "peak_ft": 4.7,
-  "low_ft": 3.2,
-  "range": "3.2\u20134.7 ft",
+  "peak_ft": 4.3,
+  "low_ft": 2.9,
+  "range": "2.9\u20134.3 ft",
   "peak_rung": "Shoulder",
   "low_rung": "Waist",
   "rung_text": "Waist to Shoulder",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "mid",
-  "hours_from_high": 3.5,
-  "hours_from_low": 3.2,
+  "hours_from_high": 4.5,
+  "hours_from_low": 2.2,
   "last": {
    "type": "H",
    "t": "2026-12-25T12:51:00+00:00",
@@ -51,9 +51,9 @@
   "note": null
  },
  "wind": {
-  "dir_deg": 290,
-  "point": "WNW",
-  "speed_kt": 9.9,
+  "dir_deg": 330,
+  "point": "NNW",
+  "speed_kt": 7.0,
   "sector": "offshore",
   "strength": "light",
   "condition": "clean",
@@ -67,15 +67,6 @@
   "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-24T16:00:00+00:00",
-   "ft": 6.3,
-   "kt": 22,
-   "dir_deg": 220,
-   "pt": "SW",
-   "cond": "choppy",
-   "colour": "r"
-  },
   {
    "t": "2026-12-24T17:00:00+00:00",
    "ft": 6.3,
@@ -279,6 +270,15 @@
    "ft": 4.9,
    "kt": 7,
    "dir_deg": 300,
+   "pt": "WNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-25T16:00:00+00:00",
+   "ft": 4.6,
+   "kt": 9,
+   "dir_deg": 290,
    "pt": "WNW",
    "cond": "clean",
    "colour": "g"
