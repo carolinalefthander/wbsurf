@@ -1,9 +1,9 @@
 {
- "issued_utc": "2026-12-27T09:42:58+00:00",
+ "issued_utc": "2026-12-27T10:40:33+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-27T09:00:00+00:00",
- "wind_ob_utc": "2026-12-27T09:00:00+00:00",
+ "wave_ob_utc": "2026-12-27T10:00:00+00:00",
+ "wind_ob_utc": "2026-12-27T10:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -15,17 +15,17 @@
   },
   {
    "kind": "wind wave",
-   "hs_ft": 1.97,
+   "hs_ft": 2.3,
    "period_s": 9.5,
    "dir_deg": 112,
-   "breaking_ft": 2.8,
+   "breaking_ft": 3.06,
    "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 3.4,
+  "peak_ft": 3.3,
   "low_ft": 2.3,
-  "range": "2.3\u20133.4 ft",
+  "range": "2.3\u20133.3 ft",
   "peak_rung": "Stomach",
   "low_rung": "Thigh",
   "rung_text": "Thigh to Stomach",
@@ -35,9 +35,9 @@
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "rising",
-  "near": "low",
-  "hours_from_high": 5.0,
-  "hours_from_low": 1.4,
+  "near": "mid",
+  "hours_from_high": 4.0,
+  "hours_from_low": 2.4,
   "last": {
    "type": "L",
    "t": "2026-12-27T08:18:00+00:00",
@@ -48,23 +48,23 @@
    "t": "2026-12-27T14:41:00+00:00",
    "ft": 4.73
   },
-  "note": "Near low tide \u2014 the better window."
+  "note": null
  },
  "wind": {
-  "dir_deg": 350,
-  "point": "N",
-  "speed_kt": 6.0,
-  "sector": "side-offshore",
-  "strength": "light",
+  "dir_deg": 20,
+  "point": "NNE",
+  "speed_kt": 5.1,
+  "sector": "sideshore",
+  "strength": "very light",
   "condition": "fair",
   "colour": "y",
-  "phrase": "Light side-offshore, fair",
-  "note": null
+  "phrase": "Very light sideshore, fair",
+  "note": "Look for wind protection."
  },
  "fun_factor": {
   "shortboard": 3,
-  "longboard": 3,
-  "agree": true
+  "longboard": 2,
+  "agree": false
  },
  "trend": [
   {
@@ -168,10 +168,19 @@
   },
   {
    "t": "2026-12-27T09:00:00+00:00",
-   "ft": 3.4,
-   "kt": 6,
+   "ft": 3.1,
+   "kt": 5,
    "dir_deg": 350,
    "pt": "N",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-27T10:00:00+00:00",
+   "ft": 3.3,
+   "kt": 5,
+   "dir_deg": 20,
+   "pt": "NNE",
    "cond": "fair",
    "colour": "y"
   }
