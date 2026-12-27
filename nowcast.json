@@ -1,31 +1,31 @@
 {
- "issued_utc": "2026-12-27T04:53:42+00:00",
+ "issued_utc": "2026-12-27T05:47:33+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-27T04:30:00+00:00",
- "wind_ob_utc": "2026-12-27T04:12:00+00:00",
+ "wave_ob_utc": "2026-12-27T05:30:00+00:00",
+ "wind_ob_utc": "2026-12-27T05:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 1.31,
    "period_s": 10.0,
-   "dir_deg": 112,
+   "dir_deg": 135,
    "breaking_ft": 2.28,
-   "point": "ESE"
+   "point": "SE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 1.97,
+   "hs_ft": 1.64,
    "period_s": 9.5,
    "dir_deg": 112,
-   "breaking_ft": 2.8,
+   "breaking_ft": 2.52,
    "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 3.6,
-  "low_ft": 2.5,
-  "range": "2.5\u20133.6 ft",
+  "peak_ft": 3.4,
+  "low_ft": 2.3,
+  "range": "2.3\u20133.4 ft",
   "peak_rung": "Stomach",
   "low_rung": "Thigh",
   "rung_text": "Thigh to Stomach",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "mid",
-  "hours_from_high": 2.7,
-  "hours_from_low": 3.4,
+  "hours_from_high": 3.6,
+  "hours_from_low": 2.5,
   "last": {
    "type": "H",
    "t": "2026-12-27T02:13:00+00:00",
@@ -51,9 +51,9 @@
   "note": null
  },
  "wind": {
-  "dir_deg": 250,
-  "point": "WSW",
-  "speed_kt": 1.0,
+  "dir_deg": 340,
+  "point": "NNW",
+  "speed_kt": 4.1,
   "sector": "offshore",
   "strength": "very light",
   "condition": "clean",
@@ -63,19 +63,10 @@
  },
  "fun_factor": {
   "shortboard": 3,
-  "longboard": 5,
-  "agree": false
+  "longboard": 3,
+  "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-26T04:00:00+00:00",
-   "ft": 3.6,
-   "kt": 2,
-   "dir_deg": 280,
-   "pt": "W",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-26T22:00:00+00:00",
    "ft": 2.8,
@@ -89,17 +80,17 @@
    "t": "2026-12-26T23:00:00+00:00",
    "ft": 2.8,
    "kt": 3,
-   "dir_deg": 160,
-   "pt": "SSE",
+   "dir_deg": 200,
+   "pt": "SSW",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-27T00:00:00+00:00",
    "ft": 2.9,
-   "kt": 2,
-   "dir_deg": 160,
-   "pt": "SSE",
+   "kt": 3,
+   "dir_deg": 180,
+   "pt": "S",
    "cond": "clean",
    "colour": "g"
   },
@@ -123,24 +114,24 @@
   },
   {
    "t": "2026-12-27T03:00:00+00:00",
-   "ft": 3.3,
-   "kt": 1,
-   "dir_deg": 210,
-   "pt": "SSW",
+   "ft": 3.6,
+   "kt": 2,
+   "dir_deg": 220,
+   "pt": "SW",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-27T04:00:00+00:00",
-   "ft": 3.6,
-   "kt": 1,
-   "dir_deg": 250,
-   "pt": "WSW",
+   "ft": 3.4,
+   "kt": 2,
+   "dir_deg": 300,
+   "pt": "WNW",
    "cond": "clean",
    "colour": "g"
   }
  ],
- "trend_word": "holding",
+ "trend_word": "building",
  "model_version": "2026-12-13h",
  "verify_note": "Not self-scoring. Water temperature can grade its own homework because the pier reports the truth an hour later; surf height cannot, because the truth is a person looking at it. Runs are archived so they can be scored against spot calls later."
 }
