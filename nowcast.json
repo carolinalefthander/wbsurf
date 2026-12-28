@@ -1,5 +1,5 @@
 {
- "issued_utc": "2026-12-28T03:58:35+00:00",
+ "issued_utc": "2026-12-28T03:59:25+00:00",
  "source": "spec",
  "degraded": false,
  "wave_ob_utc": "2026-12-28T03:30:00+00:00",
@@ -37,7 +37,7 @@
   "state": "falling",
   "near": "high",
   "hours_from_high": 0.8,
-  "hours_from_low": 5.3,
+  "hours_from_low": 5.2,
   "last": {
    "type": "H",
    "t": "2026-12-28T03:12:00+00:00",
