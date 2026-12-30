@@ -1,24 +1,24 @@
 {
- "issued_utc": "2026-12-30T03:57:03+00:00",
+ "issued_utc": "2026-12-30T04:59:32+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-30T03:30:00+00:00",
- "wind_ob_utc": "2026-12-30T03:00:00+00:00",
+ "wave_ob_utc": "2026-12-30T04:30:00+00:00",
+ "wind_ob_utc": "2026-12-30T04:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
-   "period_s": 10.5,
+   "period_s": 10.0,
    "dir_deg": 135,
-   "breaking_ft": 1.98,
+   "breaking_ft": 1.93,
    "point": "SE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 3.28,
-   "period_s": 6.2,
+   "period_s": 6.7,
    "dir_deg": 180,
-   "breaking_ft": 1.78,
+   "breaking_ft": 1.86,
    "point": "S"
   }
  ],
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "rising",
   "near": "high",
-  "hours_from_high": 1.1,
-  "hours_from_low": 5.0,
+  "hours_from_high": 0.1,
+  "hours_from_low": 6.0,
   "last": {
    "type": "L",
    "t": "2026-12-29T22:58:00+00:00",
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-29T03:00:00+00:00",
-   "ft": 1.7,
-   "kt": 7,
-   "dir_deg": 290,
-   "pt": "WNW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-29T04:00:00+00:00",
    "ft": 1.5,
@@ -282,9 +273,18 @@
    "pt": "W",
    "cond": "clean",
    "colour": "g"
+  },
+  {
+   "t": "2026-12-30T03:00:00+00:00",
+   "ft": 2.6,
+   "kt": 12,
+   "dir_deg": 280,
+   "pt": "W",
+   "cond": "clean",
+   "colour": "g"
   }
  ],
- "trend_word": "dropping",
+ "trend_word": "building",
  "model_version": "2026-12-29c",
  "verify_note": "Not self-scoring. Water temperature can grade its own homework because the pier reports the truth an hour later; surf height cannot, because the truth is a person looking at it. Runs are archived so they can be scored against spot calls later."
 }
