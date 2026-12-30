@@ -1,34 +1,34 @@
 {
- "issued_utc": "2026-12-30T10:24:26+00:00",
+ "issued_utc": "2026-12-30T11:21:15+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-30T10:00:00+00:00",
- "wind_ob_utc": "2026-12-30T09:30:00+00:00",
+ "wave_ob_utc": "2026-12-30T11:00:00+00:00",
+ "wind_ob_utc": "2026-12-30T10:30:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
-   "period_s": 14.3,
+   "period_s": 15.4,
    "dir_deg": 112,
-   "breaking_ft": 2.36,
+   "breaking_ft": 2.46,
    "point": "ESE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 2.3,
+   "hs_ft": 1.64,
    "period_s": 9.5,
    "dir_deg": 135,
-   "breaking_ft": 3.06,
+   "breaking_ft": 2.52,
    "point": "SE"
   }
  ],
  "surf": {
-  "peak_ft": 3.4,
-  "low_ft": 2.3,
-  "range": "2.3\u20133.4 ft",
-  "peak_rung": "Stomach",
+  "peak_ft": 3.0,
+  "low_ft": 2.1,
+  "range": "2.1\u20133.0 ft",
+  "peak_rung": "Waist",
   "low_rung": "Thigh",
-  "rung_text": "Thigh to Stomach",
+  "rung_text": "Thigh to Waist",
   "basis": "high end of the sets"
  },
  "tide": {
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "low",
-  "hours_from_high": 5.3,
-  "hours_from_low": 1.0,
+  "hours_from_high": 6.0,
+  "hours_from_low": 0.1,
   "last": {
    "type": "H",
    "t": "2026-12-30T05:04:00+00:00",
@@ -51,9 +51,9 @@
   "note": "Near low tide \u2014 the better window."
  },
  "wind": {
-  "dir_deg": 300,
-  "point": "WNW",
-  "speed_kt": 8.0,
+  "dir_deg": 310,
+  "point": "NW",
+  "speed_kt": 6.0,
   "sector": "offshore",
   "strength": "light",
   "condition": "clean",
@@ -67,15 +67,6 @@
   "agree": true
  },
  "trend": [
-  {
-   "t": "2026-12-29T10:00:00+00:00",
-   "ft": 2.7,
-   "kt": 5,
-   "dir_deg": 280,
-   "pt": "W",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-29T11:00:00+00:00",
    "ft": 2.2,
@@ -280,6 +271,15 @@
    "kt": 6,
    "dir_deg": 290,
    "pt": "WNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-30T10:00:00+00:00",
+   "ft": 3.2,
+   "kt": 5,
+   "dir_deg": 310,
+   "pt": "NW",
    "cond": "clean",
    "colour": "g"
   }
