@@ -1,31 +1,31 @@
 {
- "issued_utc": "2026-12-30T15:53:27+00:00",
+ "issued_utc": "2026-12-30T16:51:51+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-30T15:00:00+00:00",
- "wind_ob_utc": "2026-12-30T14:30:00+00:00",
+ "wave_ob_utc": "2026-12-30T15:30:00+00:00",
+ "wind_ob_utc": "2026-12-30T15:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 0.98,
-   "period_s": 13.3,
-   "dir_deg": 112,
-   "breaking_ft": 2.27,
-   "point": "ESE"
+   "period_s": 14.3,
+   "dir_deg": 90,
+   "breaking_ft": 2.36,
+   "point": "E"
   },
   {
    "kind": "wind wave",
    "hs_ft": 1.64,
-   "period_s": 8.7,
-   "dir_deg": 135,
-   "breaking_ft": 2.4,
-   "point": "SE"
+   "period_s": 9.1,
+   "dir_deg": 112,
+   "breaking_ft": 2.46,
+   "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 2.8,
-  "low_ft": 1.9,
-  "range": "1.9\u20132.8 ft",
+  "peak_ft": 2.9,
+  "low_ft": 2.0,
+  "range": "2.0\u20132.9 ft",
   "peak_rung": "Waist",
   "low_rung": "Knee",
   "rung_text": "Knee to Waist",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "rising",
   "near": "high",
-  "hours_from_high": 1.4,
-  "hours_from_low": 4.5,
+  "hours_from_high": 0.5,
+  "hours_from_low": 5.4,
   "last": {
    "type": "L",
    "t": "2026-12-30T11:26:00+00:00",
@@ -51,9 +51,9 @@
   "note": "Near high tide \u2014 slow and fat, may look flat."
  },
  "wind": {
-  "dir_deg": 300,
-  "point": "WNW",
-  "speed_kt": 6.0,
+  "dir_deg": 310,
+  "point": "NW",
+  "speed_kt": 8.9,
   "sector": "offshore",
   "strength": "light",
   "condition": "clean",
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-29T15:00:00+00:00",
-   "ft": 2.2,
-   "kt": 5,
-   "dir_deg": 180,
-   "pt": "S",
-   "cond": "fair",
-   "colour": "y"
-  },
   {
    "t": "2026-12-29T16:00:00+00:00",
    "ft": 2.2,
@@ -277,9 +268,9 @@
   {
    "t": "2026-12-30T14:00:00+00:00",
    "ft": 2.8,
-   "kt": 6,
-   "dir_deg": 300,
-   "pt": "WNW",
+   "kt": 7,
+   "dir_deg": 310,
+   "pt": "NW",
    "cond": "clean",
    "colour": "g"
   }
