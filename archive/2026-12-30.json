@@ -1,5 +1,5 @@
 {
- "issued_utc": "2026-12-30T15:52:29+00:00",
+ "issued_utc": "2026-12-30T15:53:27+00:00",
  "source": "spec",
  "degraded": false,
  "wave_ob_utc": "2026-12-30T15:00:00+00:00",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "rising",
   "near": "high",
-  "hours_from_high": 1.5,
-  "hours_from_low": 4.4,
+  "hours_from_high": 1.4,
+  "hours_from_low": 4.5,
   "last": {
    "type": "L",
    "t": "2026-12-30T11:26:00+00:00",
