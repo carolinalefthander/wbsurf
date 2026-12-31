@@ -386,7 +386,7 @@ function spark(pts){
   var area=line+"L"+x(pts.length-1).toFixed(1)+","+PB+"L"+L+","+PB+"Z";
   var last=pts[pts.length-1];
 
-  /* Conditions as a band under the plot: one cell an hour, Mark's own
+  /* Conditions as a band under the plot: one cell an hour, in the
      five-step colour key. */
   var cw=(W-L-R)/pts.length, strip="";
   pts.forEach(function(p,i){
@@ -480,7 +480,7 @@ var DEFAULT_RO="";
 /* Seven-day forecast. Height and the cone only for now -- the bulletin
    carries no wind, so conditions and fun factor stay out rather than being
    invented. The day rows are built to take them when they arrive. */
-/* Collapse Mark's five condition steps to three for the glance strip.
+/* Collapse the five condition steps to three for the glance strip.
    Green, yellow, red only -- the whole point is that it reads at a
    glance from a screenshot on someone else's phone. */
 /* Wind arrow in the buoy-map convention: the dart points the way the air is
@@ -943,8 +943,8 @@ function loadFailed(err){
   if(b) b.addEventListener("click", function(){ location.reload(); });
 }
 
-/* Last good copy. 14 Dec, Mark: "before it ever says this it should have an
-   older observation". An old reading clearly labelled old beats an error
+/* Last good copy. Before it ever says this it should show an
+   older observation. An old reading clearly labelled old beats an error
    message, and the staleness line added earlier does the labelling for free
    -- it reads the age off the data, so a cached reading announces itself as
    "Last reading, 2 hr ago" with no extra work here. */
