@@ -1,31 +1,31 @@
 {
- "issued_utc": "2026-12-31T22:42:35+00:00",
+ "issued_utc": "2026-12-31T23:39:59+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-31T22:00:00+00:00",
- "wind_ob_utc": "2026-12-31T22:00:00+00:00",
+ "wave_ob_utc": "2026-12-31T23:00:00+00:00",
+ "wind_ob_utc": "2026-12-31T22:48:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 0.98,
-   "period_s": 11.8,
+   "hs_ft": 1.31,
+   "period_s": 12.5,
    "dir_deg": 112,
-   "breaking_ft": 2.12,
+   "breaking_ft": 2.59,
    "point": "ESE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 1.64,
    "period_s": 9.5,
-   "dir_deg": 135,
-   "breaking_ft": 2.33,
-   "point": "SE"
+   "dir_deg": 112,
+   "breaking_ft": 1.96,
+   "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 2.4,
-  "low_ft": 1.6,
-  "range": "1.6\u20132.4 ft",
+  "peak_ft": 2.2,
+  "low_ft": 1.5,
+  "range": "1.5\u20132.2 ft",
   "peak_rung": "Thigh",
   "low_rung": "Knee",
   "rung_text": "Knee to Thigh",
@@ -35,9 +35,9 @@
   "station": "8658163",
   "station_name": "Wrightsville Beach",
   "state": "falling",
-  "near": "mid",
-  "hours_from_high": 4.5,
-  "hours_from_low": 2.2,
+  "near": "low",
+  "hours_from_high": 5.4,
+  "hours_from_low": 1.2,
   "last": {
    "type": "H",
    "t": "2026-12-31T18:13:00+00:00",
@@ -48,18 +48,18 @@
    "t": "2027-01-01T00:53:00+00:00",
    "ft": -0.16
   },
-  "note": null
+  "note": "Near low tide \u2014 the better window."
  },
  "wind": {
-  "dir_deg": 360,
+  "dir_deg": 10,
   "point": "N",
-  "speed_kt": 5.1,
-  "sector": "side-offshore",
-  "strength": "very light",
-  "condition": "clean",
-  "colour": "g",
-  "phrase": "Very light side-offshore, clean",
-  "note": null
+  "speed_kt": 6.0,
+  "sector": "sideshore",
+  "strength": "light",
+  "condition": "fair to choppy",
+  "colour": "yr",
+  "phrase": "Light sideshore, fair to choppy",
+  "note": "Look for wind protection."
  },
  "fun_factor": {
   "shortboard": 1,
@@ -67,15 +67,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-30T22:00:00+00:00",
-   "ft": 2.5,
-   "kt": 3,
-   "dir_deg": 300,
-   "pt": "WNW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-30T23:00:00+00:00",
    "ft": 2.3,
@@ -276,7 +267,7 @@
   },
   {
    "t": "2026-12-31T21:00:00+00:00",
-   "ft": 2.6,
+   "ft": 2.8,
    "kt": 9,
    "dir_deg": 360,
    "pt": "N",
@@ -285,12 +276,12 @@
   },
   {
    "t": "2026-12-31T22:00:00+00:00",
-   "ft": 2.4,
+   "ft": 2.2,
    "kt": 5,
-   "dir_deg": 360,
+   "dir_deg": 10,
    "pt": "N",
-   "cond": "clean",
-   "colour": "g"
+   "cond": "fair",
+   "colour": "y"
   }
  ],
  "trend_word": "holding",
