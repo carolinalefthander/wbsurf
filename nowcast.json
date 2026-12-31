@@ -1,34 +1,34 @@
 {
- "issued_utc": "2026-12-31T20:44:21+00:00",
+ "issued_utc": "2026-12-31T21:40:01+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2026-12-31T20:00:00+00:00",
- "wind_ob_utc": "2026-12-31T20:00:00+00:00",
+ "wave_ob_utc": "2026-12-31T21:00:00+00:00",
+ "wind_ob_utc": "2026-12-31T21:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 0.98,
-   "period_s": 12.5,
+   "hs_ft": 1.31,
+   "period_s": 11.8,
    "dir_deg": 112,
-   "breaking_ft": 2.19,
+   "breaking_ft": 2.5,
    "point": "ESE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 1.31,
    "period_s": 9.5,
-   "dir_deg": 112,
-   "breaking_ft": 2.35,
-   "point": "ESE"
+   "dir_deg": 135,
+   "breaking_ft": 2.39,
+   "point": "SE"
   }
  ],
  "surf": {
-  "peak_ft": 2.2,
-  "low_ft": 1.5,
-  "range": "1.5\u20132.2 ft",
-  "peak_rung": "Thigh",
-  "low_rung": "Knee",
-  "rung_text": "Knee to Thigh",
+  "peak_ft": 3.0,
+  "low_ft": 2.0,
+  "range": "2.0\u20133.0 ft",
+  "peak_rung": "Waist",
+  "low_rung": "Thigh",
+  "rung_text": "Thigh to Waist",
   "basis": "high end of the sets"
  },
  "tide": {
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "mid",
-  "hours_from_high": 2.5,
-  "hours_from_low": 4.1,
+  "hours_from_high": 3.5,
+  "hours_from_low": 3.2,
   "last": {
    "type": "H",
    "t": "2026-12-31T18:13:00+00:00",
@@ -51,31 +51,22 @@
   "note": null
  },
  "wind": {
-  "dir_deg": 30,
-  "point": "NNE",
-  "speed_kt": 6.0,
-  "sector": "sideshore",
+  "dir_deg": 340,
+  "point": "NNW",
+  "speed_kt": 7.0,
+  "sector": "offshore",
   "strength": "light",
-  "condition": "fair to choppy",
-  "colour": "yr",
-  "phrase": "Light sideshore, fair to choppy",
-  "note": "Look for wind protection."
+  "condition": "clean",
+  "colour": "g",
+  "phrase": "Light offshore, clean",
+  "note": null
  },
  "fun_factor": {
   "shortboard": 1,
-  "longboard": 2,
+  "longboard": 3,
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-30T20:00:00+00:00",
-   "ft": 2.4,
-   "kt": 5,
-   "dir_deg": 330,
-   "pt": "NNW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-30T21:00:00+00:00",
    "ft": 2.8,
@@ -285,12 +276,21 @@
   },
   {
    "t": "2026-12-31T20:00:00+00:00",
-   "ft": 2.2,
-   "kt": 6,
-   "dir_deg": 30,
-   "pt": "NNE",
-   "cond": "fair to choppy",
-   "colour": "yr"
+   "ft": 2.8,
+   "kt": 5,
+   "dir_deg": 360,
+   "pt": "N",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2026-12-31T21:00:00+00:00",
+   "ft": 3.0,
+   "kt": 7,
+   "dir_deg": 340,
+   "pt": "NNW",
+   "cond": "clean",
+   "colour": "g"
   }
  ],
  "trend_word": "building",
