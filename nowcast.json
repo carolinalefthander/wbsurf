@@ -1,25 +1,25 @@
 {
- "issued_utc": "2027-01-01T13:38:26+00:00",
+ "issued_utc": "2027-01-01T14:46:05+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2027-01-01T13:00:00+00:00",
- "wind_ob_utc": "2027-01-01T13:00:00+00:00",
+ "wave_ob_utc": "2027-01-01T14:30:00+00:00",
+ "wind_ob_utc": "2027-01-01T14:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
-   "hs_ft": 0.98,
-   "period_s": 10.5,
+   "hs_ft": 1.31,
+   "period_s": 11.1,
    "dir_deg": 112,
-   "breaking_ft": 1.98,
+   "breaking_ft": 2.42,
    "point": "ESE"
   },
   {
    "kind": "wind wave",
    "hs_ft": 2.3,
-   "period_s": 4.3,
-   "dir_deg": 68,
-   "breaking_ft": 1.96,
-   "point": "ENE"
+   "period_s": 4.0,
+   "dir_deg": 90,
+   "breaking_ft": 1.88,
+   "point": "E"
   }
  ],
  "surf": {
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "rising",
   "near": "low",
-  "hours_from_high": 5.5,
-  "hours_from_low": 0.0,
+  "hours_from_high": 4.3,
+  "hours_from_low": 1.2,
   "last": {
    "type": "L",
    "t": "2027-01-01T13:36:00+00:00",
@@ -51,15 +51,19 @@
   "note": "Near low tide \u2014 the better window."
  },
  "wind": {
-  "dir_deg": 340,
-  "point": "NNW",
-  "speed_kt": 8.0,
-  "sector": "offshore",
+  "dir_deg": 360,
+  "point": "N",
+  "speed_kt": 6.0,
+  "sector": "side-offshore",
   "strength": "light",
-  "condition": "clean",
-  "colour": "g",
-  "phrase": "Light offshore, clean",
+  "condition": "fair",
+  "colour": "y",
+  "phrase": "Light side-offshore, fair",
   "note": null
+ },
+ "air": {
+  "f": 38.5,
+  "ob_utc": "2027-01-01T14:00:00+00:00"
  },
  "fun_factor": {
   "shortboard": 1,
@@ -67,15 +71,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2026-12-31T13:00:00+00:00",
-   "ft": 2.3,
-   "kt": 11,
-   "dir_deg": 330,
-   "pt": "NNW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2026-12-31T14:00:00+00:00",
    "ft": 2.7,
@@ -88,16 +83,16 @@
   {
    "t": "2026-12-31T15:00:00+00:00",
    "ft": 2.7,
-   "kt": 6,
-   "dir_deg": 340,
+   "kt": 5,
+   "dir_deg": 330,
    "pt": "NNW",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2026-12-31T16:00:00+00:00",
-   "ft": 2.5,
-   "kt": 7,
+   "ft": 2.3,
+   "kt": 6,
    "dir_deg": 360,
    "pt": "N",
    "cond": "fair",
@@ -106,7 +101,7 @@
   {
    "t": "2026-12-31T17:00:00+00:00",
    "ft": 2.6,
-   "kt": 6,
+   "kt": 9,
    "dir_deg": 20,
    "pt": "NNE",
    "cond": "fair to choppy",
@@ -115,34 +110,34 @@
   {
    "t": "2026-12-31T18:00:00+00:00",
    "ft": 2.5,
-   "kt": 6,
-   "dir_deg": 20,
+   "kt": 7,
+   "dir_deg": 30,
    "pt": "NNE",
    "cond": "fair to choppy",
    "colour": "yr"
   },
   {
    "t": "2026-12-31T19:00:00+00:00",
-   "ft": 2.4,
-   "kt": 6,
-   "dir_deg": 20,
-   "pt": "NNE",
+   "ft": 2.2,
+   "kt": 9,
+   "dir_deg": 10,
+   "pt": "N",
    "cond": "fair to choppy",
    "colour": "yr"
   },
   {
    "t": "2026-12-31T20:00:00+00:00",
    "ft": 2.5,
-   "kt": 9,
-   "dir_deg": 20,
-   "pt": "NNE",
+   "kt": 7,
+   "dir_deg": 10,
+   "pt": "N",
    "cond": "fair to choppy",
    "colour": "yr"
   },
   {
    "t": "2026-12-31T21:00:00+00:00",
-   "ft": 2.8,
-   "kt": 7,
+   "ft": 2.7,
+   "kt": 8,
    "dir_deg": 360,
    "pt": "N",
    "cond": "fair",
@@ -150,16 +145,7 @@
   },
   {
    "t": "2026-12-31T22:00:00+00:00",
-   "ft": 2.4,
-   "kt": 5,
-   "dir_deg": 360,
-   "pt": "N",
-   "cond": "clean",
-   "colour": "g"
-  },
-  {
-   "t": "2026-12-31T23:00:00+00:00",
-   "ft": 2.1,
+   "ft": 2.2,
    "kt": 6,
    "dir_deg": 10,
    "pt": "N",
@@ -167,26 +153,35 @@
    "colour": "yr"
   },
   {
-   "t": "2027-01-01T00:00:00+00:00",
-   "ft": 2.5,
-   "kt": 8,
+   "t": "2026-12-31T23:00:00+00:00",
+   "ft": 2.2,
+   "kt": 7,
    "dir_deg": 360,
    "pt": "N",
    "cond": "fair",
    "colour": "y"
+  },
+  {
+   "t": "2027-01-01T00:00:00+00:00",
+   "ft": 2.2,
+   "kt": 8,
+   "dir_deg": 10,
+   "pt": "N",
+   "cond": "fair to choppy",
+   "colour": "yr"
   },
   {
    "t": "2027-01-01T01:00:00+00:00",
-   "ft": 2.2,
-   "kt": 8,
-   "dir_deg": 360,
+   "ft": 2.0,
+   "kt": 7,
+   "dir_deg": 10,
    "pt": "N",
-   "cond": "fair",
-   "colour": "y"
+   "cond": "fair to choppy",
+   "colour": "yr"
   },
   {
    "t": "2027-01-01T02:00:00+00:00",
-   "ft": 1.9,
+   "ft": 2.1,
    "kt": 9,
    "dir_deg": 20,
    "pt": "NNE",
@@ -195,8 +190,8 @@
   },
   {
    "t": "2027-01-01T03:00:00+00:00",
-   "ft": 2.5,
-   "kt": 6,
+   "ft": 2.7,
+   "kt": 7,
    "dir_deg": 10,
    "pt": "N",
    "cond": "fair to choppy",
@@ -204,7 +199,7 @@
   },
   {
    "t": "2027-01-01T04:00:00+00:00",
-   "ft": 1.9,
+   "ft": 2.2,
    "kt": 7,
    "dir_deg": 10,
    "pt": "N",
@@ -214,34 +209,34 @@
   {
    "t": "2027-01-01T05:00:00+00:00",
    "ft": 2.7,
-   "kt": 6,
-   "dir_deg": 10,
-   "pt": "N",
+   "kt": 8,
+   "dir_deg": 20,
+   "pt": "NNE",
    "cond": "fair to choppy",
    "colour": "yr"
   },
   {
    "t": "2027-01-01T06:00:00+00:00",
-   "ft": 2.5,
-   "kt": 5,
-   "dir_deg": 350,
-   "pt": "N",
+   "ft": 2.9,
+   "kt": 6,
+   "dir_deg": 340,
+   "pt": "NNW",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2027-01-01T07:00:00+00:00",
-   "ft": 2.5,
+   "ft": 2.9,
    "kt": 5,
-   "dir_deg": 350,
-   "pt": "N",
+   "dir_deg": 340,
+   "pt": "NNW",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2027-01-01T08:00:00+00:00",
-   "ft": 3.6,
-   "kt": 6,
+   "ft": 3.1,
+   "kt": 7,
    "dir_deg": 330,
    "pt": "NNW",
    "cond": "clean",
@@ -249,8 +244,8 @@
   },
   {
    "t": "2027-01-01T09:00:00+00:00",
-   "ft": 2.8,
-   "kt": 7,
+   "ft": 3.0,
+   "kt": 8,
    "dir_deg": 340,
    "pt": "NNW",
    "cond": "clean",
@@ -258,6 +253,15 @@
   },
   {
    "t": "2027-01-01T10:00:00+00:00",
+   "ft": 2.9,
+   "kt": 8,
+   "dir_deg": 340,
+   "pt": "NNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2027-01-01T11:00:00+00:00",
    "ft": 2.8,
    "kt": 9,
    "dir_deg": 330,
@@ -266,17 +270,8 @@
    "colour": "g"
   },
   {
-   "t": "2027-01-01T11:00:00+00:00",
-   "ft": 3.1,
-   "kt": 9,
-   "dir_deg": 340,
-   "pt": "NNW",
-   "cond": "clean",
-   "colour": "g"
-  },
-  {
    "t": "2027-01-01T12:00:00+00:00",
-   "ft": 2.8,
+   "ft": 2.9,
    "kt": 9,
    "dir_deg": 330,
    "pt": "NNW",
@@ -285,15 +280,15 @@
   },
   {
    "t": "2027-01-01T13:00:00+00:00",
-   "ft": 2.3,
-   "kt": 8,
-   "dir_deg": 340,
-   "pt": "NNW",
-   "cond": "clean",
-   "colour": "g"
+   "ft": 3.1,
+   "kt": 6,
+   "dir_deg": 350,
+   "pt": "N",
+   "cond": "fair",
+   "colour": "y"
   }
  ],
- "trend_word": "holding",
+ "trend_word": "building",
  "model_version": "2026-12-31b",
  "verify_note": "Not self-scoring. Water temperature can grade its own homework because the pier reports the truth an hour later; surf height cannot, because the truth is a person looking at it. Runs are archived so they can be scored against spot calls later."
 }
