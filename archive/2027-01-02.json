@@ -1,31 +1,31 @@
 {
- "issued_utc": "2027-01-02T12:50:51+00:00",
+ "issued_utc": "2027-01-02T13:48:39+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2027-01-02T12:30:00+00:00",
- "wind_ob_utc": "2027-01-02T12:00:00+00:00",
+ "wave_ob_utc": "2027-01-02T13:30:00+00:00",
+ "wind_ob_utc": "2027-01-02T13:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
    "hs_ft": 1.31,
-   "period_s": 11.8,
+   "period_s": 12.5,
    "dir_deg": 112,
-   "breaking_ft": 2.5,
+   "breaking_ft": 2.59,
    "point": "ESE"
   },
   {
    "kind": "wind wave",
-   "hs_ft": 1.64,
+   "hs_ft": 1.31,
    "period_s": 9.5,
    "dir_deg": 112,
-   "breaking_ft": 1.64,
+   "breaking_ft": 1.69,
    "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 2.5,
-  "low_ft": 1.7,
-  "range": "1.7\u20132.5 ft",
+  "peak_ft": 2.6,
+  "low_ft": 1.8,
+  "range": "1.8\u20132.6 ft",
   "peak_rung": "Thigh",
   "low_rung": "Knee",
   "rung_text": "Knee to Thigh",
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "low",
-  "hours_from_high": 4.9,
-  "hours_from_low": 1.7,
+  "hours_from_high": 5.9,
+  "hours_from_low": 0.7,
   "last": {
    "type": "H",
    "t": "2027-01-02T07:56:00+00:00",
@@ -51,7 +51,7 @@
   "note": "Near low tide \u2014 the better window."
  },
  "wind": {
-  "dir_deg": 260,
+  "dir_deg": 270,
   "point": "W",
   "speed_kt": 5.1,
   "sector": "offshore",
@@ -62,24 +62,15 @@
   "note": null
  },
  "air": {
-  "f": 42.3,
-  "ob_utc": "2027-01-02T12:00:00+00:00"
+  "f": 43.2,
+  "ob_utc": "2027-01-02T13:00:00+00:00"
  },
  "fun_factor": {
   "shortboard": 1,
-  "longboard": 2,
+  "longboard": 3,
   "agree": false
  },
  "trend": [
-  {
-   "t": "2027-01-01T12:00:00+00:00",
-   "ft": 2.9,
-   "kt": 9,
-   "dir_deg": 330,
-   "pt": "NNW",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2027-01-01T13:00:00+00:00",
    "ft": 3.1,
@@ -283,6 +274,15 @@
    "ft": 2.6,
    "kt": 6,
    "dir_deg": 260,
+   "pt": "W",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2027-01-02T12:00:00+00:00",
+   "ft": 2.7,
+   "kt": 6,
+   "dir_deg": 270,
    "pt": "W",
    "cond": "clean",
    "colour": "g"
