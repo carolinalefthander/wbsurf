@@ -1,9 +1,9 @@
 {
- "issued_utc": "2027-01-02T07:56:09+00:00",
+ "issued_utc": "2027-01-02T08:47:25+00:00",
  "source": "spec",
  "degraded": false,
- "wave_ob_utc": "2027-01-02T07:30:00+00:00",
- "wind_ob_utc": "2027-01-02T07:00:00+00:00",
+ "wave_ob_utc": "2027-01-02T08:30:00+00:00",
+ "wind_ob_utc": "2027-01-02T08:00:00+00:00",
  "partitions": [
   {
    "kind": "swell",
@@ -15,20 +15,20 @@
   },
   {
    "kind": "wind wave",
-   "hs_ft": 1.31,
+   "hs_ft": 1.64,
    "period_s": 9.5,
-   "dir_deg": 135,
-   "breaking_ft": 2.22,
-   "point": "SE"
+   "dir_deg": 112,
+   "breaking_ft": 2.52,
+   "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 2.9,
-  "low_ft": 2.0,
-  "range": "2.0\u20132.9 ft",
+  "peak_ft": 3.1,
+  "low_ft": 2.1,
+  "range": "2.1\u20133.1 ft",
   "peak_rung": "Waist",
-  "low_rung": "Knee",
-  "rung_text": "Knee to Waist",
+  "low_rung": "Thigh",
+  "rung_text": "Thigh to Waist",
   "basis": "high end of the sets"
  },
  "tide": {
@@ -36,8 +36,8 @@
   "station_name": "Wrightsville Beach",
   "state": "falling",
   "near": "high",
-  "hours_from_high": 0.0,
-  "hours_from_low": 6.2,
+  "hours_from_high": 0.9,
+  "hours_from_low": 5.7,
   "last": {
    "type": "H",
    "t": "2027-01-02T07:56:00+00:00",
@@ -48,7 +48,7 @@
    "t": "2027-01-02T14:32:00+00:00",
    "ft": 0.27
   },
-  "note": "Near high tide \u2014 slow and fat, may look flat."
+  "note": "Near high tide \u2014 most spots slow and fat."
  },
  "wind": {
   "dir_deg": 260,
@@ -62,8 +62,8 @@
   "note": null
  },
  "air": {
-  "f": 41.9,
-  "ob_utc": "2027-01-02T07:00:00+00:00"
+  "f": 41.7,
+  "ob_utc": "2027-01-02T08:00:00+00:00"
  },
  "fun_factor": {
   "shortboard": 1,
@@ -71,15 +71,6 @@
   "agree": false
  },
  "trend": [
-  {
-   "t": "2027-01-01T07:00:00+00:00",
-   "ft": 2.6,
-   "kt": 5,
-   "dir_deg": 350,
-   "pt": "N",
-   "cond": "clean",
-   "colour": "g"
-  },
   {
    "t": "2027-01-01T08:00:00+00:00",
    "ft": 3.1,
@@ -92,7 +83,7 @@
   {
    "t": "2027-01-01T09:00:00+00:00",
    "ft": 3.0,
-   "kt": 9,
+   "kt": 8,
    "dir_deg": 340,
    "pt": "NNW",
    "cond": "clean",
@@ -101,7 +92,7 @@
   {
    "t": "2027-01-01T10:00:00+00:00",
    "ft": 2.9,
-   "kt": 9,
+   "kt": 8,
    "dir_deg": 340,
    "pt": "NNW",
    "cond": "clean",
@@ -111,7 +102,7 @@
    "t": "2027-01-01T11:00:00+00:00",
    "ft": 2.8,
    "kt": 9,
-   "dir_deg": 340,
+   "dir_deg": 330,
    "pt": "NNW",
    "cond": "clean",
    "colour": "g"
@@ -119,8 +110,8 @@
   {
    "t": "2027-01-01T12:00:00+00:00",
    "ft": 2.9,
-   "kt": 8,
-   "dir_deg": 340,
+   "kt": 9,
+   "dir_deg": 330,
    "pt": "NNW",
    "cond": "clean",
    "colour": "g"
@@ -128,42 +119,51 @@
   {
    "t": "2027-01-01T13:00:00+00:00",
    "ft": 3.1,
-   "kt": 5,
-   "dir_deg": 360,
+   "kt": 6,
+   "dir_deg": 350,
    "pt": "N",
-   "cond": "clean",
-   "colour": "g"
+   "cond": "fair",
+   "colour": "y"
   },
   {
    "t": "2027-01-01T14:00:00+00:00",
    "ft": 2.4,
    "kt": 7,
-   "dir_deg": 360,
+   "dir_deg": 350,
    "pt": "N",
    "cond": "fair",
    "colour": "y"
   },
   {
    "t": "2027-01-01T15:00:00+00:00",
-   "ft": 2.1,
-   "kt": 7,
-   "dir_deg": 360,
+   "ft": 1.8,
+   "kt": 8,
+   "dir_deg": 10,
    "pt": "N",
-   "cond": "fair",
-   "colour": "y"
+   "cond": "fair to choppy",
+   "colour": "yr"
   },
   {
    "t": "2027-01-01T16:00:00+00:00",
-   "ft": 2.8,
-   "kt": 10,
-   "dir_deg": 10,
+   "ft": 3.1,
+   "kt": 11,
+   "dir_deg": 360,
    "pt": "N",
    "cond": "fair to choppy",
    "colour": "yr"
   },
   {
    "t": "2027-01-01T17:00:00+00:00",
-   "ft": 3.4,
+   "ft": 3.7,
+   "kt": 8,
+   "dir_deg": 340,
+   "pt": "NNW",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2027-01-01T18:00:00+00:00",
+   "ft": 2.8,
    "kt": 6,
    "dir_deg": 360,
    "pt": "N",
@@ -171,38 +171,29 @@
    "colour": "y"
   },
   {
-   "t": "2027-01-01T18:00:00+00:00",
-   "ft": 2.8,
-   "kt": 5,
-   "dir_deg": 350,
-   "pt": "N",
-   "cond": "clean",
-   "colour": "g"
-  },
-  {
    "t": "2027-01-01T19:00:00+00:00",
-   "ft": 2.7,
+   "ft": 3.0,
    "kt": 6,
-   "dir_deg": 10,
+   "dir_deg": 360,
    "pt": "N",
-   "cond": "fair to choppy",
-   "colour": "yr"
+   "cond": "fair",
+   "colour": "y"
   },
   {
    "t": "2027-01-01T20:00:00+00:00",
    "ft": 3.0,
-   "kt": 5,
-   "dir_deg": 330,
+   "kt": 7,
+   "dir_deg": 340,
    "pt": "NNW",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2027-01-01T21:00:00+00:00",
-   "ft": 2.8,
-   "kt": 4,
-   "dir_deg": 350,
-   "pt": "N",
+   "ft": 3.1,
+   "kt": 3,
+   "dir_deg": 340,
+   "pt": "NNW",
    "cond": "clean",
    "colour": "g"
   },
@@ -210,7 +201,7 @@
    "t": "2027-01-01T22:00:00+00:00",
    "ft": 3.0,
    "kt": 2,
-   "dir_deg": 360,
+   "dir_deg": 350,
    "pt": "N",
    "cond": "clean",
    "colour": "g"
@@ -218,7 +209,7 @@
   {
    "t": "2027-01-01T23:00:00+00:00",
    "ft": 2.8,
-   "kt": 3,
+   "kt": 2,
    "dir_deg": 280,
    "pt": "W",
    "cond": "clean",
@@ -236,7 +227,7 @@
   {
    "t": "2027-01-02T01:00:00+00:00",
    "ft": 3.0,
-   "kt": 5,
+   "kt": 4,
    "dir_deg": 310,
    "pt": "NW",
    "cond": "clean",
@@ -255,15 +246,15 @@
    "t": "2027-01-02T03:00:00+00:00",
    "ft": 3.2,
    "kt": 3,
-   "dir_deg": 290,
-   "pt": "WNW",
+   "dir_deg": 280,
+   "pt": "W",
    "cond": "clean",
    "colour": "g"
   },
   {
    "t": "2027-01-02T04:00:00+00:00",
    "ft": 3.2,
-   "kt": 3,
+   "kt": 2,
    "dir_deg": 290,
    "pt": "WNW",
    "cond": "clean",
@@ -273,7 +264,7 @@
    "t": "2027-01-02T05:00:00+00:00",
    "ft": 2.8,
    "kt": 4,
-   "dir_deg": 290,
+   "dir_deg": 300,
    "pt": "WNW",
    "cond": "clean",
    "colour": "g"
@@ -281,6 +272,15 @@
   {
    "t": "2027-01-02T06:00:00+00:00",
    "ft": 2.9,
+   "kt": 5,
+   "dir_deg": 260,
+   "pt": "W",
+   "cond": "clean",
+   "colour": "g"
+  },
+  {
+   "t": "2027-01-02T07:00:00+00:00",
+   "ft": 2.7,
    "kt": 5,
    "dir_deg": 260,
    "pt": "W",
