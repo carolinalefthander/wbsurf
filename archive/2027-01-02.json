@@ -1,5 +1,5 @@
 {
- "issued_utc": "2027-01-02T12:49:31+00:00",
+ "issued_utc": "2027-01-02T12:50:51+00:00",
  "source": "spec",
  "degraded": false,
  "wave_ob_utc": "2027-01-02T12:30:00+00:00",
@@ -18,14 +18,14 @@
    "hs_ft": 1.64,
    "period_s": 9.5,
    "dir_deg": 112,
-   "breaking_ft": 1.8,
+   "breaking_ft": 1.64,
    "point": "ESE"
   }
  ],
  "surf": {
-  "peak_ft": 2.6,
-  "low_ft": 1.8,
-  "range": "1.8\u20132.6 ft",
+  "peak_ft": 2.5,
+  "low_ft": 1.7,
+  "range": "1.7\u20132.5 ft",
   "peak_rung": "Thigh",
   "low_rung": "Knee",
   "rung_text": "Knee to Thigh",
@@ -67,7 +67,7 @@
  },
  "fun_factor": {
   "shortboard": 1,
-  "longboard": 3,
+  "longboard": 2,
   "agree": false
  },
  "trend": [
